@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+*.log
+*.blend[0-9]*
+__pycache__/
+source/work/studio/qa/
+source/work/studio/test.html
+source/work/studio/src/active.js
+source/work/studio/src/include.js

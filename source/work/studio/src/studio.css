@@ -1,0 +1,499 @@
+@media screen{
+html[data-course]{--head:clamp(60px,7.6vh,85px);--dock:clamp(60px,8.4vh,84px);--wide:clamp(252px,20.4vw,370px);--edge:clamp(16px,1.75vw,36px);--tone:#146bfa;--dark:#0c2041;--frost:0 8px 28px #183f8620,0 2px 5px #11386c0c;--unit:clamp(14px,1.09vw,20px);--cTint:#eaf3ff}
+body:is(.lab,.editing,.playing,.my){margin:0;background:#eef4fc;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--dark)}
+body:is(.lab,.editing,.playing):has(.uMain){overflow:hidden;min-width:0;min-height:0}
+.uBtn,.uBrand,.vActions button{appearance:none;border:0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:.62em;font:inherit;font-weight:570;line-height:1.4;color:var(--dark);background:transparent;white-space:nowrap;cursor:pointer;padding:.56em .8em;transition:background .14s,color .14s}
+.uBtn svg,.vActions button svg{width:1.28em;height:1.28em;flex:none;pointer-events:none}
+.uBtn:hover,.uBtn.current,.vActions button:hover,.uBtn[aria-pressed=true],.uBtn.on{color:#125fce;background:var(--cTint)}
+.uBtn:active,.vActions button:active{background:#d5e6ff}
+.uBrand:focus-visible,.uBtn:focus-visible,.vActions button:focus-visible{outline:3px solid #679ffe;outline-offset:1px}
+body #root>header{z-index:60;display:flex;flex-wrap:nowrap;align-items:center;gap:.76em;width:100%;height:var(--head);min-height:0;padding:0 var(--edge);background:#fffffffa;box-shadow:0 2px 14px #274c7d0c;border:none;position:relative;top:auto;font-size:var(--unit);color:var(--dark);margin:0}
+#root>header[data-modern]>.btn,#root>header[data-modern]>.uBtn{font-size:1.04em;gap:.57em;font-weight:570;min-width:0;min-height:2.58em;display:inline-flex;border:none;padding:.42em .87em;height:auto;gap:.54em;border-radius:10px;letter-spacing:0;white-space:nowrap}
+#root>header[data-modern]>.btn>span{display:inline}
+#root>header[data-modern]>.btn.plain{color:var(--dark);background:none;box-shadow:none}
+#root>header[data-modern]>.btn.plain:is(:hover,.current){color:#135ebc;background:#e9f3ff}
+#root>header[data-modern]>.btn.primary{padding:0 1.18em;background:linear-gradient(165deg,#418fff,#075af5 92%);color:white;box-shadow:0 3px 9px #326dd927}
+#root>header[data-modern]>.btn.primary:hover{filter:brightness(1.06)}
+#root>header[data-modern]>.btn svg{width:1.32em;height:1.32em}
+.uBrand{font-size:clamp(19px,1.63vw,31px);padding:0;gap:.43em;letter-spacing:-.04em}
+.uBrand img{width:2.16em;height:2.16em;object-fit:contain}
+.uBrand i{font-style:normal;color:#1670ff;margin:0 .03em}
+.uBrand:after{content:'';width:1px;height:1.2em;background:#9dafc4;margin-left:.65em}
+.uSelect{position:relative;display:flex;align-items:center;font-size:1.14em;font-weight:660}
+.uSelect>.uBtn{padding-inline:.72em 2em;font-weight:660}
+.uSelect>svg{position:absolute;right:.55em;pointer-events:none}
+.uSwitch,.uMore{position:absolute;top:calc(100% + 8px);background:white;box-shadow:var(--frost),0 20px 44px #00235422;border:1px solid #dae7f6;padding:9px;border-radius:18px;width:248px;left:0;font-size:15px;z-index:40}
+.uSwitch[hidden],.uMore[hidden],.vInfo[hidden]{display:none!important}
+.uSwitch>.uBtn,.uMore .btn{height:auto;min-height:40px;min-width:0;justify-content:flex-start;width:100%;font-size:15px;padding:10px 12px;gap:11px;color:#1a3351;border:none;background:none;border-radius:9px;display:flex;align-items:center}
+.uMore .btn:hover,.uSwitch>.uBtn:hover{background:#edf4ff}
+.uSwitch .on{color:#165bd1}.uSwitch .on svg{fill:#ffcb44;color:#bc8200}
+.uSubList{display:grid;grid-template-columns:repeat(3,1fr);padding:7px 0;margin:6px 0;border-block:1px solid #e0e9f1;gap:3px}
+.uSubList .uBtn{font-size:15px}
+.uMore{top:3.68em;left:52px;width:192px}
+body.lab #root>.rail{top:0;display:flex;position:fixed;left:0;bottom:0;width:min(355px,91vw);transform:translateX(-110%);transition:transform .19s ease;z-index:108;visibility:hidden;background:#fff;padding:1.22em 1em .4em;font-size:16px;max-height:none;box-shadow:8px 0 38px #15264218;border:none}
+body.lab.drawer #root>.rail{visibility:visible;transform:translateX(0)}
+body.lab.drawer #root>.shade{display:block;position:fixed;inset:0;width:100%;height:100%;background:#10264141;backdrop-filter:blur(3px);z-index:105;border:0}
+body.lab .rail #modelList{flex:1;overflow:auto;min-height:0}
+body.lab .rail .search{margin:0 0 13px;height:43px}
+body.lab .rail .group button.btn{font-size:15px;min-height:40px}
+body.lab .rail button.btn{cursor:pointer}
+body.lab .rail .domain button{font-size:14px}
+body.lab .rail>.allModels{display:block}
+body #root main.uMain{font-size:var(--unit);line-height:1.5;display:block;box-sizing:border-box;isolation:isolate;position:relative;inset:auto;min-height:0;height:calc(100dvh - var(--head));margin:0;width:100%;max-width:none;overflow:hidden;padding:0;--reserved:calc(var(--wide) + var(--edge));--dockplus:var(--dock);background:radial-gradient(ellipse at 38% 47%,#fafdff 0%,#e2f0ff 39%,#c9e0fb 82%,#cee4ff)}
+body #root main.uMain:is(.uFold,.noCtl,.mode3.isUnit){--reserved:0px}
+.uMain:before{content:'';position:absolute;bottom:0;left:-45vw;width:190vw;height:67%;background:radial-gradient(#5489c377 1px,transparent 1.3px) 0 0/20px 19px;transform:perspective(350px) rotateX(48deg);transform-origin:bottom;mask-image:linear-gradient(transparent,#0008 65%,#0006);pointer-events:none;z-index:-1}
+.uHead{position:absolute;z-index:15;top:1.68em;left:var(--edge);display:flex;align-items:flex-start;gap:1em;max-width:calc(100% - var(--reserved) - 3 * var(--edge))}
+.uHead .uText{min-width:0}
+body #root .uHead h1{font-size:clamp(23px,2.05vw,42px);font-weight:720;line-height:1.35;margin:0;padding:0;letter-spacing:-.02em;white-space:normal;overflow:visible;color:var(--dark);min-width:0;overflow-wrap:anywhere}
+.uHead h1:not(:only-child){text-wrap:balance}
+.uHead small{display:block;margin-top:.14em;color:#536a88;font-size:1.01em;letter-spacing:.035em;font-weight:480}
+.uKnob{background:white;box-shadow:var(--frost);border-radius:.9em;width:3.25em;height:3.25em;flex:none;padding:0}
+.uHead .uTrip{margin:.15em 0 0 -.5em;padding:.42em;color:#3b5674}
+.uHead .uTrip:hover{background:#ffffff99}
+.vTools{background:#ffffffd9;box-shadow:0 6px 14px #224b891c,0 2px 3px #17477912;backdrop-filter:blur(13px);border:1px solid #fff;position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;border-radius:40px;z-index:8;padding:.24em;white-space:nowrap}
+.vWorld{position:absolute;inset:0 0 var(--dockplus) 0}
+.mode3:not(.isUnit) .apparatus #paper{display:none!important}
+.vFrame{position:absolute;top:clamp(76px,11vh,135px);left:0;right:var(--reserved);bottom:clamp(86px,11vh,132px);cursor:default;touch-action:none;user-select:none}
+.vWorld[data-orbit=true] .vFrame{cursor:grab}
+.vWorld[data-orbit=true] .vFrame:active{cursor:grabbing}
+.vWorld[data-kind=card] .vFrame canvas{cursor:pointer}
+.vFrame canvas{position:absolute;inset:0;display:block;width:100%;height:100%;outline:none;touch-action:none;z-index:1}
+.vFrame canvas:focus-visible{outline:2px solid #2081fa;outline-offset:-4px;border-radius:1em}
+.vFrame:before{content:'';width:70%;height:12%;border-radius:60%;background:radial-gradient(ellipse closest-side,#41689756,transparent);position:absolute;left:15%;bottom:0;filter:blur(6px);pointer-events:none;transform:rotate(-1deg)}
+.vWorld[data-ready=false] .vFrame:after{content:'正在加载三维教具…';position:absolute;inset:0;display:grid;place-items:center;z-index:3;color:#526b91}
+.vLabel{position:absolute;top:0;left:0;box-shadow:0 4px 15px #132e571c,0 1px 2px #16459921;border:1px solid #fff;background:#fffe;border-radius:.55em;z-index:3;font-size:clamp(13px,1.1vw,22px);font-weight:650;line-height:1.36;padding:.27em .72em;white-space:pre;pointer-events:none;max-width:90%;text-align:center}
+.vLabel[hidden]{display:none}
+.vTools{bottom:clamp(18px,3.1vh,50px);z-index:6;gap:.3em;padding:.22em .72em;background:#fffe}
+.vTools .uBtn{padding:.53em .76em;border-radius:99px}
+.vTools svg{width:1.44em;height:1.44em}
+.vTools i,.uDock>i{width:1px;height:1.26em;background:#b4c6dc;margin:0 .19em}
+.vActionWrap{position:absolute;bottom:2.7%;right:var(--edge);display:flex;flex-direction:column;gap:.55em;align-items:flex-end;z-index:4;pointer-events:none;max-width:32%}
+.vActions{display:flex;flex-wrap:wrap;gap:.52em;justify-content:flex-end;pointer-events:auto}
+.vActions button{background:#ffffffdb;box-shadow:0 2px 6px #47668f18;color:#194b87;font-size:.91em;border:1px solid #d4e2f6;padding:.5em .92em;border-radius:999px}
+.vHint{color:#526e91;font-size:.85em;line-height:1.4;font-weight:490}
+.vInfo{position:absolute;left:var(--edge);bottom:1.8em;width:min(26vw,375px);padding:1em 1.18em;border-radius:18px;background:#ffffffed;box-shadow:var(--frost);z-index:7;line-height:1.62;color:#3d5777}
+.vInfo>div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:.28em;color:#122849;font-size:1.1em}
+.vInfo .uBtn{padding:0 .3em;font-size:19px}
+body #root .uMain .workspace,body #root .uMain .apparatus{display:contents!important}
+body #root .uMain .controls{position:absolute;right:var(--edge);top:clamp(24px,5vh,80px);width:var(--wide);height:auto;max-height:calc(100% - var(--dockplus) - 11em);padding:0 1.2em .3em;overflow-y:auto;overflow-x:hidden;display:block;background:#fffffffa;border:1px solid #fff;border-radius:20px;box-shadow:var(--frost);font-size:clamp(14px,1vw,19px);line-height:1.5;z-index:10;scrollbar-width:thin}
+.controls .controlName{border-bottom:1px solid #dbe4f1;margin:0 0 .7em;align-items:center;cursor:pointer;position:sticky;top:0;background:#fffe;z-index:3;display:flex;justify-content:space-between}
+.controls .controlName .uBtn{font-size:1.26em;font-weight:680;padding:.9em 0;flex:auto;justify-content:flex-start}
+.controls .controlName .uBtn:hover{background:none}
+.uMain .controls .param,.uMain .controls .field,.uMain .controls .toggle,.uMain .controls .fields{font-size:1em;line-height:1.5;min-height:0;max-height:none;height:auto;gap:.5em;align-items:center;margin:0}
+.uMain .controls .fields{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.uMain .controls .field{padding:.42em 0}
+.uMain .controls .field:not(:first-child):has(h4){border-top:1px solid #e2e9f2;padding-top:.72em;margin-top:.3em}
+.uMain .field h4{font-size:1em;margin-bottom:.44em}
+.uMain .controls .preset{padding:.26em 0 .46em}
+.uMain .controls .param{display:flex;justify-content:space-between;flex-wrap:wrap;padding:0}
+.uMain .controls .param .select{flex:auto;max-width:100%;width:auto;min-width:6.6em}
+.uMain .controls .param select{height:2.48em;font-size:1em;border-color:#d3dfed;max-width:100%;background:#fafcff;border-radius:9px}
+.uMain .controls .param>span:first-child{white-space:normal;flex:none;font-weight:520}
+.uMain .controls .stepper{font-size:1em;width:60%;min-width:8em}
+.uMain .stepper button{width:2.3em;height:2.3em;min-width:2em;min-height:2em}
+.uMain .controls output{font-size:1.01em}
+.uMain .controls [type=range]{width:100%;height:1.5em}
+.uMain .controls .toggle{padding:.95em 0;border-color:#dfE8f3;margin:.68em 0 0}
+.uMain .controls .toggle input{flex:none}
+.uReset{border-top:1px solid #e3ebf5;display:flex;justify-content:center;padding:.14em 0}
+.uReset button{font-size:.91em;line-height:1.4;font-weight:510;color:#527094}
+.uReset svg{width:1.08em;height:1.08em}
+.uMain .uKnob{position:absolute;right:var(--edge);top:1.6em;z-index:14;display:none;width:auto;height:auto;padding:.7em .98em;font-size:.98em}
+body #root .uMain.uFold .controls{display:none}
+.uMain.uFold:not(.mode3.isUnit) .uKnob{display:flex}
+.uDock{position:absolute;bottom:0;left:0;right:0;background:#fff;z-index:26;padding:0 var(--edge);height:var(--dockplus);display:flex;align-items:center;gap:clamp(9px,1.75vw,30px);box-shadow:0 -4px 22px #28548307}
+.uDock button.uBtn{font-size:1em;padding:.7em .68em;gap:.56em;font-weight:560}
+.uDock button.uBtn svg{width:1.4em;height:1.4em}
+.uDock small{color:#546d8e;font-size:.86em;white-space:nowrap}
+.uDock :is(button.current){background:none;color:var(--dark)}
+.uMain.toolOpen .uDock button.current,.uMain.readingOpen .uDock [data-ui=data]{background:#eaf2ff;color:#1568eb}
+.uDock .timeline{flex:auto;max-width:30vw;gap:.46em;font-size:.9em;display:flex;align-items:center}
+.uDock .timeline input{min-width:4em;flex:1}
+.uDock .timeline output{font-size:1em;width:auto}
+.uDock .timeline .btn{font-size:1em;min-height:2.4em;padding:.38em .72em}
+.uDock .timeline button.primary{background:var(--tone);color:white}
+.uDock:has(.timeline)~*{}
+.uDock:has(.timeline) small{display:none}
+
+}
+@media screen{
+.uMain .uClose,.uMain .metrics,body #root .uMain #learn,.uMain .qxReason{display:none!important}
+body #root .uMain.toolOpen #learn,body #root .uMain.toolOpen .qxReason,.uMain.readingOpen .metrics{display:block!important;position:absolute;z-index:28;left:50%;right:auto;bottom:calc(var(--dockplus) + 12px);width:min(1100px,96%);min-width:0;transform:translateX(-50%);max-height:min(74vh,calc(100% - var(--dockplus) - 1em));height:auto;overflow:auto;overscroll-behavior:contain;border-radius:21px;border:1px solid #d5e3f5;box-shadow:0 16px 55px #123a7426,0 3px 14px #16386d0f;background:white;font-size:clamp(15px,1.05vw,20px);padding:0 1.4em .7em;margin:0;scrollbar-width:thin}
+body #root .uMain.toolOpen .qxReason summary,body #root .uMain.toolOpen #learn .tabs{display:flex;align-items:center;position:sticky;left:0;top:0;z-index:2;background:white;font-size:1em;gap:.85em;padding-right:0;font-weight:600;min-height:3.5em;height:auto}
+#root .uMain #learn .tabs button{min-width:0;font-size:1em;padding:.4em .75em;line-height:1.5;min-height:3em}
+.uMain .learnClose{margin-left:auto;color:#516380}
+.uMain.readingOpen .metrics{display:flex!important;align-items:center;gap:1em;width:min(93%,1050px);height:auto;max-height:50vh;padding:1.15em 3.8em 1.15em 1.35em;overflow:auto}
+.uMain.readingOpen .metrics #read{flex:1;min-width:0;height:auto;overflow:auto;flex-wrap:wrap}
+.uMain.readingOpen .metrics .value{font-size:1em;display:flex;min-width:6em;padding:.35em}
+.uMain.readingOpen .metrics .value strong{font-size:1.46em;line-height:1.4}
+.uMain.readingOpen .uClose{position:absolute;bottom:calc(var(--dockplus) + 21px);right:max(calc(50% - 515px),5%);z-index:30;display:flex!important}
+.uMain .controls .preset{min-height:0;height:auto;border:0;align-items:center;margin:0}
+.uMain.legacy .apparatus #paper, .uMain.legacy :is(#reasonStage,#aiLesson){display:flex;position:absolute;left:var(--edge);top:clamp(88px,12.8vh,148px);right:calc(var(--reserved) + var(--edge));width:auto;bottom:calc(var(--dockplus) + var(--edge));height:auto;min-height:0;border:0;border-radius:20px;background:#fff;overflow:auto;box-shadow:var(--frost);margin:0}
+.uMain.legacy :is(#reasonStage,#aiLesson){display:block}
+body #root .uMain.legacy .controls{top:clamp(88px,12.8vh,148px);max-height:calc(100% - var(--dockplus) - clamp(88px,12.8vh,148px) - var(--edge))}
+.uMain.legacy #paper{flex-direction:column}
+.uMain.legacy #paper .paperTop{display:flex;width:100%;align-items:center;flex:none;height:auto;min-height:3.75em;padding:.6em 1em;font-size:1em;gap:.56em}
+.uMain.legacy #paper .diagram{flex:1;min-height:0;height:auto;position:relative;display:flex;align-items:center;justify-content:center;overflow:auto}
+.uMain.legacy #paper .diagram #scene{min-width:0;min-height:0;width:100%;height:100%;overflow:auto}
+.uMain.legacy #paper .paperFoot{min-height:0;height:auto;flex:none;display:flex;justify-content:center;padding:.6em 1em;background:none}
+.uMain.legacy #paper .paperFoot:empty,.uMain .paperTop [data-act=zoom]{display:none}
+.uMain.legacy #paper .tip{display:flex;align-items:center;gap:.55em;max-width:100%;color:#506989;font-size:1em;white-space:normal}
+.uMain.legacy .rsShell{max-width:none;padding:1em 1.4em}
+.uMain.legacy #reasonStage .rsBody{min-height:0}
+.uMain.isAI.legacy #aiLesson{padding:.8em}
+.uMain.isAI.legacy #aiLesson>.aiPage{border:none;box-shadow:none}
+.uMain.mode3.isUnit .uKnob{display:none!important}
+body #root .uMain .controlName:only-child{display:none}
+body.uFocus #root>header,body.uFocus #root .uMain :is(.uDock,.controls,.uKnob,.uHead,.vActionWrap){display:none!important}
+body.uFocus #root .uMain{--reserved:0px;--dockplus:0px;height:100dvh}
+body.uFocus .vFrame{top:1em;bottom:4.2em}
+body.uFocus .vTools{bottom:.75em}
+#root>header[data-modern] .grow,.uDock>.grow{display:block;flex:auto}
+#root>header.player .brandText{display:flex}
+body #root #toast.on,body #toast.on{z-index:130}
+#root .uMain .qxBlock button{font-family:inherit}
+.uMain .controlName svg{pointer-events:none}
+.uMain .controlName .uBtn{min-height:2.85em}
+.uMain .controlName .uBtn span{pointer-events:none}
+@media(min-width:1600px){#root .uDock:has(.timeline) small{display:block}}
+@media(max-width:1150px){
+ body #root>header{gap:.46em}.uDock{gap:.55em}.uDock button.uBtn{padding:.64em .52em}.uDock:has(.timeline) button.uBtn{gap:.38em}.uDock:has(.timeline)>.grow,.uDock:has(.timeline)>.uBtn[data-ui=data] svg,.uDock:has(.timeline)>i{display:none}
+ .uDock .timeline{max-width:none;margin-left:auto}.uDock .timeline input{max-width:12vw}
+ .uHead{gap:.72em;max-width:calc(100% - var(--reserved) - 3 * var(--edge))}body #root .uHead h1{font-size:21px}
+ .vHint{font-size:12px}.vActionWrap{bottom:.97em}
+ .uMain .vTools{gap:0}.vTools .uBtn{padding:.48em .62em}
+}
+@media(max-width:959px){
+ body #root main.uMain{--reserved:0px}
+ body #root>header[data-modern]{gap:5px}
+ #root>header[data-modern]>.btn,#root>header[data-modern]>.uBtn{font-size:14px;padding-inline:.54em}
+ .uBrand{font-size:17px}.uSelect{font-size:15px}
+ .uHead{top:1.1em}.uMain .uKnob{top:1.15em}
+ body #root .uMain .controls,body #root .uMain.legacy .controls{top:14px;max-height:calc(100% - var(--dockplus) - 34px);z-index:24;box-shadow:0 8px 40px #0c386838}
+ .uDock>small,.uDock>.grow{display:none}
+ .uDock{justify-content:space-evenly;padding-inline:10px}
+ .uDock:has(.timeline)>.uBtn svg{display:none}
+ .uDock .timeline{max-width:43vw}
+ .vHint{display:none}.vActionWrap{max-width:27%;bottom:1.85em}
+ .uMain .vInfo{width:29vw}
+}
+@media(max-width:760px){
+ html[data-course]{--head:58px;--dock:60px;--edge:12px}
+ body #root>header[data-modern]{gap:.2em;padding:0 9px}
+ .uBrand{font-size:15px;gap:5px}.uBrand img{height:34px;width:34px}.uBrand:after{margin-left:.25em}
+ .uSelect .uBtn{padding:.68em 1.38em .68em .4em}.uSelect>svg{right:.12em}
+ #root>header[data-modern]>.btn,#root>header[data-modern]>.uBtn{padding:.44em .46em;font-size:15px}
+ #root>header[data-modern]>.btn>span,#root>header[data-modern]>.uBtn span{display:none}
+ #root>header[data-modern]>.btn.primary{min-height:2.32em;padding:.45em .7em}
+ .uSwitch{position:fixed;top:55px;left:50%;transform:translateX(-50%);max-width:96vw}
+ .uHead{max-width:calc(100vw - 105px);left:12px;gap:9px;top:13px}
+ body #root .uHead h1{font-size:clamp(16px,4.28vw,20px);line-height:1.38;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .uHead small{font-size:12px;margin-top:0}
+ .uHead .uTrip{padding:3px;margin-left:-6px;min-height:28px}.uMore{left:0;top:48px}
+ .uMain .uKnob{right:10px;top:13px;padding:.66em .82em;font-size:13px;gap:.34em}
+ .vFrame{top:111px;bottom:117px}
+ .vFrame canvas{width:100%;height:100%}
+ .vActionWrap{bottom:72px;right:0;width:100%;max-width:100%;justify-content:center;align-items:center}
+ .vActions{justify-content:center}
+ .vActions button{font-size:13px}
+ .vTools{bottom:14px;gap:3px;background:white;padding:.19em .5em}
+ .vTools .uBtn{padding:.65em .78em}
+ .vLabel{font-size:12px;padding:.18em .45em;max-width:74vw}
+ .uMain .vInfo{width:calc(100% - 24px);left:12px;bottom:116px}
+ .uDock{padding:0 .24em;gap:0}
+ .uDock>i{display:none}.uDock button.uBtn{flex-direction:column;font-size:12px;line-height:1.3;gap:.28em;min-height:3.7em;padding:.46em .54em;font-weight:560}
+ .uDock button.uBtn svg{width:1.52em;height:1.52em}
+ .uMain:has(.uDock .timeline){--dockplus:108px!important}
+ .uDock:has(.timeline){padding-top:46px}
+ .uDock:has(.timeline)>.uBtn svg,.uDock:has(.timeline)>.uBtn[data-ui=data] svg{display:block}
+ .uDock>.timeline{position:absolute;top:0;left:0;height:47px;width:100%;max-width:100%;justify-content:center;padding:6px 10px;border-bottom:1px solid #e0e5f2}
+ .uDock .timeline input{max-width:none;flex:1}
+ .uDock .timeline .btn{font-size:13px;padding:.34em .5em}
+ body #root .uMain.toolOpen #learn,body #root .uMain.toolOpen .qxReason{padding:0 12px .5em;width:97vw;bottom:calc(var(--dockplus) + 4px);max-height:calc(100% - var(--dockplus) - 16px);font-size:14px}
+ body #root .uMain.toolOpen #learn .tabs{gap:0;justify-content:space-between}
+ #root .uMain #learn .tabs button{font-size:12px;min-height:3.9em;padding:4px;font-weight:600}
+ #root .uMain #learn .tabs button svg{display:none}
+ #root .uMain #learn .tabs .learnClose{display:flex;margin:0}
+ #root .uMain #learn .tabs .learnClose svg{display:block;width:18px}
+ body #root .uMain.readingOpen .metrics{padding:12px;width:96vw;gap:7px;flex-direction:column;font-size:14px}
+ .uMain.readingOpen .metrics #read{max-width:100%;justify-content:center}
+ .uMain.readingOpen .metrics .value{font-size:13px;min-width:58px}
+ .uMain.readingOpen .uClose{right:4vw;bottom:calc(var(--dockplus) + 18px)}
+ .uMain.legacy .apparatus #paper,.uMain.legacy :is(#reasonStage,#aiLesson){top:75px;left:8px;right:8px;bottom:calc(var(--dockplus) + 8px);border-radius:13px}
+ .uMain.legacy #paper .paperTop{font-size:12px;gap:4px}
+ .uMain.legacy #paper .tip{font-size:12px}
+ .uMain.legacy #reasonStage{padding:9px}
+ .uMain.legacy #paper .diagram svg#scene{min-height:0}
+ .uMain.legacy #paper .diagram #scene.activitySurface{height:100%}
+ #root>header.player>.identity{display:none}
+}
+@media(max-height:540px) and (orientation:landscape){
+ html[data-course]{--head:45px;--dock:43px}
+ .uHead{top:9px}.uHead small{display:none}
+ .uMain .uKnob{top:8px}.uMain .vFrame{top:44px;bottom:48px}
+ .uMain .vTools{bottom:4px;font-size:12px}.uMain .vActionWrap{bottom:5px;right:12px;width:auto}.vHint{display:none}
+ body #root .uMain:not(.uFold) .controls{top:10px;max-height:calc(100% - var(--dockplus) - 22px)}
+ .uMain.legacy .apparatus #paper,.uMain.legacy :is(#reasonStage,#aiLesson){top:54px}
+ .uMain .uDock small{display:none}
+}
+@media(max-width:365px){.uBrand strong{font-size:13px}#root>header[data-modern]>.btn,#root>header[data-modern]>.uBtn{font-size:13px}.uBrand img{width:28px}#root>header[data-modern]>.btn.primary{padding-inline:.42em}}
+}
+@media screen{
+body:not(.embedded):is(.lab,.playing,.my,.editing){--head:clamp(60px,7.6vh,85px)}
+#root>header[data-modern]>.btn.topPlay svg{display:block!important;flex:none}
+.uHead .uTrip svg{stroke-width:3.2;opacity:.85}
+.uMain .vFrame{overflow:hidden}
+.uDock .timeline .btn{flex:none}
+.uMain.mode3 .vFrame:before{bottom:1%}
+.uMain .vWorld .vActions button{font-weight:580}
+@media(max-width:760px){
+body:not(.embedded):is(.lab,.playing,.my,.editing){--head:58px}
+#root>header[data-modern]>.btn,#root>header[data-modern]>.uBtn{flex-shrink:0;padding-inline:.35em}
+.uMain .vFrame{top:75px;bottom:111px}
+}
+@media(max-height:540px) and (orientation:landscape){
+body:not(.embedded):is(.lab,.playing,.my,.editing){--head:45px}
+}
+}
+@media screen{
+#time{--pct:0%}
+dialog.platePopup{padding:0;width:min(96vw,93vh,1060px);max-width:none;max-height:95dvh;border:none;font:500 clamp(15px,1.11vw,21px)/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#142b43;border-radius:20px;background:white;overflow:auto}
+.platePopup .plateTop,.plateEnd{display:flex;align-items:center;justify-content:space-between;gap:.6em;padding:.5em 1.2em}
+.plateTop span{flex:auto;color:#597a96;font-size:.9em}
+.plateTop strong{font-size:1.22em}
+.plateArt{width:100%;position:relative;line-height:0}
+.plateArt img{display:block;width:100%;height:auto}
+.plateArt button{border:2px solid white;background:#145ee7;color:white;border-radius:25px;min-width:2em;height:2em;padding:0 .46em;line-height:1;font-weight:600;font-size:clamp(14px,1.21vw,21px);position:absolute;transform:translate(-50%,-50%);white-space:nowrap;box-shadow:0 2px 12px #06223961,0 0 0 5px #ffffff61}
+.platePopup.named .plateArt button{font-size:clamp(11px,1.06vw,17px)}
+.plateArt button:hover,.plateArt button[aria-pressed=true]{background:#073070;box-shadow:0 0 0 6px #ffd43cba}
+.plateText{padding:1.2em 1.45em;min-height:5.2em;line-height:1.7}
+.plateText strong,.plateEnd button{color:#1262e6}
+.plateText p{margin:0}
+.plateEnd{border-top:1px solid #dce6f2}
+.plateEnd small{color:#5b7291}
+.plateEnd button{background:#eef5fe}
+@media(max-width:540px){.plateEnd{padding:9px}.plateEnd small{font-size:11px}.plateArt button{min-width:2.05em}.platePopup.named [data-pin="4"]{margin-left:-9px}.platePopup.named [data-pin="0"]{margin-left:9px}.plateText{padding:14px 18px}}
+}
+.platePopup .plateArt button[data-pin]:active{transform:translate(-50%,-50%)}
+
+.vGuide{position:absolute;height:2px;top:0;left:0;transform-origin:0 0;background:#fff;box-shadow:0 1px 4px #0f3a4c50;z-index:2;pointer-events:none}
+.vGuide:before{content:'';width:11px;height:11px;position:absolute;left:-5px;top:-4.5px;background:white;border-radius:50%;box-shadow:0 2px 7px #12476363}
+@media(min-width:1100px){.vWorld .vLabel{font-size:clamp(15px,1.19vw,26px)}.uMain .vTools{gap:.56em}.uMain .vTools .uBtn{padding:.58em .88em}.uMain .vTools .uBtn svg{width:1.48em;height:1.48em}body #root .uHead h1{font-size:clamp(24px,2.18vw,48px)}}
+@media(max-width:950px){.uMain .vWorld .vActions button{padding:.49em .72em}}
+
+@media screen{
+.libraryName{display:flex;align-items:center;color:#162e50;gap:.52em;margin:0 .13em .86em}
+.libraryName strong{font-size:1.17em;font-weight:680}
+.libraryName>svg{width:1.34em;height:1.34em;color:#246bdf}
+.libraryName .uBtn{margin-left:auto;padding:.3em}
+body.lab #root>.rail{overscroll-behavior:contain}
+body.lab .rail .allModels{margin:0;flex:none}
+body.lab .rail .group .btn.chosen{color:#095cc9;background:#e7f1ff;font-weight:660}
+body.lab .rail .group .btn.chosen svg{color:#0965dc}
+body.lab .rail .search,.rail .libraryName{flex-shrink:0}
+body.lab #root>.rail #switcher{flex:none}
+body.lab #root>.rail input[type=search]{min-width:0;width:100%;font-family:inherit;font-size:1em}
+body.lab #root>.rail .group button{line-height:1.39}
+body.lab #root>.rail .group button.btn span{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left}
+body.lab #root>.rail .segments .btn{min-width:0}
+body.lab #root>.rail .group h3 {font-size:.88em; font-weight:570}
+body.lab #root>.rail .group h3:after{background:#e8eef6}
+body.lab #root>.rail .group h3.rsHeading{font-weight:650;font-size:.9em}
+body.lab #root>.rail .domain .btn svg{flex:none}
+body.lab #root>.rail .domain .btn {min-width:0;line-height:1.27}
+body.lab #root>.rail .domain .btn span{display:block;overflow:visible;white-space:normal;min-width:0}
+body.lab #root>.rail .segments .btn:not(.selected){color:#49617c}
+body.lab #root>.rail #modelList{margin:3px -.25em 0;padding-inline:.1em}
+.uMain .vInfo{max-height:49%;overflow:auto;overflow-wrap:anywhere}
+.uMain .vInfo:not([hidden]){z-index:16}
+.uMain .vActionWrap:has(.vActions:empty):has(.vHint:empty){display:none}
+.vHint:empty{display:none}
+.uHead .uMore{left:0;top:3.35em}
+.uMain .uMore>.uBtn{justify-content:flex-start}
+.uMain .uText{flex:1 1 auto}
+.uHead>.uTrip{flex:none}
+.uMain .uHead:has(.btn[data-act=apply]){align-items:center}
+.uMain .uHead .btn[data-act=apply]{font-size:.88em}
+body.uFocus #root>.rail,body.uFocus #root>.shade{display:none!important}
+body.uFocus #root main.uMain{--reserved:0px!important;--dockplus:0px!important;width:100%!important;margin-left:0!important;height:100dvh!important}
+body.uFocus #root .vFrame{inset:10px 0 4.8em}
+body.uFocus #root .vTools{left:50%;bottom:.7em}
+@media(min-width:960px){
+ body.lab{--shelf:clamp(213px,17.05vw,314px);--wide:clamp(228px,18.5vw,354px)}
+ body.lab #root>.rail{visibility:visible;transform:none;transition:none;position:fixed;top:var(--head);bottom:0;width:var(--shelf);z-index:19;box-shadow:none;border-top:1px solid #e8eff9;border-right:1px solid #dbe7f6;padding:1.22em .94em .2em;font-size:clamp(14px,1.01vw,18px);background:white}
+ body.lab #root>.rail .libraryName .uBtn,body.lab #root>header[data-modern]>[data-ui=library],body.lab.drawer #root>.shade{display:none!important}
+ body.lab #root>main.uMain{margin-left:var(--shelf);width:calc(100% - var(--shelf))}
+ body.lab #root>.rail .search{height:2.72em;margin-bottom:.78em;font-size:.94em}
+ body.lab #root>.rail .domain{grid-template-columns:repeat(3,minmax(0,1fr));gap:.29em .12em; margin-bottom:.8em}
+ body.lab #root>.rail .domain .btn{font-size:.94em;min-height:2.64em;padding:.27em .16em;flex-direction:row;gap:.28em}
+ body.lab #root>.rail .domain .btn svg{height:1.12em;width:1.12em}
+ body.lab #root>.rail .segments{padding:.23em;gap:.18em;margin-bottom:.46em}
+ body.lab #root>.rail .segments .btn{font-size:.92em;padding-inline:0;flex:1;min-height:2.13em}
+ body.lab #root>.rail #modelList .group .btn{font-size:1em;min-height:2.66em;gap:.65em;padding:.52em .65em;border-radius:.64em}
+ body.lab #root>.rail .allModels button.btn{font-size:.95em}
+ body.lab #root>main.uMain .uHead{top:1.35em}
+ body.lab #root>main.uMain .uHead h1{font-size:clamp(22px,1.96vw,42px)}
+ body.lab #root>main.uMain .uHead small{font-size:.94em}
+ body.lab #root>main.uMain .vFrame{top:clamp(72px,10.75vh,128px);bottom:clamp(78px,10.2vh,130px)}
+ body.lab #root>main.uMain .controls{border-radius:1.08em;padding-inline:1.01em;top:var(--edge);max-height:calc(100% - var(--dockplus) - var(--edge) - 7.5em);font-size:clamp(14px,.986vw,18px)}
+ body.lab #root>main.uMain .controlName .uBtn{padding:.78em 0;font-size:1.17em}
+ body.lab #root>main.uMain .controls .field{padding:.31em 0}
+ body.lab #root>main.uMain .controls .controlName{margin-bottom:.47em}
+ body.lab #root>main.uMain .controls .toggle{margin-top:.48em;padding:.78em 0}
+ body.lab .uDock{gap:clamp(8px,1.14vw,25px)}
+ .uMain .vTools{left:calc((100% - var(--reserved))/2);bottom:clamp(14px,2.9vh,46px);gap:.18em;padding:.2em .64em}
+ .uMain .vTools .uBtn{padding:.51em .69em}
+ .uMain .vTools .uBtn svg{width:1.35em;height:1.35em}
+ .vActionWrap{max-width:34%;bottom:2.55%}
+ body.lab .vActions{gap:.42em}
+ body.lab .vActions button{padding:.5em .78em}
+ body.lab .vHint{text-align:right}
+ .vWorld:has(.vInfo:not([hidden])) .vInfo{bottom:5.76em}
+ body.lab .vLabel{font-size:clamp(13px,1.065vw,22px)}
+ body.lab .uDock:has(.timeline){gap:.58em}
+ body.lab .uDock:has(.timeline)>.grow{display:none}
+ body.lab .uDock .timeline{margin-left:auto;max-width:28vw}
+ body.lab .uDock:has(.timeline) small{display:none}
+}
+@media(min-width:960px) and (max-width:1299px){
+ body.lab .uDock{gap:.41em;padding-inline:1.05em}
+ body.lab .uDock>.uBtn{padding-inline:.56em}
+ body.lab .uDock:has(.timeline)>.uBtn{padding-inline:.35em;font-size:13px}
+ body.lab .uDock:has(.timeline)>.uBtn svg,body.lab .uDock:has(.timeline)>i{display:none}
+ body.lab .uDock .timeline{max-width:none}
+ body.lab .uDock .timeline input{max-width:13vw}
+ .uMain .vTools{gap:0;padding-inline:.36em}
+ .uMain .vTools .uBtn{padding:.5em .56em}
+ .vActionWrap{max-width:36%}
+ body.lab #root>main.uMain .controls{padding-inline:.88em}
+ body.lab .vActions button{font-size:.89em;padding:.47em .63em}
+ .uMain .vActionWrap{bottom:1.05em}
+ .vHint{font-size:12px}
+}
+@media(min-width:960px) and (max-width:1099px){
+ body.lab #root>main.uMain:not(.uFold) .controls{font-size:13px}
+ body.lab .uDock>small{display:none}
+ body.lab .uDock .timeline input{max-width:10vw}
+ body.lab .uDock .timeline{gap:.36em}
+ body.lab .vHint{display:none}
+ .uMain .vActionWrap{bottom:1.37em}
+}
+@media(max-height:710px){
+ body.lab #root>.rail .libraryName{display:none}
+ body.lab #root>.rail{padding-top:.8em}
+ body.lab #root>.rail .domain .btn{min-height:2.35em}
+}
+@media(max-height:490px){body.lab #root>.rail #switcher{max-height:36vh;overflow:auto}}
+@media(max-width:959px){
+ .uMain .uHead{max-width:calc(100% - 112px)}
+ .uHead .uText h1{line-height:1.35}
+ .uMain.noCtl .uHead,.uMain.isUnit .uHead{max-width:calc(100% - 32px)}
+ .uMain .vActionWrap:has(.vActions:empty){display:none}
+ .uMain .vInfo{width:min(350px,92%);bottom:6em}
+}
+@media(max-width:760px){
+ .uMain:not(:has(.vActions button)) .vFrame{bottom:67px}
+ .uMain .vInfo{bottom:113px}
+ .uMain .vActions{gap:.48em}
+ .uMain .vWorld .vActions button{padding:.44em .79em}
+}
+@media(orientation:landscape) and (max-height:540px){
+ body #root main.uMain .vFrame{top:48px;bottom:54px}
+ .uMain .vActionWrap{max-width:34%}
+}
+}
+
+
+@media screen {
+body.lab #root>.rail .domain .btn[data-long] svg {display:none}
+body.lab #root>.rail .domain .btn[data-long] {letter-spacing:-.01em;font-size:clamp(12px,.92vw,16px);white-space:nowrap;padding-inline:0}
+body.lab #root>.rail .domain .btn span {letter-spacing:-.02em}
+body.lab #root>.rail .domain .btn span {text-wrap:balance}
+body.lab #root>.rail .domain .btn[data-long] span {overflow-wrap:normal}
+.uMain .vWorld[data-lesson="lever"] .vFrame:before{bottom:calc(50% - min(20.75cqw,46.8cqh));width:43%;left:29%;height:7.5%;filter:blur(4px)}
+.uMain .vWorld[data-lesson="lever"] .vFrame{container-type:size}
+.uMain dialog.uActivity[open]{display:block;position:fixed;inset:0;padding:0;margin:auto;border:0;border-radius:20px;overflow:auto;background:#fff;width:min(1080px,94vw);height:max-content;max-height:92dvh;scrollbar-width:thin;font-size:16px;color:var(--dark)}
+.uActivity::backdrop{background:#0a21496b;backdrop-filter:blur(4px)}
+.uActivity .activityHead{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:space-between;z-index:12;font-size:1.12em;padding:.52em 1.16em;border-bottom:1px solid #e0ebf6}
+.uActivity .activityHead .uBtn{padding:.38em}
+.uActivity #reasonStage{border:0;max-width:none;min-height:0;width:100%;border-radius:0}
+body #root .uMain .uActivity .workspace{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(240px,27%);padding:1em;gap:1em;height:auto;max-height:none}
+body #root .uMain .uActivity .workspace #paper {height:clamp(350px,56vh,570px);border:none;display:flex;flex-direction:column;overflow:auto;min-width:0;border-radius:12px;background:#f5f9ff;margin:0}
+body #root .uMain .uActivity .workspace :is(.paperTop,.paperFoot,.metrics){display:none!important}
+body #root .uMain .uActivity .workspace .diagram {flex:1;display:flex;position:relative;overflow:auto;min-height:0}
+body #root .uMain .uActivity .workspace #scene {width:100%;height:100%;min-height:0}
+body #root .uMain .uActivity .workspace .controls {display:block;position:relative;inset:auto;width:auto;height:auto;max-height:none;box-shadow:none;border-radius:0;border:0;padding:.3em;overflow:visible;min-width:0}
+.uActivity .controlName{display:none}
+.uActivity .uReset{margin-top:1em}
+@media(max-width:760px) {
+ body #root .uMain .uActivity .workspace{grid-template-columns:1fr;gap:.4em;padding:.54em}
+ body #root .uMain .uActivity .workspace #paper {height:clamp(285px,41vh,440px)}
+ body #root .uMain .uActivity .workspace .controls .fields{display:flex}
+ .uMain .uActivity .activityHead{font-size:1em}
+ .uMain .uActivity .controls .param{padding:0}
+ .uMain .uActivity .controls .stRow{display:flex}
+}
+}
+
+
+@media screen and (min-width:960px){
+ body.lab #root>main.uMain.uFold .uHead{max-width:calc(100% - 10em)}
+ body.lab #root>main.uMain.uFold:is(.isUnit,.noCtl) .uHead{max-width:calc(100% - 3 * var(--edge))}
+ body.lab #root>.rail .domain .btn[data-long] span{white-space:nowrap}
+ body.lab #root>.rail .group button.btn.chosen{background:var(--tint);color:var(--accent)}
+ body.lab #root>.rail .group button.btn.chosen svg{color:var(--accent)}
+ body.lab #root>.rail .libraryName>svg{color:var(--accent)}
+ .uMain .uDock .timeline{min-width:0}
+}
+
+@media screen{
+.vWorld .vTune,.vWorld .vDelta{position:absolute;--blue:#1466e8;z-index:21;color:#173455;font:520 clamp(14px,1vw,17px)/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.vWorld .vTune{width:clamp(273px,20vw,350px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;background:white;border:1px solid #d3e3f7;box-shadow:0 14px 38px #163a6633,0 3px 6px #1132620b;border-radius:17px;padding:0 1.08em .86em}
+.vWorld .vTune.orange{--blue:#d2540f}
+.vTune .vTuneHead,.vTune .vTuneLine,.vTune .vTuneNum,.vTune .vTuneValue{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+.vTune .vTuneHead{position:sticky;top:0;background:#fff;z-index:1;font-size:1.08em;border-bottom:1px solid #e2ebf7;padding:.72em 0 .58em;color:var(--dark)}
+.vTune .vTuneHead strong{font-weight:690;line-height:1.32;text-wrap:balance;overflow-wrap:anywhere}
+.vTune .vTuneHead strong:before{content:'';display:inline-block;width:.61em;height:.61em;border-radius:100%;background:var(--blue);margin-right:.5em;vertical-align:.08em}
+.vTune button{display:inline-grid;place-items:center;cursor:pointer;appearance:none;font-family:inherit;font-weight:520;font-size:20px;line-height:1;border:none;color:var(--blue);background:#eff5ff;padding:0;border-radius:9px;width:32px;height:32px;flex:none}
+.vTune .vTuneHead button{background:transparent;color:#617693;width:29px;height:29px;margin-right:-.35em}
+.vTune button:hover{background:#dfebff}
+.vTune button:disabled{opacity:.4;cursor:default}
+.vTune button:focus-visible,.vTune input:focus-visible,.vTune select:focus-visible{outline:2px solid #458bf7;outline-offset:2px}
+.vTune .vTuneRow{margin-top:.85em}
+.vTune .vTuneLabel{font-size:.96em;font-weight:580;overflow-wrap:anywhere;flex:auto}
+.vTune .vTuneNum{gap:.28em;flex:none}
+.vTune .vTuneValue{border:1px solid #d5e3f4;min-width:5.9em;max-width:9em;height:32px;justify-content:center;border-radius:8px;padding-inline:.2em .44em;gap:.24em}
+.vTune .vTuneValue input{background:none;width:3.08em;min-width:0;border:0;font:inherit;padding:0;color:#103158;font-weight:650;font-variant-numeric:tabular-nums;text-align:right;appearance:textfield;height:auto}
+.vTune .vTuneValue input:only-child,.vTune .vTuneValue:has(span:empty) input{text-align:center;width:4.1em}
+.vTune .vTuneValue input::-webkit-outer-spin-button,.vTune .vTuneValue input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.vTune .vTuneValue span{color:#516787;font-size:.94em;line-height:1.1}
+.vTune .vTuneRange{width:100%;margin-top:.42em;--track:var(--blue);height:23px}
+.vTune select{max-width:65%;min-width:0;border:1px solid #cedff2;border-radius:8px;padding:.42em .45em;color:#173455;appearance:auto;font:inherit;line-height:1.35;background:#f8fbff}
+.vTune p{color:#526989;font-size:.89em;line-height:1.56;margin:.66em 0 0;padding:.67em 0 0;border-top:1px solid #e2ebf7}
+.vWorld .vDelta{color:white;pointer-events:none;z-index:9;background:#112f57ed;box-shadow:0 5px 18px #0d244d22;padding:.51em .88em;border-radius:10px;font-weight:580;white-space:pre-wrap;text-align:center}
+.vWorld .vLabel[data-direct=true]{border-color:#bad6f7}
+.vWorld .vLabel[data-direct=true]:focus-visible{outline:3px solid #2075ed;outline-offset:2px}
+.vWorld[data-lesson=lever] .vLabel[data-direct=true]:after{content:'';display:inline-block;margin-left:.54em;width:.39em;height:.39em;border-right:.11em solid currentColor;border-bottom:.11em solid currentColor;transform:translateY(-.17em) rotate(45deg);vertical-align:middle}
+@media(max-width:760px){
+ .vWorld .vTune{width:min(315px,92vw);padding-inline:1em}
+ .vTune button,.vTune .vTuneValue{height:36px}
+ .vTune button{width:36px}
+ .vTune .vTuneValue input{font-size:16px}
+ .vWorld .vDelta{font-size:13px}
+}
+}
+
+
+@media screen{
+ .vWorld .vTune.vLeverEdit{width:clamp(262px,18.2vw,316px);padding:0 .96em .65em}
+ .vTune.vLeverEdit .vTuneHead{padding:.52em 0 .45em}
+ .vTune.vLeverEdit .vTuneHead small{font-size:.77em;color:#516785;font-weight:460;margin-right:auto;margin-left:.45em}
+ .vTune.vLeverEdit .vTuneRow{margin-top:.7em}
+ .vTune.vLeverEdit .vTuneNum{gap:.41em}
+ .vTune.vLeverEdit .vTuneValue{min-width:5.8em}
+ .vTune.vLeverEdit .vTuneRange{margin-top:.24em}
+ .vTune.vLeverEdit.orange button:not([aria-label="关闭调节"]){background:#fff3e9}
+ .vTune .vTuneValue input:focus{background:#eff6ff}
+ .vTune button{touch-action:manipulation}
+ .vWorld .vLabel[data-direct=true]{cursor:pointer;pointer-events:auto;touch-action:manipulation;transition:background-color .14s,border-color .14s}.vWorld .vLabel[data-direct=true]:hover{background-color:#f1f7ff;border-color:#68a6f8}
+}
