@@ -33,7 +33,7 @@ await p.mouse.move(1,1);await p.screenshot({path:'qa/balance-test.png'})
 await f.click('[data-ui=extra-0]')
 vals=await read();assert.equal(vals.l*vals.a,vals.r*vals.b)
 await f.click('[data-ui=reset]');assert.equal((await read()).a,initial.a)
-await f.click('[data-act=category][data-val=光学]')
+await f.click('.atlasSection:visible');await f.click('[data-act=category][data-val=光学]')
 await f.click('[data-act=model][data-val=reflection]');await f.waitForSelector('.vWorld[data-ready=true]')
 assert.equal(await f.locator('.vTools [data-ui=spin]').count(),0)
 await f.click('[data-ui=fold]');assert(!await f.isVisible('.controls'));await f.click('.uKnob')
@@ -57,7 +57,7 @@ for(const [k,id,orbit] of [['geo','globe',true],['geo','age',false],['chem','mol
   await frame.click('[data-ui=restore]');assert.equal(await frame.getAttribute('[data-ui=spin]','aria-pressed'),'false')
  }
  if(k==='math'){
-  await frame.getByText('核心公式',{exact:true}).click()
+  await frame.click('.mathExpression:visible')
   assert((await frame.innerText('.vInfo')).length>12)
   await frame.click('[data-ui=note]')
  }

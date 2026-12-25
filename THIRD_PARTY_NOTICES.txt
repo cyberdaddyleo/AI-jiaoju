@@ -4,7 +4,18 @@
 
 Natural Earth
 地球表面贴图取自 Natural Earth I 1∶50m（NE1_50M_SR_W，公有领域）。
+区域图采用 Natural Earth 1:50m 自然地理矢量数据与 NOAA NGDC ETOPO1 地形网格（简化，纵向夸张，仅供教学）。
+Amante, C. and B. W. Eakins (2009). ETOPO1. NOAA NGDC. https://doi.org/10.7289/V5C8276M (2026-12-25)
 Made with Natural Earth. https://www.naturalearthdata.com/
+
+课堂媒体与数据
+全部英语朗读采用 Seed Audio 1.5 合成。语文朗读使用 Kokoro v1.1 中文语音，处理工具为 sherpa-onnx。
+https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
+https://github.com/k2-fsa/sherpa-onnx
+网页分发已生成的录音，不含上述服务密钥、语音模型权重或语音引擎。
+分子演示使用 RDKit 离线计算的示意坐标，网页不包含 RDKit 程序。
+https://www.rdkit.org/
+地理选科图中的地形也取样自 ETOPO1。地表高差经过视觉夸张，非测绘数据。
 
 Three.js r180
 https://threejs.org/
@@ -51,7 +62,7 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
----
+———
 
 The following Lucide icons are derived from the Feather project:
 

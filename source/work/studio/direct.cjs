@@ -42,10 +42,15 @@ try{
  await tap(mid+20*s,cy-2.6*s);await assertVisible();assert(await f.isVisible('[data-tune=r]'))
  await trigger(f.locator('.vTune button[aria-label=增加重力]'));assert.equal((await read()).r,4)
  await p.keyboard.press('Escape')
- await tap(mid-42*s,cy-11.75*s-42*s*.073);console.log('scale',await read());assert(Math.abs((await read()).a-42)<=1)
+ // The engraved ruler and the labels use the same centimetre scale.
+ // Account for the current tilt and the 0.765-unit offset of the label.
+ const anchor=await bpos()
+ s=(mid-anchor.x-anchor.width/2)*2/38
+ const beamY=anchor.y+anchor.height*.5+(.765/.078*.991+19*.073)*s
+ await tap(mid-42*s,beamY-42*s*.073);console.log('scale',await read());assert(Math.abs((await read()).a-42)<=1)
  await snap('scale')
  if(mobile){
-  const start=mid-42*s,y=cy+1.9*s
+  const start=mid-42*s,y=beamY+8.67*s
   await touch('touchStart',[[start,y]])
   for(let i=1;i<=7;i++)await touch('touchMove',[[start+2*s*i,y]])
   await touch('touchEnd',[]);await p.waitForTimeout(160)
@@ -62,8 +67,12 @@ try{
  const tag=b1.locator('.vLabel:visible').filter({hasText:'细胞核'}).first()
  assert(await tag.isVisible())
  const rect=await tag.boundingBox();await tap(rect.x+rect.width/2,rect.y+rect.height/2)
- console.log('nucleus',await b1.innerText('.vInfo'))
- assert((await b1.innerText('.vInfo')).includes('细胞核'))
+ const visible=b1.locator('.atlasSide[data-face=part]:visible .atlasContent,.vInfo:visible')
+ assert.equal(await visible.count(),1,'one visible explanation')
+ const note=await visible.innerText()
+ console.log('nucleus',note)
+ assert(note.includes('细胞核')&&note.includes('遗传物质'))
+ assert.equal(await b1.evaluate(()=>p.focus),0)
  await snap('cell')
  assert.deepEqual(errors,[])
  console.log('PASS direct interactions',mobile?'touch':'mouse')

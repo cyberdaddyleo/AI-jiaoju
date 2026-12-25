@@ -1,0 +1,471 @@
+/* Native controls stay mounted for export and for the compatibility renderer. */
+body #root main.hasDialog.mode3{
+ --studio-accent:#087d72;--ink:#122f4a;
+ --player-height:clamp(146px,17.75vh,228px);
+ --player-edge:clamp(14px,2.4vh,35px);
+ --desk-border:1px solid #ccdfeb;
+ background:radial-gradient(ellipse 69% 68% at 38% 36%,#fffefa 11%,#f2fbfc 62%,transparent),linear-gradient(160deg,#e8f5f7,#d2eaf2);
+}
+body #root main.hasDialog.mode3:before{opacity:.55}
+body #root main.hasDialog .uHead small{letter-spacing:.012em;font-weight:560;color:#467473}
+body #root main.hasDialog.mode3 .vActionWrap,body #root main.hasDialog.mode3 .controls>:not(.controlName,.voiceView){display:none!important}
+body #root main.hasDialog.mode3 .vWorld .vFrame{top:clamp(72px,9.6vh,122px);bottom:calc(var(--player-height) + var(--player-edge) + .28em)}
+body #root main.hasDialog.mode3 .vWorld .vTools,body #root main.hasReading.mode3 .vWorld .vTools{
+ top:1.48em;right:calc(var(--reserved) + var(--edge));bottom:auto;left:auto;transform:none;gap:.18em;font-size:.94em;box-shadow:0 3px 13px #315c7920;border:1px solid #d7e5ed;background:#fffffff5
+}
+body #root main.uFold:is(.hasDialog,.hasReading).mode3 .vWorld .vTools{right:calc(var(--edge) + 7.2em)}
+body #root main:is(.hasDialog,.hasReading) .vTools .uBtn{padding:.5em .61em}
+body #root main:is(.hasDialog,.hasReading) .vTools .uBtn svg{width:1.3em;height:1.3em}
+body #root main.hasDialog.mode3:not(.uFold) .controls{
+ display:flex;flex-direction:column;align-items:stretch;max-height:calc(100% - var(--dockplus) - 2 * var(--edge));height:calc(100% - var(--dockplus) - 2 * var(--edge));
+ overflow:hidden;background:#ffffffeb;padding:0 1em;border:var(--desk-border);border-radius:1.35em;box-shadow:0 13px 36px #31597510,0 2px 4px #31597507
+}
+body #root main.hasDialog.mode3 .controls .controlName{border-bottom:0;margin:0;padding:.18em 0;min-height:3.55em;flex-shrink:0}
+.hasDialog .controlName svg{color:var(--studio-accent)}
+.hasDialog :is(.voiceView,.voicePlayer) button{
+ -webkit-tap-highlight-color:transparent;display:inline-flex;cursor:pointer;min-width:0;align-items:center;justify-content:center;gap:.4em;
+ padding:.35em .49em;line-height:1.3;border:none;font:inherit;font-weight:610;color:#48637a;border-radius:.72em;background:none;transition:background .16s,box-shadow .16s,color .16s;touch-action:manipulation
+}
+.hasDialog [data-say] svg{width:1.28em;height:1.28em;flex:none}
+.hasDialog [data-say]:focus-visible,.hasDialog input.voiceScrub:focus-visible{outline:3px solid #f4a22d;outline-offset:1px}
+.hasDialog [data-say]:hover{background:#eaf6f4;color:var(--studio-accent)}
+.hasDialog [data-say][aria-pressed=true]{background:#dff3ee;color:#086e63}
+.hasDialog [data-say][hidden],.hasDialog .voicePlayer [hidden]{display:none!important}
+.voiceView{display:flex;flex-direction:column;flex:1;min-height:0}
+.hasDialog .voiceRoles{display:grid;grid-template-columns:1.32fr 1fr 1fr;padding:.26em;background:#edf4f7;border-radius:.88em;gap:.13em;margin:0 0 .82em}
+.hasDialog .voiceRoles button{font-size:.95em;white-space:nowrap;padding:.58em .19em;letter-spacing:-.02em}
+.hasDialog .voiceRoles [aria-pressed=true]{background:#087b71;color:#fff;box-shadow:0 3px 7px #22635a31}
+.hasDialog .voiceList{display:flex;position:relative;flex:1;min-height:0;flex-direction:column;gap:.36em;overflow:auto;margin:0 -.4em;padding:.1em .12em 1em;scrollbar-width:thin;scrollbar-color:#c2dde3 transparent;overscroll-behavior:contain}
+.hasDialog .voiceList button{display:flex;flex:1 0 auto;min-height:3.55em;justify-content:flex-start;align-items:center;padding:.78em .68em;gap:.72em;line-height:1.46;color:#2a4359;text-align:left;border:1px solid transparent;border-radius:.94em;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-size:1.075em;font-weight:480}
+.hasDialog .voiceList button+button:not([aria-current=step]):not([aria-current=step]+*){box-shadow:0 -1px #e8eff2}
+.hasDialog [data-who]{--role:#007b71;--soft:#e3f5ef;--edge2:#cae8df}
+.hasDialog [data-who=B]{--role:#b85824;--soft:#fff0df;--edge2:#fbdebd}
+.hasDialog .voiceList b,.voiceSpeaker b{display:grid;align-items:center;justify-content:center;flex:none;border-radius:50%;width:1.98em;height:1.98em;font-size:.95em;color:var(--role);background:var(--soft);font-weight:730}
+.hasDialog .voiceList button[aria-current=step]{color:#102f43;font-weight:630;box-shadow:none;background:var(--soft);border-color:var(--edge2)}
+.hasDialog .voiceList button[aria-current=step] b,.voiceSpeaker b{color:white;background:var(--role)}
+.voiceFoot{padding:.8em 0;display:flex;align-items:center;justify-content:space-between;gap:.3em;flex-shrink:0;border-top:1px solid #e3ecef}
+.hasDialog .voiceFoot button{font-size:.98em;padding:.6em .75em}
+.hasDialog .voicePlayer{
+ position:absolute;z-index:7;left:var(--edge);right:calc(var(--reserved) + var(--edge));bottom:var(--player-edge);
+ margin:auto;width:auto;max-width:70em;height:var(--player-height);display:flex;flex-direction:column;justify-content:center;
+ border:var(--desk-border);background:#fffffff2;backdrop-filter:blur(16px);border-radius:1.55em;padding:.62em 1.45em .67em;
+ box-shadow:0 14px 27px -9px #446d7c24,0 1px 5px #254c5d06;font-size:clamp(13px,1vw,22px);color:var(--ink)
+}
+.voiceCaption{display:flex;min-height:0;flex:1;align-items:center;gap:1.19em;padding:.35em 0 .7em}
+.voiceSpeaker{display:flex;flex-direction:column;align-items:center;gap:.32em;min-width:3.6em;font-size:.94em;color:var(--role);font-weight:600}
+.voiceSpeaker b{width:2.25em;height:2.25em;font-size:1.18em}
+.voiceLines{flex:1;min-width:0;max-height:100%;overflow:auto;scrollbar-width:thin;text-align:left}
+.voiceLines strong{display:block;line-height:1.28;font:670 clamp(20px,min(1.84vw,3.25vh),46px)/1.23 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.014em;color:#112f46;text-wrap:pretty}
+.voiceLines strong.long{font-size:clamp(18px,min(1.61vw,2.94vh),41px)}
+.voiceLines .keyWord{color:var(--role)}
+.voiceLines .sayWord{color:#132e34;background:#ffe79e;box-shadow:0 0 0 .05em #ffe79e;border-radius:.13em}
+.voiceLines p{margin:.36em 0 0;line-height:1.43;font-size:1.05em;color:#516d80;font-weight:480}
+.hasDialog .voiceCaption [data-say=demo]{color:var(--role);background:var(--soft);font-size:1.25em;width:2.1em;height:2.1em;border-radius:50%;padding:0;flex:none}
+.voiceTransport{border-top:1px solid #e1ebee;display:flex;flex:none;align-items:center;gap:.58em;font-variant-numeric:tabular-nums;padding:.64em 0 .04em}
+.voiceTransport [data-say]{padding:.53em;color:var(--ink);line-height:1;min-width:2.38em;min-height:2.38em}
+.hasDialog .voiceTransport [data-say=play]{min-height:0;gap:.3em;height:2.82em;width:2.82em;flex:none;color:#fff;background:var(--studio-accent);border-radius:50px;box-shadow:0 3px 8px #11736126}
+.hasDialog .voiceTransport [data-say=play]:hover{background:#066a63;color:white}
+.hasDialog .voicePlayer[data-status=turn] [data-say=play]{width:auto;font-size:.95em;padding:0 .87em}
+.hasDialog .voiceTransport [data-say=rate]{color:#067564;background:#edf7f5;padding:.54em .68em;font-variant-numeric:tabular-nums;flex:none}
+.voiceTransport time,.voiceTransport .voiceIndex{font-weight:570;font-size:.9em;white-space:nowrap;color:#567185}
+.voiceTransport .voiceIndex{color:#1e4655;font-weight:650;letter-spacing:.035em}
+.voiceTrack{position:relative;flex:1;height:2em;margin:0 .33em;display:flex;align-items:center}
+.voiceTrack>div{display:flex;gap:.25em;width:100%;pointer-events:none}
+.voiceTrack i{height:.4em;overflow:hidden;border-radius:10px;background:#dcebee}
+.voiceTrack i em{display:block;border-radius:8px;height:100%;width:100%;background:#09877b;transform:scaleX(0);transform-origin:left}
+.voiceTrack .voiceScrub{position:absolute;inset:0;margin:0;padding:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.voiceTrack:focus-within{box-shadow:0 0 0 2px var(--studio-accent);border-radius:7px}
+.voicePractice{position:absolute;bottom:calc(100% + .6em);right:0;max-width:100%;display:flex;align-items:center;gap:.6em;border:var(--desk-border);padding:.45em .6em .45em 1.1em;background:white;box-shadow:0 8px 18px #27476622;border-radius:1.15em;font-size:1em}
+.voicePractice button{white-space:nowrap}
+.voicePractice button[data-say=stop]{color:#b34426}
+.voicePractice button[data-say=mine]{color:var(--studio-accent);background:#e5f3f0}
+body #root .hasDialog .vFrame .vLabel.speakerTag{
+ display:flex;align-items:center;justify-content:center;gap:.4em;min-width:2.25em;min-height:2.25em;line-height:1;
+ padding:.45em;background:#fffffff4;border:2px solid #fff;border-radius:2em;font-weight:730;box-shadow:0 5px 12px #1836422e;font-size:clamp(13px,1.1vw,22px);
+ color:var(--role);transition:background .15s,color .15s
+}
+body #root .hasDialog .vFrame .vLabel.speakerTag.on{background:var(--role);color:white;padding-inline:.74em}
+body #root .hasDialog .vFrame .vLabel.speakerTag:before{display:none}
+.speakerTag i{display:none;align-items:center;gap:2.5px;height:.98em}
+.speakerTag.on i{display:flex}
+.speakerTag i b{display:block;width:.15em;height:.48em;background:currentColor;border-radius:.2em}
+.speakerTag i b:nth-child(2){height:.87em;animation-delay:-.29s}.speakerTag i b:last-child{height:.68em;animation-delay:-.5s}
+@keyframes speaking{from{transform:scaleY(.46)}to{transform:scaleY(1.36)}}
+@media(prefers-reduced-motion:no-preference){.voicing .speakerTag.on i b{animation-name:speaking;animation-duration:.43s;animation-direction:alternate;animation-iteration-count:infinite}}
+@media(max-height:790px),(max-width:1190px){
+ .hasDialog .voiceList button{font-size:1em;padding:.7em .56em}
+ .hasDialog .voicePlayer{padding:.33em 1em .45em}
+ .hasDialog .voiceTransport{gap:.32em;padding:.46em 0 0}
+ .hasDialog .voiceCaption{padding:.35em 0 .55em;gap:.82em}
+ .hasDialog .voiceSpeaker{font-size:.88em}
+ .hasDialog .voiceFoot button{font-size:.9em}
+ .hasDialog .voiceRoles button{font-size:.91em}
+ .hasDialog .voiceTransport .voiceIndex{display:none}
+ .hasDialog .voiceLines strong{font-size:clamp(17px,min(1.8vw,3vh),24px)}
+}
+@media(max-width:959px){
+ body #root main.hasDialog.mode3:not(.uFold) .controls{width:min(350px,calc(100% - 2 * var(--edge)));z-index:18;background:#fff;box-shadow:0 18px 54px #0c2e533b}
+ body #root main.hasDialog.mode3 .vWorld .vTools,body #root main.hasReading.mode3 .vWorld .vTools{font-size:12px;top:1.1em}
+ .hasDialog .voiceLines strong{font-size:clamp(17px,2.85vw,24px)}
+}
+@media(max-width:660px){
+ body #root main.hasDialog.mode3{--player-height:clamp(162px,25.5dvh,206px);--player-edge:10px}
+ body #root main.hasDialog.mode3 .vWorld .vFrame{top:65px;bottom:calc(var(--player-height) + 2.55em)}
+ body #root main:is(.hasDialog,.hasReading).mode3 .vWorld .vTools{top:auto;left:50%;right:auto;bottom:calc(var(--player-height) + var(--player-edge) + .58em);transform:translateX(-50%);font-size:11.5px}
+ .hasDialog .voicePlayer{left:10px;right:10px;border-radius:1.26em;padding:.52em .86em;font-size:13px}
+ .voiceLines{align-self:center}
+ .voiceLines p{font-size:.94em}
+ .voiceLines strong.long{font-size:16px}
+ .hasDialog .voiceSpeaker{min-width:2.23em;font-size:.81em}
+ .voiceSpeaker span{max-width:3.6em;text-align:center}
+ .hasDialog .voiceCaption{gap:.58em}
+ .hasDialog .voiceCaption [data-say=demo]{width:2.05em;height:2.05em;font-size:1em}
+ .hasDialog .voiceTransport{gap:.15em}
+ .hasDialog .voiceTransport [data-say]{padding:.31em;min-width:2.08em}
+ .hasDialog .voiceTransport [data-say=play]{width:2.75em;height:2.75em}
+ .hasDialog .voiceTransport time{display:none}
+ .voiceTrack{margin-inline:.15em}
+ .voiceTrack>div{gap:2px}
+ .voiceTrack i{height:.32em}
+ body #root main.hasDialog .uHead small{font-size:12px}
+}
+@media(max-height:530px){
+ body #root main.hasDialog.mode3{--player-height:108px;--player-edge:5px}
+ body #root main.hasDialog.mode3 .vWorld .vFrame{bottom:116px;top:33px}
+ .hasDialog .voicePlayer{padding:.2em .65em;font-size:11px}
+ .hasDialog .voiceCaption{padding:.2em 0}
+ .hasDialog .voiceSpeaker span,.hasDialog .uHead small{display:none}
+ .hasDialog .voiceTransport{padding:.18em 0}
+ .hasDialog .voiceTransport [data-say=play]{height:2.35em;width:2.35em}
+ .hasDialog .voiceLines strong,.hasDialog .voiceLines strong.long{font-size:15px}
+ .hasDialog .voiceLines p{font-size:11px;margin-top:.05em}
+}
+@media(min-width:2000px){
+ body #root main.hasDialog.mode3{--player-height:min(21vh,353px)}
+ .hasDialog .voicePlayer{font-size:clamp(18px,1.08vw,40px)}
+ .voiceLines strong{font-size:min(1.86vw,3.46vh)}
+ .voiceLines strong.long{font-size:min(1.58vw,3vh)}
+}
+
+.hasDialog .voiceList button span{white-space:normal;min-width:0;overflow-wrap:anywhere;line-height:1.39}
+.hasDialog .voiceList button{white-space:normal;width:100%}
+.hasDialog .voiceList{overflow-x:hidden}
+
+body #root main:is(.hasDialog,.hasReading).mode3 .vWorld .vTools{width:max-content;max-width:none;flex-wrap:nowrap}
+body #root .hasDialog .speakerTag[hidden]{display:none!important}
+
+/* 诗文与写作 · 景、句、注 三处联动 */
+body #root main.hasReading.mode3{
+ --ink-red:#ac422e;--ink-soft:#f9eadf;--ink-text:#1a3444;--ink-secondary:#526968;--ink-hair:#e3e4dc;
+ --font-text:"Songti SC","Songti TC","Source Han Serif SC","Noto Serif SC","STSong",serif;
+ --player-height:clamp(104px,13.9vh,242px);--player-edge:clamp(16px,2.56vh,42px);
+ --mist:#f5eee3;--lake:#dce9e6;
+ background:radial-gradient(ellipse 66% 65% at 37% 39%,#fffef9 13%,#fffcf4a8 66%,transparent),linear-gradient(154deg,var(--mist) 4%,var(--lake) 95%)
+}
+body #root main.hasReading:is([data-story=night],[data-story=moon]){--mist:#e8eeef;--lake:#bdcfdf}
+body #root main.hasReading:is([data-story=snow],[data-story=rain]){--mist:#f0f4f5;--lake:#cee1ec}
+body #root main.hasReading:is([data-story=spring],[data-story=leaf],[data-story=jade]){--mist:#faf3e6;--lake:#d3e8df}
+body #root main.hasReading:is([data-story=autumn],[data-story=sunset]){--mist:#feecd6;--lake:#ede0d4}
+body #root main.hasReading.mode3:before{opacity:.145}
+body #root main.hasReading.mode3 .uHead h1{font-family:var(--font-text);color:var(--ink-text);letter-spacing:.046em;font-weight:810}
+body #root main.hasReading.mode3 .uHead small{letter-spacing:.018em;font-weight:560;color:#526b6d}
+body #root main.hasReading.mode3 .vWorld .vFrame{top:clamp(71px,8.8vh,123px);bottom:calc(var(--player-height) + var(--player-edge) + .32em)}
+body #root main.hasReading.mode3 .vActionWrap,body #root main.hasReading.mode3 .controls>:not(.controlName,.inkStudy){display:none!important}
+body #root main.hasReading.mode3:not(.uFold) .controls{
+ display:flex;flex-direction:column;align-items:stretch;max-height:calc(100% - var(--dockplus) - 2 * var(--edge));height:calc(100% - var(--dockplus) - 2 * var(--edge));
+ overflow:hidden;background:#fffefbf5;padding:0 1.07em;border:1px solid #dadfd9;border-radius:1.3em;box-shadow:0 13px 36px #25453d0e,0 2px 4px #25453d08
+}
+body #root main.hasReading.mode3 .controls .controlName{border:0;margin:0;padding:.18em 0;min-height:3.55em;flex-shrink:0}
+body #root main.hasReading.mode3 .controls .controlName svg{color:var(--ink-red)}
+.hasReading :where(.inkStudy,.inkBar,.vTools) [data-read]{
+ background:none;min-width:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4em;border:0;border-radius:.78em;
+ color:var(--ink-secondary);font:inherit;font-weight:560;line-height:1.44;padding:.55em .69em;transition:background .16s,color .16s;white-space:normal;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;text-align:left
+}
+.hasReading [data-read] svg{width:1.28em;height:1.28em;flex:none}
+.hasReading [data-read]:hover,.hasReading [data-read][aria-pressed=true]{background:var(--ink-soft);color:var(--ink-red)}
+.hasReading [data-read]:focus-visible{outline:3px solid #e3a32c;outline-offset:2px}
+.hasReading [data-read][hidden],.hasReading .inkStudy [hidden]{display:none!important}
+.hasReading .vTools [data-read=icons]{padding:.46em .53em;color:var(--ink-red)}
+.hasReading .vTools [data-read=icons][aria-pressed=false]{color:#607283}
+.hasReading .inkStudy{display:flex;flex:1;min-height:0;flex-direction:column}
+.inkStudy .inkStyles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#f2f1eb;gap:.21em;border-radius:.82em;padding:.25em;margin:0 0 .65em}
+.inkStudy .inkStyles [data-read]{font-size:.96em;padding:.56em .1em;white-space:nowrap;border-radius:.64em}
+.inkStudy .inkStyles [aria-pressed=true]{color:white;background:var(--ink-red);box-shadow:0 3px 6px #99472e18}
+.inkScroll{position:relative;min-height:0;flex:1;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d8cebd transparent;overflow-y:auto;overflow-x:hidden;margin:0 -.37em;padding:.25em .25em .8em}
+.inkText,.inkOptions{display:flex;flex-direction:column;gap:.36em}
+.hasReading .inkText button,.hasReading .inkOptions button{width:100%;justify-content:flex-start;gap:.62em;align-items:baseline;line-height:1.62;text-align:left;font-weight:550;font-size:1.125em;padding:.89em .68em;color:var(--ink-text);border:1px solid transparent}
+.hasReading .inkText button span{font-family:var(--font-text);line-break:strict;overflow-wrap:anywhere}
+.inkText button b,.inkOptions button b{font-family:system-ui;font-size:.73em;font-weight:660;color:#738482;letter-spacing:.03em}
+.hasReading .inkText button[aria-current=step]{color:#352b24;background:#fbefe6;border-color:#f3daca}
+.hasReading .inkText button[aria-current=step] b,.hasReading .inkOptions button[aria-pressed=true] b{color:var(--ink-red)}
+.hasReading :is(.inkBar,.inkText) em{color:var(--ink-red);font-weight:760;font-style:normal}
+.inkEmpty,.inkMiss{color:#a0583f;letter-spacing:.12em}
+.inkNote{margin:.92em .04em 0;padding:1em 1em 1.02em;background:#eef5f0;border:1px solid #dfeae1;color:#18594e;border-radius:1em;line-height:1.62;overflow-wrap:anywhere}
+.inkNote b{display:block;font-size:1.045em;letter-spacing:.029em;font-weight:680}
+.inkNote p{margin:.55em 0 0;font-size:1em;font-weight:460;color:#3e5652;text-align:left;line-height:1.73}
+.inkNote[data-ok=false]{background:#fff2e5;border-color:#f3d8b4;color:#994221}
+.inkFoot{display:flex;justify-content:space-between;gap:.21em;border-top:1px solid var(--ink-hair);padding:.77em 0;flex-shrink:0}
+.hasReading .inkFoot button{padding:.6em .77em;font-size:.97em}
+.hasReading .inkFoot [data-read=check]{color:white;background:var(--ink-red);padding-inline:1.63em}
+.inkTask strong{display:block;margin:.45em .06em .88em;color:var(--ink-text);font-size:1.125em;line-height:1.54}
+.inkChosen{background:#f3f2eb;color:#57645e;padding:.59em;border-radius:.8em;min-height:3em;margin-bottom:.86em;font-size:1em}
+.hasReading .inkChosen [data-read]{padding:.36em .56em;margin:.14em;border:1px solid var(--ink-hair);background:white;color:#23483e}
+.hasReading .inkOptions button{font-size:1em;gap:.76em;border-color:#dfe4df;background:white}
+.hasReading .inkOptions button[aria-pressed=true]{background:#fdf1e7;border-color:#dda78f;color:var(--ink-red)}
+.hasReading .inkOptions button:disabled{opacity:.52;cursor:default}
+.hasReading .inkBar{
+ position:absolute;display:flex;align-items:center;justify-content:center;gap:1.32em;z-index:7;max-width:70em;
+ left:var(--edge);right:calc(var(--reserved) + var(--edge));bottom:var(--player-edge);height:var(--player-height);margin:auto;
+ border:1px solid #fffefb;border-radius:1.4em;background:linear-gradient(101deg,#fffcf4fa,#fffefaee 48%,#fffff9f2);box-shadow:0 13px 34px -13px #28473c2a,0 1px 4px #25453d11;backdrop-filter:blur(14px);
+ padding:.75em 1.46em;color:var(--ink-text);font-size:clamp(14px,1.06vw,37px)
+}
+.inkIndicator{display:flex;align-items:baseline;gap:.5em;font-family:Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums;border-right:1px solid #e9ddcf;padding:.21em 1.21em .21em 0;white-space:nowrap}
+.inkIndicator b{font-size:2.03em;color:var(--ink-red);font-weight:500}
+.inkIndicator small{color:#7c7770;font-size:.98em}
+.hasReading .inkBar .inkQuote{display:flex;flex:1;flex-direction:column;align-items:flex-start;max-height:100%;justify-content:safe center;gap:.36em;padding:.18em 0;text-align:left;white-space:normal;overflow:auto;background:none;scrollbar-width:thin}
+.hasReading .inkQuote>span{color:var(--ink-text);font-family:var(--font-text);font-size:clamp(22px,min(2.13vw,3.93vh),67px);line-height:1.37;font-weight:680;line-break:strict}
+.hasReading .inkQuote>span.dense{font-size:clamp(19px,min(1.6vw,2.66vh),51px)}
+.hasReading .inkQuote>span.long{font-size:clamp(16px,min(1.38vw,2.28vh),44px)}
+.inkQuote small{font-size:.91em;color:var(--ink-secondary);font-weight:480}
+.inkCommands{display:flex;align-items:center;gap:.36em;flex-shrink:0}
+.hasReading .inkCommands [data-read]{color:var(--ink-text);padding:.69em .53em}
+.hasReading .inkCommands :is([data-read=play],[data-read=solve]){color:#fff;background:var(--ink-red);border-radius:2em;padding:.77em 1.13em;box-shadow:0 4px 9px #b6492221}
+body #root .hasReading .vFrame .vLabel.inkPin{
+ display:flex;align-items:center;justify-content:center;gap:.36em;min-width:2.03em;min-height:2.03em;color:#823b28;
+ padding:.28em;background:#fffdf5f5;border:2px solid #fffef7;border-radius:2em;box-shadow:0 5px 13px #2330332c;
+ font-size:clamp(12px,.96vw,23px);font-weight:680;line-height:1
+}
+body #root .hasReading .vFrame .vLabel.inkPin:before{display:none}
+body #root .hasReading .vFrame .vLabel.inkPin.selected{background:var(--ink-red);color:white;padding-inline:.74em}
+body #root .hasReading.noInkPins .inkPin,body #root .hasReading .vFrame .vLabel.inkPin[hidden],.inkPin:not(.selected) span{display:none!important}
+.inkPin span{font-size:.937em;line-height:1.25}
+@media(max-width:1260px),(max-height:780px){
+ .hasReading .inkBar{gap:.71em;padding:.56em 1em}
+ .hasReading .inkText button{font-size:1.09em;padding:.68em .48em}
+ .inkNote{padding:.78em}
+ .hasReading .inkFoot button{padding:.52em;font-size:.91em}
+ .inkCommands{gap:.04em}
+ .inkIndicator{padding-right:.74em;gap:.26em;flex-direction:column;align-items:center}
+ .inkIndicator b{font-size:1.66em}
+ .inkIndicator small{font-size:.82em}
+ .hasReading .inkQuote>span{font-size:clamp(19px,min(2.18vw,3.44vh),29px)}
+ .hasReading .inkQuote>span.dense{font-size:clamp(17px,min(1.84vw,2.58vh),23px)}
+}
+@media(max-width:959px){
+ body #root main.hasReading.mode3:not(.uFold) .controls{width:min(350px,calc(100% - 2 * var(--edge)));z-index:18;background:#fffefb;box-shadow:0 18px 54px #0c2e533b}
+}
+@media(max-width:660px){
+ body #root main.hasReading.mode3{--player-height:clamp(151px,21.6dvh,193px);--player-edge:10px}
+ body #root main.hasReading.mode3 .vWorld .vFrame{top:66px;bottom:calc(var(--player-height) + 2.89em)}
+ .hasReading .inkBar{left:10px;right:10px;border-radius:1.14em;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;gap:.43em .88em;padding:.65em .99em .56em}
+ .hasReading .inkBar .inkQuote{gap:.25em}
+ .inkBar .inkCommands{grid-column:1/-1;justify-content:space-between;padding-top:.33em;border-top:1px solid var(--ink-hair)}
+ .hasReading .inkCommands [data-read]{padding:.49em 1.08em}
+ .hasReading .inkCommands [data-read=play],.hasReading .inkCommands [data-read=solve]{padding:.6em 1.47em}
+ .inkQuote small{font-size:.865em}
+ .hasReading .inkQuote>span{font-size:20px}
+ .hasReading .inkQuote>span.dense,.hasReading .inkQuote>span.long{font-size:17px}
+}
+@media(max-height:530px){
+ body #root main.hasReading.mode3{--player-height:81px;--player-edge:5px}
+ body #root main.hasReading.mode3 .vWorld .vFrame{bottom:90px;top:33px}
+ .hasReading .inkBar{display:flex;gap:.62em;font-size:11px}
+ .hasReading .inkCommands{border:none;padding:0}
+ .hasReading .inkCommands [data-read]{padding:.47em}
+ .hasReading .inkBar .inkQuote>span{font-size:16px}
+ .hasReading .inkBar .inkQuote>span.dense{font-size:14px}
+ .hasReading .uHead small{display:none}
+}
+
+
+body #root main.hasReading.mode3:is([data-story=night],[data-story=moon],[data-story=dusk]){
+ background:radial-gradient(ellipse 53% 45% at 35% 18%,#f1f5ec96 8%,transparent 90%),linear-gradient(167deg,#e9f2f8 3%,#b8cee3 41%,#8eabc5 75%,#d4e0df)
+}
+body #root main.hasReading.mode3:is([data-story=snow],[data-story=rain]){
+ background:radial-gradient(ellipse 58% 54% at 37% 28%,#fff 10%,#f6fbfb44 87%,transparent),linear-gradient(149deg,#e0eef6,#c2d9e8)
+}
+body #root main.hasReading.mode3:is([data-story=sunset],[data-story=autumn],[data-story=gold]){
+ background:radial-gradient(ellipse 55% 55% at 41% 26%,#fffdf5 6%,#fff7e5ae 62%,transparent),linear-gradient(160deg,#faefe1,#ecd2b0 61%,#f4e5d6)
+}
+body #root main.hasReading.mode3[data-story=peach]{--mist:#f9eee9;--lake:#d6eae4}
+body #root main.hasReading.mode3 .inkStudy .inkTask .inkOptions button{padding:.78em .77em}
+.hasReading .inkText button:hover,.hasReading .inkOptions button:not(:disabled):hover,.hasReading .inkBar button.inkQuote:hover{color:var(--ink-red);background:#fff5e9}
+.hasReading .inkText button[aria-current=step]{background:#fbefe6}
+.inkText button[aria-current=step] b{font-size:.78em}
+.inkText button[aria-current=step] span{font-weight:710}
+.hasReading .inkOptions button b{font-size:.87em}
+.inkChosen button:after{content:"×";font-family:sans-serif;font-size:.95em;color:#9c502e}
+.hasReading .inkBar button.inkQuote:hover{background:none}
+@media(min-width:1401px) and (min-height:821px){
+ .hasReading .inkText button{font-size:1.23em;line-height:1.74}
+ .hasReading .inkText{gap:.41em}
+ .hasReading .inkScroll{padding-top:.36em}
+ .hasReading .inkText button span{line-height:1.61}
+}
+@media(max-width:1050px) and (min-width:960px){
+ .hasReading .inkIndicator{display:none}
+ .hasReading .inkCommands :is([data-read=play],[data-read=solve]){padding:.63em}
+ .hasReading .inkBar .inkCommands [data-read] span{display:none}
+ .hasReading .inkCommands [data-read]{padding-inline:.37em}
+}
+
+
+/* Math instruments • the readout is HTML, so it remains sharp at projection scale. */
+body #root main.mode3 .vWorld.mathWorld{--math-bar:clamp(79px,10.4vh,162px);--math-gap:clamp(13px,2.1vh,32px)}
+body #root main.mode3 .mathWorld .vFrame{bottom:calc(var(--math-bar) + var(--math-gap) + .25em)}
+body #root main.mode3 .mathWorld .vHint{display:none!important}
+body #root main.mode3 .mathWorld[data-gauge=forms] .vFrame:before{opacity:.21}
+.mathWorld .mathStrip{
+ position:absolute;z-index:6;left:var(--edge);right:calc(var(--reserved) + var(--edge));bottom:var(--math-gap);
+ display:flex;align-items:center;justify-content:space-between;gap:1.13em;height:var(--math-bar);max-width:74em;
+ margin:auto;padding:.55em .83em .55em 1.48em;font-size:clamp(14px,1vw,38px);border-radius:1.28em;
+ border:1px solid #cfdff0;box-shadow:0 13px 26px -12px #133d7228,0 1px 3px #2344730a;backdrop-filter:blur(14px);background:#fffffff4;line-height:1.3;
+ font-variant-numeric:tabular-nums
+}
+.mathWorld .mathExpression{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;gap:.39em;white-space:normal;overflow-wrap:anywhere}
+.mathWorld .mathExpression strong{font-size:1.61em;font-weight:690;letter-spacing:.003em;color:#102e51;line-height:1.21}
+.mathWorld .mathExpression strong[data-long="1"]{font-size:1.36em}
+.mathWorld .mathExpression strong[data-long="2"]{font-size:1.21em}
+.mathWorld .mathExpression:hover strong{color:#105bbe}
+.mathWorld .mathExpression small{font-weight:510;font-size:.927em;color:#536c88}
+.mathWorld .mathStrip output{display:block;min-width:0;line-height:1.3;letter-spacing:.012em;margin-left:auto;color:#125bb3;font-size:1.21em;font-weight:650;border-radius:.8em;padding:.58em .77em;background:#eaf3ff;white-space:normal;text-align:center;overflow-wrap:anywhere}
+.mathWorld .mathStrip output:empty{display:none}
+.mathWorld .mathStrip output[data-long="1"]{font-size:1.14em}
+.mathWorld .mathStrip output[data-long="2"]{font-size:1.06em}
+body #root main.mode3 .mathWorld .mathStrip .vTools{
+ border:none;border-left:1px solid #d8e5f1;position:static;background:none!important;
+ box-shadow:none;backdrop-filter:none;transform:none;display:flex;gap:.17em;padding:0 0 0 .78em;border-radius:0;width:auto;flex:none
+}
+body #root main.mode3 .mathWorld .mathStrip .vTools .uBtn{font-size:1em;padding:.48em .55em}
+body #root main.mode3 .mathWorld .mathStrip .vTools .uBtn svg{width:1.39em;height:1.39em}
+body #root main.mode3 .mathWorld .vActions button[aria-pressed=true]{color:#135daf;background:#e1f1ff}
+@media(max-width:1300px),(max-height:810px){
+ body #root main.mode3 .vWorld.mathWorld{--math-bar:77px;--math-gap:11px}
+ .mathWorld .mathStrip{gap:.74em;padding:.5em .61em .5em 1.07em;font-size:13px}
+ body #root main.mode3 .mathWorld .mathStrip .vTools .uBtn{padding:.47em}
+ body #root main.mode3 .mathWorld .mathStrip .vTools{gap:.11em;padding-left:.53em}
+ .mathWorld .mathExpression small{font-size:.89em}
+ .mathWorld .mathExpression strong{font-size:1.4em}
+}
+@media(max-width:1130px) and (min-width:960px),(max-width:660px){
+ body #root main.mode3 .vWorld.mathWorld{--math-bar:103px;--math-gap:10px}
+ .mathWorld .mathStrip{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:.27em .47em;padding:.53em .77em .37em}
+ .mathWorld .mathStrip .mathExpression{gap:0}
+ .mathWorld .mathExpression small{display:none}
+ .mathWorld .mathStrip output,.mathWorld .mathStrip output[data-long]{font-size:1.1em;padding:.44em .54em}
+ body #root main.mode3 .mathWorld .mathStrip .vTools{grid-column:1/-1;justify-content:center;padding:.19em 0 0;gap:1.16em;width:100%;border:0;border-top:1px solid #e4ebf3}
+ .mathWorld .mathExpression strong,.mathWorld .mathExpression strong[data-long]{font-size:1.18em}
+}
+@media(max-width:660px){
+ body #root main.mode3 .mathWorld .vFrame{top:107px}
+ .mathWorld .mathStrip{left:10px;right:10px}
+ .mathWorld .mathExpression strong[data-long="2"]{font-size:1.05em}
+}
+@media(max-height:540px){
+ body #root main.mode3 .vWorld.mathWorld{--math-bar:49px;--math-gap:4px}
+ body #root main.mode3 .mathWorld .vFrame{bottom:56px!important;top:45px!important}
+ .mathWorld .mathExpression small{display:none}
+ .mathWorld .mathStrip{display:flex;font-size:11px;border-radius:1em}
+ body #root main.mode3 .mathWorld .mathStrip .vTools{gap:.28em;border:none;padding:0;width:auto}
+}
+
+
+@media screen and (max-width:959px) and (min-height:541px){
+ body.lab:not(.uFocus) #root .uMain.mode3 .mathWorld .vActionWrap:has(.vActions button){position:absolute;left:0;right:0;width:100%;top:clamp(61px,7.4vh,86px);bottom:auto;display:flex;max-width:none;align-items:center;z-index:6}
+ body.lab:not(.uFocus) #root .uMain.mode3 .mathWorld .vActionWrap .vActions{position:static;display:flex;align-self:center;justify-content:center;flex-wrap:nowrap;gap:.35em;max-width:none}
+ body.lab:not(.uFocus) #root .uMain.mode3 .mathWorld .vActions button{font-size:13px;padding:.59em .93em}
+ body.lab:not(.uFocus) #root main.uMain.mode3.uFold .vWorld.mathWorld .vFrame{top:106px;bottom:calc(var(--math-bar) + var(--math-gap) + 5em)}
+ body.lab:not(.uFocus) #root main.uMain.mode3.uFold:has(.mathWorld) .atlasSide{bottom:calc(var(--dockplus) + var(--m-tools,123px))}
+}
+@media screen and (min-width:661px) and (max-width:959px) and (min-height:541px){
+ body.lab:not(.uFocus) #root main.uMain.mode3.uFold:has(.mathWorld) .atlasSide{--m-tools:103px}
+}
+@media screen and (max-height:540px){
+ body.lab:not(.uFocus) #root .uMain.mode3 .mathWorld .vActionWrap:has(.vActions button){left:auto;right:104px;top:.57em;bottom:auto;width:auto;max-width:48%;z-index:6}
+ body.lab:not(.uFocus) #root .uMain.mode3 .mathWorld .vActionWrap .vActions{position:static;display:flex;max-width:none}
+ body.lab:not(.uFocus) #root .uMain.mode3 .mathWorld .vActionWrap .vActions button{font-size:11px;padding:.49em .58em}
+}
+
+
+.uMain .vWorld:not([data-kind=card]) .vLabel.activeSpecimen{background:#f2fffa;box-shadow:0 0 0 1.6px currentColor,0 4px 14px #08334824;font-weight:700}
+
+/* Listening mode keeps the active speaker and the scene on stage. */
+.hasDialog .voiceTransport [data-say=lab]{background:#e4f4ef;color:#086e63;white-space:nowrap;padding:.54em .74em;gap:.36em;flex:none}
+.hasDialog .voiceTransport [data-say=lab]:hover{background:#cceee6}
+body #root main.hasDialog.mode3.earOpen{--player-height:clamp(178px,21.5vh,260px)}
+.earOpen .voicePlayer>:not(.listenLab),.earOpen .voiceRoles,.earOpen .voiceFoot{display:none!important}
+.earOpen .voiceList button:disabled{opacity:.52;cursor:default}
+.earOpen .voiceList button[data-result=ok]:after,.earOpen .voiceList button[data-result=miss]:after{content:'✓';font-size:1.16em;font-weight:690;color:#07816c;margin-left:auto}
+.earOpen .voiceList button[data-result=miss]:after{content:'×';color:#c2512d}
+.earOpen .voiceList button{gap:.52em}
+.earOpen .voicePlayer button:focus-visible{outline:3px solid #e39425;outline-offset:2px}
+.earOpen .listenLab{display:flex;flex-direction:column;justify-content:space-evenly;height:100%;min-height:0;padding:.12em 0;gap:.34em}
+.listenLab .earTop,.listenLab .earDone{display:flex;align-items:center;gap:.64em}
+.earFill{flex:1}
+.earTop .earCount{color:#30526a;font-size:1.01em;font-weight:640;white-space:nowrap;font-variant-numeric:tabular-nums}
+.earTop .earRead{color:#077568;font-size:1.01em;font-weight:650;white-space:nowrap}
+.listenLab[data-result=miss] .earRead{color:#af4f20}
+.listenLab button svg{flex:none;width:1.23em;height:1.23em}
+.hasDialog .listenLab :is(.earTop,.earDone) button{font-size:.98em;white-space:nowrap;background:#eff5f7;border-radius:.84em;padding:.46em .84em;min-height:2.36em}
+.hasDialog .listenLab :is(.earTop,.earDone) :is([data-ear=advance],[data-ear=sound],[data-ear=wrong],[data-ear=finish]){color:white;background:#0b7e71}
+.hasDialog .listenLab .earTop [data-ear=sound]{border-radius:100%;width:2.46em;height:2.46em;padding:0}
+.hasDialog .listenLab :is(.earTop,.earDone) :is([data-ear=advance],[data-ear=exit]){flex-direction:row-reverse}
+.hasDialog .listenLab button:not(:disabled):hover{box-shadow:0 0 0 2px #79c6b9}
+.earText{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.26em;text-align:center;line-height:1.26}
+.earText div{font-size:1.45em;font-weight:660;color:#123750;text-wrap:balance}
+.earBlank{display:inline-block;width:4.4em;height:.94em;background:linear-gradient(transparent,#e0f5ef);border-radius:.12em;border-bottom:2px solid #0b8a79;vertical-align:baseline}
+.earText p{margin:0;color:#507080;font-weight:510;font-size:1em;text-wrap:balance}
+.earText mark{color:#036d61;background:#ddf4ea;border-radius:.24em;padding-inline:.08em}
+.listenLab .earOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7em}
+.hasDialog .earOptions button{gap:.65em;padding:.48em .65em;border:1px solid #ccdde8;min-height:3.15em;color:#1c4058;font-size:1.04em;text-align:left;justify-content:flex-start;background:#f8fbfd;border-radius:.88em;white-space:normal;line-height:1.27}
+.hasDialog .earOptions button:disabled{opacity:1;cursor:default}
+.earOptions button b{display:grid;place-items:center;flex:none;width:1.88em;height:1.88em;border-radius:50%;font-size:.91em;background:#e8eff5;color:#476279}
+.hasDialog .earOptions [data-mark=ok]{border-color:#81c8b4;color:#036456;background:#e3f6f0}
+.hasDialog .earOptions [data-mark=ok] b{background:#068571;color:white}
+.hasDialog .earOptions [data-mark=miss]{border-color:#edb197;color:#8b421f;background:#fff2e9}
+.hasDialog .earOptions [data-mark=miss] b{background:#be5a32;color:white}
+.listenLab .earDone{justify-content:center;gap:1.06em}
+@media(max-width:1220px),(max-height:760px){
+ .listenLab .earOptions{gap:.43em}
+ .hasDialog .earOptions button{padding:.44em .54em;gap:.43em}
+ .earText div{font-size:1.34em}
+ .earTop .earRead,.earText p{font-size:.95em}
+ .hasDialog .voiceTransport time{display:none}
+}
+@media(max-width:660px){
+ body #root main.hasDialog.mode3.earOpen{--player-height:clamp(254px,33dvh,308px)}
+ .hasDialog .voiceTransport [data-say=lab]{padding:.55em .59em;margin-left:.24em}
+ .hasDialog .voiceTransport [data-say=lab] svg,.hasDialog .listenLab [data-ear=exit] span,.hasDialog .listenLab [data-ear=advance] svg{display:none}
+ .hasDialog .listenLab .earOptions{grid-template-columns:1fr;gap:.34em}
+ .hasDialog .listenLab .earOptions button{min-height:2.75em;padding:.35em .72em;font-size:1.075em}
+ .hasDialog .listenLab :is(.earTop,.earDone) button{font-size:.94em;padding:.44em .62em}
+ .hasDialog .listenLab .earTop{gap:.47em}
+ .earTop .earCount{font-size:.92em}
+ .earTop .earRead{font-size:.91em}
+ .earText div{font-size:1.29em}
+ .earText p{font-size:.93em}
+ .listenLab .earDone{gap:.5em}
+}
+@media(max-width:385px){
+ .hasDialog .voiceTransport [data-say=repeat]{display:none}
+ .hasDialog .listenLab .earTop{gap:.25em}
+ .hasDialog .listenLab .earTop button{padding:.4em .47em}
+ .hasDialog .listenLab .earRead{font-size:.84em}
+ .hasDialog .listenLab .earDone button svg{display:none}
+}
+@media(max-height:530px){
+ body #root main.hasDialog.mode3.earOpen{--player-height:137px}
+ body #root main.hasDialog.mode3.earOpen .vWorld .vFrame{bottom:144px}
+ .earOpen .listenLab{padding:0;gap:.16em}
+ .listenLab .earText{gap:.15em}
+ .listenLab .earText div{font-size:1.32em}
+ .hasDialog .listenLab .earOptions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hasDialog .listenLab .earOptions button{font-size:1.02em;padding:.28em .4em;min-height:2.8em}
+}
+@media(min-width:2000px){
+ body #root main.hasDialog.mode3.earOpen{--player-height:min(23.6vh,490px)}
+}
+/* Rendered directly from the model, shown only if the 3D device fails. */
+.usesStill .vFrame>.sceneStill{position:absolute;max-height:none;max-width:none;pointer-events:none;user-select:none}
+.usesStill .vFrame>button.vLabel[data-direct=true]{font-family:inherit;pointer-events:auto;cursor:pointer;touch-action:manipulation}

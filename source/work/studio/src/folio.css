@@ -1,0 +1,157 @@
+/* The example lives beside the question. On phones turn both into one vertical
+   stage with a fixed-height figure and a scrollable text column. */
+@media screen{
+ body #root main.uMain.mode3:is(.isUnit,.isReason){
+   --exercise:var(--accent,#166be0);
+   --inkcase:#122d4a;--paper:#ffffffed;--mist:color-mix(in srgb,var(--exercise) 7%,white);
+   --edgecase:clamp(14px,1.65vw,48px);
+   --panelwidth:min(45%,max(365px,34.9vw));--boardreserve:calc(var(--panelwidth) + var(--edgecase));
+   --notesize:clamp(94px,12.8vh,164px);
+   --ix:clamp(15px,1.21vw,27px);
+   background:radial-gradient(80% 83% at 30% 38%,#fff 1%,#f7fbff 46%,transparent 91%),linear-gradient(170deg,#ebf5ff,#dceafb);
+ }
+ html[data-course=zh] body #root main.uMain.mode3:is(.isUnit,.isReason){
+   --exercise:#a5442a;--inkcase:#203945;--paper:#fffefaef;
+   background:radial-gradient(89% 86% at 23% 26%,#fffef8 1%,#faf6ec 57%,transparent),linear-gradient(180deg,#f4eee3,#dbeee9);
+ }
+ html[data-course=zh] body #root main.uMain:has(.folio[data-day=moon]){
+   background:radial-gradient(72% 80% at 27% 38%,#ebf6ff 18%,transparent),linear-gradient(145deg,#c8dbed,#edf3f6 60%,#d2e9ed);
+ }
+ body #root main.uMain:has(.folio.onlyScene){--boardreserve:0px}
+ body #root main.uMain:is(.isUnit,.isReason).mode3 .uHead:has(h1[title]){
+   max-width:calc(100% - var(--boardreserve) - var(--edgecase) * 1.6);left:var(--edgecase);top:var(--edgecase);z-index:13
+ }
+ body #root main.uMain:is(.isUnit,.isReason).mode3 .uHead h1[title]{font-size:clamp(23px,2vw,42px);line-height:1.32}
+ body #root main.uMain.mode3 .vWorld.folio .vFrame{
+   inset:clamp(90px,13vh,156px) var(--boardreserve) calc(var(--notesize) + clamp(60px,8.6vh,108px)) 0!important;
+   overflow:hidden;isolation:isolate;
+ }
+ body #root main.uMain.mode3 .vWorld.folio .vFrame:before{bottom:var(--contact,2%);left:50%;top:auto;transform:translate(-50%,45%);width:var(--floor-size,73%);height:10%}
+ body #root main.uMain.mode3 .vWorld.folio .vTools{
+   left:calc((100% - var(--boardreserve))/2);bottom:clamp(13px,2.4vh,32px);
+   white-space:nowrap;width:max-content;max-width:99%;font-size:clamp(13px,1.04vw,24px);box-shadow:0 1px 3px #405c7617,0 6px 18px #3853700a;
+ }
+ body #root main.uMain.mode3 .vWorld.folio .caseToggle{gap:.37em;font-weight:620;color:var(--exercise);background:var(--mist);padding-inline:.89em}
+ .folio .vActionWrap,.folio .vHint,.folio .vActions,.folio.onlyScene .casePanel,.folio [hidden]{display:none!important}
+ .folio button{color:inherit;cursor:pointer;display:flex;font:inherit;background:none;border:0;align-items:center;justify-content:center;padding:0}
+ .folio :is(.casePanel,.caseCaption) button:focus-visible{outline:3px solid #1975fc;outline-offset:2px}
+ .caseCaption{position:absolute;z-index:4;bottom:clamp(58px,8.1vh,100px);left:1em;right:calc(var(--boardreserve) + 1em);height:var(--notesize);display:flex;justify-content:center;align-items:center;flex-direction:column;gap:.73em;text-align:center;line-height:1.48;font-size:var(--ix)}
+ .folio .caseTopics{display:flex;justify-content:center;gap:.6em;max-width:100%;flex-wrap:wrap}
+ .folio .caseTopics button{font-size:.92em;background:var(--paper);border-radius:3em;padding:.43em 1em;font-weight:610;color:#374e64;border:1px solid #d6e1ed;box-shadow:0 2px 4px #1b354406;gap:.51em}
+ .folio .caseTopics button:before{content:'';width:.41em;height:.41em;border-radius:100%;background:#9cb0bb}
+ .folio .caseTopics button:hover{color:var(--exercise);border-color:var(--exercise)}
+ .folio .caseTopics button[aria-pressed=true]{color:var(--exercise);background:var(--mist);border-color:color-mix(in srgb,var(--exercise) 43%,white)}
+ .folio .caseTopics button[aria-pressed=true]:before{background:var(--exercise)}
+ .caseHint{display:flex;align-items:center;gap:.48em;justify-content:center;font-size:.91em;color:#415c74;min-height:1.5em}
+ .casePin{display:flex;align-items:center;color:var(--exercise);flex:none}
+ .casePanel{position:absolute;z-index:8;top:50%;transform:translateY(-50%);right:var(--edgecase);width:var(--panelwidth);display:flex;flex-direction:column;
+   max-height:calc(100% - var(--edgecase)*2);box-sizing:border-box;background:var(--paper);border:1px solid #dbe5ed;
+   box-shadow:0 3px 5px #17427c07,0 18px 45px #2348690f;border-radius:1.46em;padding:0 1.45em;color:var(--inkcase);
+   font-size:var(--ix);text-align:left;isolation:isolate;
+ }
+ .casePanel:before{content:'';position:absolute;left:1.55em;top:-1px;width:3.6em;height:.25em;max-height:5px;border-radius:0 0 .14em .14em;background:var(--exercise)}
+ .caseTop,.caseFoot,.caseProgress{display:flex;align-items:center;flex:none}
+ .caseTop{justify-content:space-between;gap:.75em;padding:1.14em 0 .98em;border-bottom:1px solid #e1e8ee;min-height:4.24em}
+ .caseTop strong{display:flex;align-items:center;gap:.55em;font-size:.94em;color:var(--exercise);letter-spacing:.04em;font-weight:670}
+ .caseProgress{gap:.45em}
+ .folio .caseAgain{color:#516980;font-size:.83em;line-height:1.5;padding:.16em 0}
+ .folio .caseAgain:hover{color:var(--exercise);text-decoration:underline;text-underline-offset:.2em}
+ .folio .caseProgress button[aria-current]{position:relative;border-radius:.6em;height:2.3em;min-width:2.44em;padding:0 .4em;color:#4c627a;font-size:.81em;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;background:#f0f4f8}
+ .folio .caseProgress button[aria-current=true]{color:#fff;background:var(--exercise)}
+ .folio .caseProgress button.filled:before{content:'';position:absolute;right:-.18em;top:-.08em;width:.62em;height:.62em;border-radius:50%;border:1px solid white;background:#19a788}
+ .casePage{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#aabbd3 transparent;margin:0 -.5em;padding:1.48em .5em 1.64em;line-height:1.58;overflow-wrap:anywhere;white-space:pre-line}
+ .casePage:has(.caseOptions){display:block}
+ body #root main.uMain .folio .caseQuestion{font-size:1.25em;letter-spacing:.003em;color:var(--inkcase);line-height:1.62;font-weight:680;margin:0 0 1.23em;text-wrap:pretty}
+ html[data-course=zh] body #root main.uMain .folio .caseQuestion{font-family:var(--serif);font-weight:800;font-size:1.36em}
+ .folio .caseOptions{display:grid;grid-template-columns:minmax(0,1fr);gap:.81em}
+ .folio .caseOptions button,.folio .caseOptions button span{min-width:0;white-space:pre-line;overflow-wrap:anywhere}
+ .folio .caseOptions button{justify-content:flex-start;text-align:left;gap:.82em;padding:.92em 1.01em .92em .92em;line-height:1.57;font-size:1.025em;border:1.25px solid #d9e3ed;background:white;border-radius:.91em;color:var(--inkcase);font-weight:540}
+ .folio .caseOptions button b{flex:none;width:1.93em;height:1.93em;display:grid;place-items:center;border-radius:50%;background:#edf3f8;color:#526980;font:640 .89em/1.1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+ .folio .caseOptions button:is(:hover,[aria-pressed=true]){border-color:var(--exercise);color:var(--exercise)}
+ .folio .caseOptions button[aria-pressed=true]{background:var(--mist);box-shadow:0 0 0 1px var(--exercise)}
+ .folio .caseOptions button[aria-pressed=true] b{color:white;background:var(--exercise)}
+ .folio .casePage.dense{font-size:.916em}
+ .caseFoot{border-top:1px solid #e1e8ee;gap:.72em;padding:1.11em 0 1.27em}
+ .caseFoot button{flex:1;gap:.43em;border-radius:.76em;padding:.74em .65em;font-weight:640;line-height:1.44;font-size:.94em;min-height:2.9em}
+ .caseFoot .caseCheck{background:var(--exercise);color:white;box-shadow:0 3px 9px color-mix(in srgb,var(--exercise) 14%,transparent)}
+ .caseFoot .caseNext{background:var(--mist);color:var(--exercise)}
+ .caseFoot button:hover{filter:brightness(.95)}
+ .caseResult{background:#e7f8f2;border-radius:.8em;display:grid;gap:.5em;padding:.78em 1.01em;color:#0e715a;font-size:1.09em}
+ .caseResult.miss{background:#fff2df;color:#a6440f}
+ .caseResult small{font-size:.86em;font-weight:600}
+ .caseResult strong{font-size:1.08em;color:var(--inkcase);line-height:1.6}
+ .casePage .caseWhy,.casePage .caseMore{margin:1em .1em 0;font-size:1.1em;color:#203f5e;line-height:1.74}
+ .casePage .caseExtend{display:block;font-size:.88em;color:var(--exercise);margin:1.04em .1em .38em;padding-top:1.17em;border-top:1px solid #e1e8ee}
+ .casePage .caseMore{margin:0 .11em;color:#46617c;font-size:1.035em}
+ body.uFocus #root main.uMain.mode3 .vWorld.folio .vFrame{top:1em!important}
+ @media (max-width:1240px),(max-height:770px){
+   body #root main.uMain.mode3:is(.isUnit,.isReason){--ix:clamp(14px,1.25vw,17px);--notesize:87px}
+   .casePanel{padding-inline:1.1em}.caseTop{padding:.8em 0;min-height:3.7em}
+   .casePage{padding-block:1.04em}.caseFoot{padding:.89em 0 1.02em}
+   body #root main.uMain:is(.isUnit,.isReason).mode3 .uHead h1[title]{font-size:clamp(18px,2vw,25px)}
+   .folio .caseOptions button{padding:.79em .85em}.folio .caseOptions{gap:.61em}
+   .caseCaption{font-size:14px}
+   .caseHint{font-size:13px}.folio .caseTopics{gap:.43em}.folio .caseTopics button{padding:.35em .83em}
+   body #root main.uMain.mode3 .vWorld.folio .vFrame{top:84px!important}
+ }
+ @media (max-width:744px) and (min-height:513px),(orientation:portrait) and (max-width:1030px){
+   body #root main.uMain.mode3:is(.isUnit,.isReason){--panelwidth:auto;--boardreserve:0px;--edgecase:12px;--ix:clamp(13.8px,2.4vw,18px);--paper-h:min(45.3%,479px);--notesize:58px}
+   body #root main.uMain.mode3 .vWorld.folio .casePanel{inset:auto var(--edgecase) var(--edgecase);transform:none;max-height:var(--paper-h);border-radius:1.2em;padding-inline:1em}
+   body #root main.uMain.mode3 .vWorld.folio .vFrame{inset:clamp(66px,8.1vh,93px) 0 calc(var(--actual-h,var(--paper-h)) + var(--notesize) + 22px)!important}
+   body #root main.uMain.mode3 .vWorld.folio.onlyScene .vFrame{bottom:calc(var(--notesize) + 29px)!important}
+   body #root main.uMain.mode3 .vWorld.folio .vTools{inset:14px 9px auto auto;transform:none;padding:2px;gap:0;font-size:12px;z-index:14;border-radius:1em}
+   body #root main.uMain.mode3 .vWorld.folio .vTools :is(.uBtn[data-ui=in],.uBtn[data-ui=out],i){display:none}
+   body #root main.uMain.mode3 .vWorld.folio .caseToggle{font-size:12px;line-height:1.5;padding:.48em .68em}.caseToggle svg{display:none}
+   body #root main.uMain:is(.isUnit,.isReason).mode3 .uHead:has(h1[title]){max-width:calc(100% - 148px)}
+   body #root main.uMain:is(.isUnit,.isReason).mode3 .uHead h1[title]{font-size:clamp(15px,4vw,21px)}
+   .caseCaption{bottom:calc(var(--actual-h,var(--paper-h)) + 18px);gap:.33em;left:5px;right:5px;font-size:13px}
+   .onlyScene .caseCaption{bottom:14px}
+   .folio .caseHint{font-size:12px}.folio .caseTopics button{padding:.29em .72em;min-height:29px}
+   .casePanel:before{display:none}
+   .caseTop{min-height:0;padding:.4em 0}.caseTop strong{font-size:.88em}
+   .casePage{padding:.64em .5em .72em;line-height:1.47}
+   .caseFoot{padding:.54em 0 .69em}.caseFoot button{min-height:2.58em;padding:.43em .54em}
+   .folio .caseOptions{gap:.4em}.folio .caseOptions button{gap:.63em;padding:.54em .64em;line-height:1.39}
+   body #root main.uMain .folio .casePage h2.caseQuestion{font-size:1.13em;line-height:1.48;margin:0 0 .6em}
+   .folio .casePage.dense{font-size:.98em}
+   .casePage .caseWhy,.casePage .caseMore{font-size:1em}.casePage .caseExtend{margin:.7em 0 .27em;padding-top:.77em}
+   .caseResult{padding:.6em .81em;font-size:1em}
+ }
+ @media (max-width:470px) and (min-height:513px){
+   body #root main.uMain:is(.isUnit,.isReason).mode3 .uHead small{display:none}
+   body #root main.uMain.mode3 .vWorld.folio .vTools .uBtn{padding:.49em}
+   .caseTop{min-height:33px}.caseTop strong{font-size:12px}
+ }
+ @media (max-height:512px){
+   body #root main.uMain.mode3:is(.isUnit,.isReason){--notesize:43px;--ix:13px;--edgecase:8px;--panelwidth:46.5%}
+   body #root main.uMain:is(.isUnit,.isReason).mode3 .uHead h1[title]{font-size:16px}
+   body #root main.uMain:is(.isUnit,.isReason).mode3 .uHead small,.casePin{display:none}
+   body #root main.uMain.mode3 .vWorld.folio .vFrame{top:44px!important;bottom:94px!important}
+   body #root main.uMain.mode3 .vWorld.folio .vTools{bottom:4px;gap:0;font-size:12px;padding:2px}
+   body #root main.uMain.mode3 .vWorld.folio .vTools .uBtn{padding:.36em .49em}
+   .caseCaption{bottom:43px;font-size:12px;gap:.28em;flex-direction:column-reverse;line-height:1.2}
+   .folio .caseTopics button{font-size:12px;padding:.28em .6em}
+   .folio .caseHint{font-size:11px}
+   .caseTop,.caseFoot{padding:.44em 0;min-height:0}.casePage{padding:.51em .5em}
+   .caseFoot button{min-height:2.1em;padding:.4em .5em}
+   .folio .caseOptions{gap:.42em}.folio .caseOptions button{padding:.52em .63em}
+   body #root main.uMain .folio .casePage h2.caseQuestion{font-size:1.1em;line-height:1.38;margin:0 0 .64em}
+ }
+}
+@media screen {
+ .caseReadout{position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;background:#ffffffeb;box-shadow:0 3px 13px #25416d0e;white-space:pre;font-weight:630;letter-spacing:.01em;border:1px solid #dae5f3;border-radius:.74em;color:#24446a;padding:.37em .82em;max-width:100%;font-size:clamp(13px,1.13vw,26px);line-height:1.26;font-variant-numeric:tabular-nums}
+ .vFrame.wideFrame .caseReadout{font-size:12px;padding:.3em .66em;top:2px;left:0;transform:none}
+ @media (max-height:512px){.vFrame.wideFrame .caseReadout{font-size:10px;padding:.3em;top:auto;bottom:0}}
+}
+
+@media screen and (max-width:744px) and (min-height:513px){
+ body #root main.uMain:is(.isUnit,.isReason).mode3:has(.folio[data-orbit=true]) .uHead:has(h1[title]){max-width:calc(100% - 184px)}
+}
+
+@media screen{
+ .vWorld.folio .stageKey:not([hidden]){pointer-events:none;position:absolute;z-index:9;top:3px;display:flex;gap:.86em;max-width:96%;justify-content:center;align-items:center;left:50%;transform:translateX(-50%);white-space:nowrap;line-height:1.42;font-size:clamp(12px,min(1.05vw,1.9vh),22px);letter-spacing:.01em;font-variant-numeric:tabular-nums;color:#294763;padding:.37em .79em;background:#ffffffec;box-shadow:0 3px 12px #174b7a12,0 0 0 1px #9dc0de52;border-radius:.76em}
+ .vWorld.folio .stageKey strong{color:var(--exercise);font-weight:690;overflow:hidden;text-overflow:ellipsis}
+ .vWorld.folio .stageKey span{display:flex;align-items:center;gap:.3em}
+ .vWorld.folio .stageKey span:before{content:"";display:inline-block;border-radius:50%;background:radial-gradient(ellipse at 30% 24%,#ffffffbb,transparent 48%),var(--element);width:.844em;aspect-ratio:1;box-shadow:inset 0 -2px 4px #1825382e,0 0 0 1px #264a6e39}
+ @media(max-width:650px),(max-height:575px){.vWorld.folio .stageKey:not([hidden]){font-size:11.5px;gap:.65em;top:2px;padding:.22em .56em}}
+}

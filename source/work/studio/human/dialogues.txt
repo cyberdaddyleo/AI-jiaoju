@@ -1,0 +1,269 @@
+library|图书馆借书|At the Library|校园|初中|读者|图书管理员|0
+Could I *borrow this book*?|我可以借这本书吗？
+Of course. Do you have your *library card*?|当然。带借书证了吗？
+Here it is. *How long* can I keep it?|在这儿。我能借多久？
+*Two weeks*. It's due on Friday the twenty-first.|两周，到这个月二十一号，星期五。
+Can I return it *after the library closes*?|闭馆以后还能还书吗？
+Yes. Just use the *book drop* by the door.|可以，放进门边的还书箱就好。
+Where can she return the book after closing time?|At the front desk.|In the book drop.|On the reading table.|1|听最后一句，门边的还书箱在闭馆后也能使用。
+
+direction|街角问路|Finding the Museum|出行|初中|游客|路人|0
+Excuse me. *How do I get to* the museum?|打扰一下，去博物馆怎么走？
+Go straight and *turn left* at the bank.|直走，到银行左转。
+Is it *on the same side* as the bank?|它和银行在路的同一边吗？
+No, it's *across the street*, next to the park.|在马路对面，公园旁边。
+So I *cross here* and turn left at the corner?|那我从这里过马路，到路口左转，对吗？
+*That's right*. Look for the big blue doors.|对，找那两扇蓝色的大门就行。
+What is next to the museum?|The bank.|The station.|The park.|2|博物馆在银行对面，靠着公园。用蓝色大门确认目的地。
+
+teaOrder|茶饮店点单|At the Tea Stand|生活|初中|店员|顾客|0
+Hi! *What can I get you* today?|你好，今天想喝点什么？
+I'd like a *lemon tea*, please.|请给我一杯柠檬茶。
+Sure. *What size* would you like?|好，您想要多大杯的？
+A medium, *with less ice*, please.|中杯，少冰，谢谢。
+Would you like that *for here or to go*?|您在这里喝还是带走？
+*To go*, please. And I don't need a straw.|带走，谢谢。不用吸管。
+Which order is correct?|A medium lemon tea with less ice.|A large lemon tea with no ice.|A small hot tea.|0|核对杯型、冰量和是否打包。少冰仍然含冰。
+
+invite|公园约朋友|Making Plans|休闲|初中|发起人|朋友|0
+Are you *free on Saturday* for a picnic?|星期六有空一起野餐吗？
+I'd love to, but I have *swim practice* in the morning.|想去，不过我上午有游泳训练。
+How about *meeting at two* by the lake?|那两点在湖边见怎么样？
+*That works for me*. What should I bring?|我可以。需要我带什么？
+Could you *bring a blanket*? I'll make sandwiches.|能带条毯子吗？我来做三明治。
+*Sounds great*. See you by the lake at two!|太好了，两点湖边见！
+What will the friend bring?|Some fruit.|A blanket.|Sandwiches.|1|第一位说话人做三明治，朋友负责带毯子。
+
+train|车站购票|At the Train Station|出行|初中|旅客|售票员|0
+I'd like *a ticket to Oxford*, please.|我想买一张去牛津的票。
+*One way* or round trip?|单程还是往返？
+One way. When is *the next train*?|单程。下一班车几点开？
+It leaves *at ten fifteen* from platform six.|十点十五分，从六号站台发车。
+Do I need to *change trains*?|我需要换乘吗？
+No, it's *a direct train*. Enjoy your trip!|不用，这趟车直达。旅途愉快！
+Which platform does she need?|Platform ten.|Platform fifteen.|Platform six.|2|十点十五分是发车时间，六才是站台号。
+
+artStudio|画室借画笔|In the Art Studio|校园|初中|画画的同学|同桌|1
+Can I *use your brush* for a minute?|能借你的画笔用一下吗？
+Sure. Do you want *the wide one*?|好呀，要这支宽的吗？
+Actually, I need *a thin brush* for these branches.|其实我需要细画笔来画这些树枝。
+Here you go. *Try this one*.|给你，试试这支。
+Oh, that's perfect. I'll *wash it* when I'm done.|这个正合适。我用完就洗干净。
+Thanks. Just *put it back* in the blue cup.|谢谢，放回蓝杯子就好。
+Why does he need a thin brush?|To paint branches.|To wash a cup.|To cover the whole sky.|0|他要画树枝的细节，最后还要把画笔放回蓝杯子。
+
+airport|机场找登机口|A Gate Change|出行|高中|旅客|地勤|1
+Excuse me. *Has the gate changed* for the flight to Seattle?|打扰了，飞西雅图的航班换登机口了吗？
+Yes, it's now *gate twelve*, not gate eight.|是的，现在是十二号口，不是八号口。
+Thanks. Is the flight *still on time*?|谢谢。航班还准点吗？
+Yes. *Boarding starts* in twenty minutes.|准点，二十分钟后开始登机。
+Do I have time to *fill my water bottle*?|我来得及接点水吗？
+Of course. There's *a water fountain* right by the gate.|当然，登机口旁边就有饮水台。
+What has changed?|The destination.|The gate number.|The boarding time.|1|变化的是登机口，航班仍然准点。
+
+market|果蔬摊购物|At the Market|生活|初中|顾客|摊主|0
+How much are *these peaches*?|这些桃子怎么卖？
+They're *three dollars a pound*.|三美元一磅。
+Could I have *two pounds*, please?|请给我两磅好吗？
+Sure. Would you like *a bag*?|好。需要袋子吗？
+No, thanks. I *brought my own*.|不用了，谢谢，我自己带了。
+All right. That's *six dollars* altogether.|好，一共六美元。
+How much does she pay?|Two dollars.|Three dollars.|Six dollars.|2|每磅三美元，买两磅。顾客自己带了袋子。
+
+basketball|球场组队|On the Court|休闲|初中|新来的球员|队长|1
+Do you need *another player*?|你们还缺人吗？
+Yes! We're *one player short*.|缺，正好少一个人！
+Great. *Which team* am I on?|太好了。我在哪一队？
+You're *on my team*. We're wearing blue.|你和我一队，我们穿蓝色。
+Should I *guard the basket*?|我来守篮下吗？
+Yes, please. I'll *bring the ball up*.|好，我来带球推进。
+What will the new player do?|Guard the basket.|Keep score.|Bring the ball up.|0|新队员加入蓝队，负责防守篮下。
+
+tent|营地选址|Setting Up Camp|户外|高中|露营者|向导|0
+Where should we *put up the tent*?|我们把帐篷搭在哪儿？
+See that *flat spot* near the trees?|看见树旁边那块平地了吗？
+What about *the riverbank*? The view is better.|河岸怎么样？那边风景更好。
+It might rain tonight. Let's *stay on higher ground*.|今晚可能下雨，我们还是待在高处吧。
+Good point. I'll *carry the tent* over there.|有道理。我把帐篷拿过去。
+Great. I'll *get the poles* out of the bag.|好，我把帐篷杆从包里拿出来。
+Why do they choose the higher spot?|To get a better view.|Because it might rain.|Because it is closer to the river.|1|河岸的景色更好，但两人考虑到可能下雨，选了高处的平地。
+
+hotel|酒店问询|At the Hotel|出行|高中|住客|前台|1
+Excuse me. What time does *the pool open*?|打扰一下，泳池几点开放？
+At seven. It's *on the top floor*.|七点，在顶楼。
+Can I *get a towel* up there?|上面可以领浴巾吗？
+Yes, just *ask the staff* by the pool.|可以，找泳池旁的工作人员就行。
+Great. Which elevator *should I take*?|好，我应该坐哪部电梯？
+The one *on your right* goes all the way up.|你右手边那部直达顶楼。
+How can the guest get to the pool?|Take the stairs to the lobby.|Use the elevator on the left.|Take the elevator on the right.|2|顶楼是目的地，右侧电梯能直达。
+
+robotLab|机器人社团|Testing a Robot|协作|高中|设计员|测试员|0
+The robot keeps *turning in circles*.|机器人一直在原地转圈。
+Let's *check the wheels* before we change the code.|先看看轮子，再考虑改程序。
+You're right. *The left wheel* isn't moving.|你说得对，左轮没有动。
+This cable is loose. I'll *plug it back in*.|这根线松了。我来把它插好。
+Ready? Let's *try it again*.|准备好了吗？再试一次。
+Look! It's *going straight* now.|看，现在能直走了！
+What fixed the problem?|Reconnecting a cable.|Writing new code.|Changing both wheels.|0|先排查车轮，再接好松动的线。两人没有改代码。
+
+bandRoom|乐队排练|Band Practice|校园|初中|吉他手|鼓手|0
+Can we *start again* from the chorus?|我们能从副歌再来一次吗？
+Sure. Was I *playing too fast*?|好，是我打得太快了吗？
+A little. Let's *slow it down* this time.|有一点。这次我们放慢一些。
+Okay. Can you *count us in*?|好，你来数拍子带我们开始吧？
+Actually, could you *give us four beats* on the drums?|要不你先用鼓打四拍好吗？
+No problem. *Watch me* and come in together.|没问题。看着我，大家一起进。
+How will they start this time?|With a guitar solo.|With four drum beats.|With the last line.|1|鼓手先给四拍，其他人再一起开始。
+
+lostFound|失物招领|Lost and Found|校园|初中|失主|值班同学|1
+Hi. Has anyone *turned in* a backpack?|你好，有人把捡到的背包交到这里吗？
+What does it *look like*?|它是什么样的？
+It's dark green *with a yellow star* on the front.|深绿色，正面有颗黄星星。
+Is this it? *What's inside* the front pocket?|是这个吗？前面的口袋里有什么？
+A red notebook *and a key*.|一个红色笔记本，还有一把钥匙。
+That's a match. Here you go. *Take care*!|对上了，给你。再见！
+How can the owner identify the bag?|It has a red star.|It is bright yellow.|There is a key in the front pocket.|2|先看背包的颜色和星星，再核对口袋里的物品。
+
+canteen|食堂找座位|In the Cafeteria|校园|初中|新同学|同学|0
+Excuse me. Is *this seat taken*?|打扰一下，这儿有人坐吗？
+No, *go ahead*. Are you new here?|没人，请坐。你是新来的吗？
+Yes, it's *my first day*. Where do the trays go?|对，今天第一天来。餐盘放在哪儿？
+See the *blue cart* by the window?|看到窗边的蓝色推车了吗？
+The one *next to the door*?|门旁边的那辆吗？
+That's the one. I'll *show you* after lunch.|对。午饭后我带你过去。
+Where should the trays go?|On the blue cart.|On the floor.|Back on the table.|0|地点由两个线索确定。蓝色推车靠窗，也靠着门。
+
+bus|公交换乘|Catching a Bus|出行|高中|乘客|车站志愿者|0
+Does this bus *go to the harbor*?|这辆车到港口吗？
+Not directly. You'll need to *transfer downtown*.|不能直达。你得在市中心换乘。
+Where should I *get off*?|我应该在哪一站下？
+Get off at City Hall and *take the number nine*.|在市政厅下，换乘九路。
+Can I *use the same ticket*?|还可以用这张票吗？
+Yes, if you *transfer within an hour*.|可以，一小时内换乘就行。
+What should she do at City Hall?|Buy a new map.|Change to bus nine.|Walk back downtown.|1|市政厅是换乘点，原票在一小时内换乘有效。
+
+shoes|鞋店试穿|Trying On Sneakers|生活|初中|顾客|店员|1
+Can I *try these on* in a size eight?|这双鞋我能试一下八码的吗？
+Of course. *How do they feel*?|当然，穿起来怎么样？
+They're *a little tight* around my toes.|脚趾那儿有点紧。
+Would you like to try *half a size up*?|想试试大半码的吗？
+Yes, please. Do you have them *in white*?|好。有白色的吗？
+We do. Here's *a white pair* in eight and a half.|有，这双白色的是八码半。
+Which pair does the clerk bring last?|Black, size eight.|White, size eight.|White, size eight and a half.|2|第一次试的八码有点紧，所以店员拿来白色的八码半。
+
+bakery|面包店预订|At the Bakery|生活|高中|顾客|面包师|0
+I'd like to *order a cake* for Sunday.|我想订一个星期天用的蛋糕。
+Sure. *How many people* is it for?|好，几个人吃？
+About eight. Could you *put fresh fruit on top*?|大约八个人。上面可以放新鲜水果吗？
+Of course. When would you like to *pick it up*?|当然。你想什么时候来取？
+Would *Sunday morning* be all right?|星期天上午可以吗？
+Yes. We'll *have it ready* by ten.|可以，十点前我们会准备好。
+When will the cake be ready?|By ten on Sunday morning.|At eight on Saturday night.|On Monday afternoon.|0|八是人数，十点才是约好的备妥时间。
+
+post|邮局寄件|Sending a Parcel|生活|高中|寄件人|邮局职员|1
+I'd like to *send this package* to Boston.|我想把这个包裹寄到波士顿。
+Would you like *standard or express* delivery?|您选普通寄送还是快递？
+How long does *standard delivery* take?|普通寄送要多久？
+About *five business days*. Express takes two.|大约五个工作日。快递需要两天。
+It's *not urgent*. Standard is fine.|不着急，普通寄送就行。
+All right. Your *tracking number* is on the receipt.|好的，单号在收据上。
+Why does he choose standard delivery?|He lost the receipt.|The package is not urgent.|It takes only two days.|1|他说包裹不着急，因此接受大约五个工作日的寄送时间。
+
+cinema|影院选座|At the Cinema|休闲|初中|观众|售票员|0
+Two tickets for *the six o'clock show*, please.|请给我两张六点场的票。
+We only have *front row seats* left.|只剩下第一排的座位了。
+What about *the next show*?|那下一场呢？
+It starts at eight. There are *two seats together* in the middle.|八点开场。中间还有两个连座。
+Perfect. *We'll take those*.|太好了，就要那两个。
+Here are your tickets. You're in *row five*.|给您票，座位在第五排。
+Which tickets does she buy?|Six o'clock, front row.|Eight o'clock, front row.|Eight o'clock, row five.|2|六点场只剩前排，最后选了八点场第五排的两个连座。
+
+museum|展厅参观|At the Museum|休闲|高中|参观者|讲解员|1
+May I *take a picture* of this vase?|我能给这个花瓶拍张照吗？
+Yes, but please *turn off the flash*.|可以，请关掉闪光灯。
+Of course. Where was it *found*?|好的。它是在哪儿发现的？
+Near an old port. The map *behind you* shows the site.|一个旧港口附近。你身后的地图标着地点。
+Is there *a guided tour* of this gallery?|这个展厅有导览吗？
+Yes. The next one *starts at eleven* by the entrance.|有，下一场十一点在入口处开始。
+What does the guide ask him to do before taking a photo?|Turn off the flash.|Buy a new ticket.|Wait until eleven.|0|拍照要关闪光灯，十一点是导览开始的时间。
+
+skate|冰场租鞋|At the Ice Rink|休闲|初中|初学者|工作人员|0
+Can I *rent a pair of skates* here?|我能在这里租一双冰鞋吗？
+Sure. Is this *your first time* on the ice?|可以，你是第一次滑冰吗？
+It is. Do you have *a class for beginners*?|对，有初学者的课吗？
+Yes. It starts in *half an hour*.|有，半小时后开始。
+Great. Where do I *meet the coach*?|太好了。我在哪儿见教练？
+By the *red bench*, just past the lockers.|过了储物柜，在那条红色长椅旁。
+Where will she meet the coach?|Inside the locker room.|By the red bench.|At the ticket office.|1|经过储物柜之后，红长椅才是集合点。
+
+aquarium|水族馆探访|At the Aquarium|户外|初中|访客|解说员|1
+Where can I *see the sea turtles*?|在哪里能看到海龟？
+In the big tank *at the end of the tunnel*.|在隧道尽头的大水槽里。
+When is *feeding time*?|什么时候喂食？
+At three. We've got *ten minutes* before it starts.|三点。还有十分钟才开始。
+Is there *a better place to watch*?|有更好的观察位置吗？
+Try the *upper deck*. You can see the whole tank from there.|去上层平台看看吧。从那里能看到整个水槽。
+Why does the guide suggest the upper deck?|The tunnel is closed.|The turtles live on the deck.|It has a view of the whole tank.|2|上层平台视野更开阔，能看见整个水槽。
+
+beach|海滩清洁行动|A Beach Cleanup|户外|高中|志愿者|领队|0
+I'm here for *the beach cleanup*. Where do I start?|我来参加海滩清洁活动。从哪里开始呢？
+Grab some gloves and *a blue bag* from the table.|从桌上拿副手套和一个蓝袋子。
+What goes *in the blue bag*?|蓝袋子里放什么？
+Just *plastic bottles*. Cans go in the green one.|只放塑料瓶。易拉罐放绿袋子。
+Got it. Where should we *meet afterward*?|明白。结束后我们在哪里集合？
+Back here *by the lighthouse* at noon.|中午回到这里，在灯塔旁集合。
+Which items belong in the blue bag?|Plastic bottles.|Cans.|Gloves.|0|把颜色和物品对应起来。蓝袋放塑料瓶，绿袋放易拉罐。
+
+garden|花园分工|In the Garden|户外|初中|志愿者|搭档|1
+What should we *plant here*?|我们在这里种点什么好？
+How about *some tomatoes*? This spot gets lots of sun.|种些番茄怎么样？这儿阳光充足。
+Good idea. *How far apart* should they be?|好主意。每株间隔多远？
+About *half a meter*. I'll mark the spots.|大约半米。我来标位置。
+Then I'll *dig the holes*. Can you get the water?|那我挖坑。你去取水好吗？
+Sure. The *watering can* is by the fence.|好，喷壶就在栅栏旁边。
+What does the first speaker offer to do?|Mark the spots.|Dig the holes.|Fetch the watering can.|1|第一位说话人负责挖坑，搭档标好位置后去取水。
+
+observatory|天台观星|Under the Stars|户外|高中|观测者|同伴|0
+Can you see *the moon* through the telescope?|你从望远镜里能看到月亮吗？
+Yes, but the edges are *a little blurry*.|能，不过边缘有点模糊。
+Turn this knob *very slowly*.|慢慢转这个旋钮。
+That's better! I can *make out the craters* now.|好多了！我现在能看清月坑了。
+Let's *take a picture* before the clouds move in.|趁云还没飘过来，我们拍张照片吧。
+Good idea. I'll *set up the camera*.|好主意。我来架好相机。
+What makes the view clearer?|Waiting for the clouds.|Taking a photo.|Turning the knob slowly.|2|调节旋钮后，第二位说话人看清了月坑。
+
+radio|电台采访|On the Air|协作|高中|主持人|受访者|0
+Welcome to our show. *What inspired you* to start a podcast?|欢迎来做客。是什么让你想做播客的？
+My grandfather. He tells *wonderful stories* about our town.|我的爷爷。他讲的小镇故事很精彩。
+What was *your first episode* about?|你的第一期讲了什么？
+The old bridge and the people who *built it*.|那座老桥和建桥的人。
+How did you *find those people*?|你怎么找到他们的？
+I *put up a notice* at the local library.|我在当地图书馆贴了一张告示。
+How did the guest find people to interview?|By putting up a notice.|By crossing the bridge.|By recording a song.|0|爷爷带来了做节目的灵感，图书馆的告示帮他找到了受访者。
+
+newsroom|校刊选照片|Choosing a Cover|协作|高中|摄影师|编辑|1
+Which photo should we *use for the cover*?|我们用哪张照片做封面？
+I like the one *with the red kite*.|我喜欢有红风筝的那张。
+It looks great, but there's *no room for the title*.|很好看，不过没有放标题的地方。
+What if we *crop the bottom* and leave more sky?|要不裁掉底部，多留些天空？
+That could work. I'll *send you a new version*.|这样应该行。我给你发一版新的。
+Perfect. Can you send it *before lunch*?|太好了，能在午饭前发给我吗？
+Why do they want more sky in the picture?|To hide the kite.|To make room for the title.|To change the weather.|1|两人喜欢红风筝照片，但要留一块干净的区域放标题。
+
+recycle|旧物交换会|A Swap Meet|协作|高中|组织者|志愿者|0
+How should we *sort these books* for the swap meet?|交换会的这些书怎么分类？
+Let's *group them by topic*.|我们按主题分吧。
+Good idea. Where should we *put the travel guides*?|好主意。旅行指南放在哪儿？
+On the table *next to the maps*.|放到地图旁边的桌上。
+I'll *make a sign* so people can find them.|我写块指示牌，方便大家找。
+Thanks. I'll *set out the novels* on this shelf.|谢谢。我把小说摆在这个书架上。
+Where will the travel guides go?|In a box under the shelf.|Beside the novels.|On the table by the maps.|2|地图旁的桌子放旅行指南，书架上放小说。
+
+stage|舞台走位|On Stage|协作|高中|演员|舞台监督|1
+Should I *enter from the left* when the lights come on?|灯光亮起时，我要从左侧上场吗？
+Wait until you *hear the doorbell*.|等听到门铃再上场。
+Then I *walk to the window*, right?|然后走到窗边，对吗？
+That's right. *Pause for a moment* before you speak.|对。先停一下，再说台词。
+And where should I *leave the letter*?|那我把信放在哪儿？
+On the desk, *right beside the lamp*.|放在书桌上，就在台灯旁边。
+What is the signal to enter?|The doorbell.|The lights.|The first line.|0|灯亮时还不能上场，门铃响起才是提示。

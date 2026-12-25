@@ -1,0 +1,115 @@
+/* Subject selection uses the classroom sculptures and preserves every logo and all
+   header/credit dimensions. The paper rim is inset so card layout is stable. */
+#hall h1{font-family:"Songti SC","Source Han Serif SC",STSong,"Noto Serif CJK SC",SimSun,serif;font-weight:850;letter-spacing:.058em}
+#hall h1:before,#hall h1:after{border-radius:1em;height:.066em}
+#hall #tip{font-weight:460;letter-spacing:.022em;color:#486785}
+#hall #cards{position:relative;isolation:isolate}
+#hall #cards:before{content:"";position:absolute;inset:0 -5vw;pointer-events:none;z-index:-1;background:radial-gradient(#538dd775 1px,transparent 1.24px) 0 0/12px 12px;mask-image:radial-gradient(ellipse at 0 89%,#000a,transparent 24%),radial-gradient(ellipse at 93% 76%,#000a,transparent 23%)}
+#hall .card{background:radial-gradient(ellipse at 48% 36%,white 36%,#f6faff 80%,#eef5ff);box-shadow:0 2px 4px #183f6f08,0 9px 19px -7px #2047762b,inset 0 0 0 1px white,inset 0 -3px 0 #b3c9e629}
+#hall .card:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:2;box-shadow:inset 0 0 0 1px #fff9}
+#hall .title{color:#102847;font-weight:680;letter-spacing:.02em}
+#hall .title small{color:#546d89;font-size:.556em;letter-spacing:.022em}
+#hall .title svg{stroke-width:1.75;color:#175ccc;border-color:#c4daef;background:#ebf4ff;transition:background .2s,color .2s}
+
+#hall .fav{background:#f6faffbb;color:#526d8b;box-shadow:0 1px 4px #346a9a0a,inset 0 0 0 1px #dfe8f599;transition:box-shadow .2s,transform .2s,color .2s}
+#hall .fav[aria-pressed=true]{background:#fff8e3;color:#ac6710;box-shadow:0 0 0 1px #f4d187}
+#hall .card.isDefault{box-shadow:0 0 0 2px #2275ee,0 12px 27px -4px #1646822b}
+#hall .card.isDefault:before{position:absolute;content:"默认";top:5.4%;left:6.8%;display:block;font-weight:600;font-size:clamp(12px,1.01vw,16px);line-height:1.5;padding:.18em .72em;background:#e6f2ffed;color:#175ecb;border:1px solid #ccdefc;border-radius:.7em;z-index:3;pointer-events:none}
+@media(hover:hover){
+ #hall .card:has(.open:hover){box-shadow:0 2px 3px #22588a14,0 17px 27px -6px #18488732,inset 0 -3px 0 #a4cef150}
+ #hall .card.isDefault:has(.open:hover){box-shadow:0 0 0 2px #2275ee,0 14px 27px -4px #16468232}
+ #hall .open:hover .title svg{color:white;background:#156ef5;border-color:#156ef5}
+ #hall .fav:hover{background:white;color:#d08b0b;transform:scale(1.1);box-shadow:0 4px 9px #3d60871a}
+}
+
+#pick{box-shadow:inset 0 0 0 1px #dfe9f5,0 20px 65px #142b5438,0 1px 2px #2c528812}
+#pick #close{display:grid;place-items:center;color:#375875;padding:6px;border-radius:50%;background:#f1f6fc}
+#pick .defaultChoice:hover{background:#f3f8ff}
+#pick .defaultChoice.on{background:#e7f2ff;color:#0b5fd3}
+@media(max-width:620px){
+ #hall .title small{font-size:.59em}
+ #hall .card.isDefault:before{font-size:11px;left:6%;padding:.14em .55em}
+ #hall .fav{margin:0}
+}
+@media(prefers-reduced-motion:reduce){#hall .card:has(.open:hover){transform:none}}
+/* The camera and lights are baked once. Browsers need no GPU on the hall page. */
+#card-zh{--mist:#ffe2cd;--accent:#a54326}
+#card-math{--mist:#d8e5ff;--accent:#2558cd}
+#card-en{--mist:#cdf4ea;--accent:#06786f}
+#card-phy{--mist:#cde6ff;--accent:#0b60cc}
+#card-chem{--mist:#e5e1ff;--accent:#5844bc}
+#card-bio{--mist:#d8f1ca;--accent:#167758}
+#card-geo{--mist:#ccf2f7;--accent:#046685}
+#hall .card{
+ --radius:clamp(22px,2.12vw,35px);
+ background:linear-gradient(167deg,#fff 5%,#fff9 24%,#ffffff84 57%,#ffffffed 77%),var(--mist);
+ isolation:isolate;container-type:size
+}
+#hall .card .open{padding:0;mix-blend-mode:normal;isolation:isolate;gap:0;justify-content:space-between}
+#hall .display{position:relative;flex:1 1 auto;min-height:0;display:grid;place-items:center;width:100%;isolation:isolate}
+#hall .display:before{content:"";width:81%;aspect-ratio:1;position:absolute;border-radius:100%;border:1px solid #ffffffec;top:11%;z-index:-1;
+ background:linear-gradient(#ffffff6b 1px,transparent 1px),linear-gradient(90deg,#ffffff6b 1px,transparent 1px),linear-gradient(transparent,var(--mist));
+ background-size:16px 16px,16px 16px,100% 100%;
+ box-shadow:0 0 0 .78em #ffffff26,0 0 0 calc(.78em + 1px) #ffffff94;
+ mask-image:linear-gradient(black 12%,#0007 40%,transparent 63%)}
+#hall .display:after{content:"";z-index:-1;width:78%;position:absolute;bottom:-.55%;height:12%;
+ background:radial-gradient(ellipse closest-side,#1f335747,transparent);opacity:.63;filter:blur(.18em)}
+#hall .exhibit{display:block;position:absolute;inset:6.75% 8% 3%;width:84%;height:90.25%;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 .64em .44em #20365619);transform:translateZ(0);transition:transform .38s cubic-bezier(.23,.84,.24,1.04)}
+#hall #card-math .exhibit,#hall #card-phy .exhibit{top:9.25%;height:87.5%}
+#hall .card .title{position:relative;display:flex;align-items:center;padding:2.7% 7.5% 5.42%;line-height:1.19;text-align:left;gap:0;font-weight:720;letter-spacing:.034em;
+ font-size:clamp(18px,min(8.57cqw,9.1cqh),37px)}
+#hall .title>span{flex:1;min-width:0}
+#hall .title small{margin-left:.71em;font-size:.55em;font-weight:520;color:var(--accent);letter-spacing:.015em}
+#hall .title em{display:block;white-space:nowrap;font-size:max(13px,.537em);font-style:normal;color:#526981;font-weight:450;line-height:1.246;letter-spacing:.047em;margin-top:.398em}
+#hall .title svg{width:1.262em;height:1.262em;padding:.236em;background:#fff9;border:1px solid #cdddee;color:var(--accent)}
+#hall .fav{padding:.49em;top:4.5%;right:4.5%;background:#ffffffe6;box-shadow:0 1px 5px #405c8a0b,inset 0 0 0 1px #7690ae26}
+#hall .fav:focus-visible{outline-offset:0}
+#hall .fav[aria-pressed=true]{background:#fff8e6}
+@media(hover:hover){
+ #hall .card .open:hover .exhibit{transform:translateY(-1.54%) scale(1.052)}
+ #hall .card .open:hover .title svg{background:var(--accent);border-color:var(--accent)}
+}
+#hall .card .open:active .exhibit{transform:scale(.988)}
+@container (max-width:242px) or (max-height:224px){
+ #hall .card .title{padding:3.48% 7% 6%;font-size:clamp(16px,9.86cqw,22px)}
+ #hall .card .title em{display:none}
+ #hall .card .title small{font-size:max(10px,.571em);margin-left:.45em}
+ #hall .card .title svg{width:1.22em;height:1.22em;padding:.156em}
+ #hall .card .fav{padding:.46em;font-size:15.5px;top:2.67%;right:2.67%}
+ #hall .card .exhibit{top:11%;height:86.6%}
+}
+@container (min-aspect-ratio:3/2){
+ #hall .card .title{padding:1.25% 6% 3.4%}
+}
+@media(prefers-reduced-motion:reduce){#hall .card .open:hover .exhibit{transform:none}}
+#hall .display{overflow:clip}
+@media(max-width:479px){
+ #hall #cards{
+  --row-gap:clamp(8px,1.12svh,12px);--total:calc(var(--box)*4 + var(--gap)*3);
+  --ideal:calc((var(--total) - 6*var(--row-gap))/7);
+  --line:clamp(calc(var(--ideal) - 10px),calc((100svh - 180px - var(--row-gap)*6)/7),var(--ideal));
+  height:var(--total);gap:var(--row-gap);align-content:start
+ }
+ #hall .card{width:calc(100% - 1px);height:var(--line);border-radius:18px;
+  background:radial-gradient(ellipse 46% 172% at 12% 93%,var(--mist),#fff0),linear-gradient(124deg,#fff,#f8fbff)}
+ #hall .card .open{display:flex;flex-direction:row;align-items:center}
+ #hall .display{width:32%;height:100%;flex:none}
+ #hall .display:before{top:13%;width:78%}
+ #hall .display:after{bottom:5%}
+ #hall .card .open .exhibit{inset:7% 6.5%;width:87%;height:86%;filter:drop-shadow(0 .25em .23em #1e3d6130)}
+ #hall .card .title{flex:1 auto;justify-content:space-between;padding:0 0 0 2.5%;width:auto;font-size:clamp(16px,4.58vw,23px);line-height:1.34}
+ #hall .card .title em{display:block;letter-spacing:0;font-size:clamp(11.5px,3vw,14px);margin-top:.27em}
+ #hall .card .title small{font-size:clamp(11px,3vw,14px);margin-left:.55em}
+ #hall .card .title svg{display:none}
+ #hall .card .fav{font-size:16px;box-shadow:none;background:#ffffff42;padding:.75em;top:50%;right:2.4%;margin-top:-1.33em}
+ #hall .card .fav[aria-pressed=true]{background:#fff5d4}
+ #hall .card.isDefault:before{display:none}
+}
+
+/* Keep the original four computed card rows for the credit line, including
+   their per-row rounding in Chromium's 1/64 CSS-pixel layout units. */
+@supports (height:round(down,2.5px,1px)){
+ @media(max-width:479px){
+  #hall #cards{--total:calc(4 * round(down,var(--box),.015625px) + var(--gap)*3)}
+ }
+}

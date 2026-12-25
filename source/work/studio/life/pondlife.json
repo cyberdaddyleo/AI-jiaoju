@@ -1,0 +1,40 @@
+{
+ "pondlife": {
+  "view": [
+   0.129,
+   0.336,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "slipper",
+   "foodPocket",
+   "expeller",
+   "yeast",
+   "bacillus",
+   "capsid",
+   "filament",
+   "vesicle"
+  ]
+ },
+ "organelle": {
+  "view": [
+   0.129,
+   0.336,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "microNucleus",
+   "ribosome",
+   "golgi",
+   "roughER",
+   "mitoFold",
+   "poreRing",
+   "cellTile",
+   "skinTile",
+   "biconcave",
+   "phagocyte"
+  ]
+ }
+}

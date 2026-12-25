@@ -1,0 +1,171 @@
+{
+ "hardware": {
+  "view": [
+   0.097,
+   0.262,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "footplate",
+   "bearing",
+   "cleat",
+   "terminal",
+   "deck",
+   "quantity",
+   "sampleTray",
+   "barRail"
+  ]
+ },
+ "wetlab": {
+  "view": [
+   0.097,
+   0.262,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "stir",
+   "scale",
+   "cell",
+   "drip",
+   "valve",
+   "tubeClip",
+   "probe",
+   "reagent",
+   "spoon",
+   "readWheel"
+  ]
+ },
+ "atomworks": {
+  "view": [
+   0.097,
+   0.262,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "proton",
+   "neutron",
+   "electron",
+   "wall",
+   "junction",
+   "slot",
+   "chip"
+  ]
+ },
+ "kinetics": {
+  "view": [
+   0.097,
+   0.262,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "sheave",
+   "sheaveRim",
+   "blockHook",
+   "load",
+   "powerBlock",
+   "weight",
+   "zero",
+   "meterStick",
+   "cart",
+   "cartCover",
+   "cartTop",
+   "wheel",
+   "slope",
+   "timerArch",
+   "rotor",
+   "moonlet"
+  ]
+ },
+ "electric": {
+  "view": [
+   0.097,
+   0.262,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "circuitBoard",
+   "socket",
+   "ohmic",
+   "supply",
+   "throwBase",
+   "throwLever",
+   "galvanometer",
+   "wireGrip",
+   "lampCap",
+   "direction",
+   "sliderEnd",
+   "magnetShoe",
+   "collector",
+   "solenoidEnd",
+   "chargePost",
+   "stack",
+   "crossBar",
+   "pylon",
+   "fieldPlate",
+   "radio",
+   "photoPad",
+   "spectralBox",
+   "dotPlate"
+  ]
+ },
+ "photon": {
+  "view": [
+   0.097,
+   0.262,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "rayBox",
+   "opticRail",
+   "opticMount",
+   "lensRing",
+   "slide",
+   "rose",
+   "arcGuide",
+   "collar",
+   "eyeCup"
+  ]
+ },
+ "acoustic": {
+  "view": [
+   0.097,
+   0.262,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "monitor",
+   "mic",
+   "scope",
+   "railStart",
+   "barrier"
+  ]
+ },
+ "thermal": {
+  "view": [
+   0.097,
+   0.262,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "celsius",
+   "thermoLoupe",
+   "retort",
+   "boss",
+   "heatSink",
+   "gasBed",
+   "gasSeal",
+   "gasCover",
+   "press",
+   "cageCorner",
+   "diesel"
+  ]
+ }
+}

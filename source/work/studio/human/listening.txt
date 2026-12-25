@@ -1,0 +1,30 @@
+library|return this book/buy this book|library bag/library key|How much/How often|Two days/Three weeks|before the library closes/after the library opens|help desk/back door
+direction|How do I get past/How can I find|turn right/turn around|on the other side/on the far side|along the street/down the street|cross there/stop here|That's fine/That's all
+teaOrder|What can I bring you/What would you like|lemon juice/peach tea|What price/Which one|with more ice/with less sugar|to stay or to go/for here or for later|For here/For later
+invite|free on Sunday/busy on Saturday|team practice/swim lessons|meeting at three/leaving at two|That's good for me/That works for us|bring a basket/bring a jacket|Looks great/Sounds good
+train|a ticket from Oxford/a ticket to London|Round trip/First class|the last train/the next bus|at ten fifty/at ten thirty|change seats/change lines|a later train/a direct bus
+artStudio|use your pencil/use my brush|the white one/the red one|a thick brush/a clean brush|Try that one/Take this one|wash them/wipe it|give it back/put it down
+airport|Has the time changed/Has the plane landed|gate twenty/gate two|still in line/right on time|Boarding ends/The flight leaves|buy a water bottle/fill my coffee cup|a ticket counter/a water bottle
+market|these pears/those peaches|two dollars a pound/three dollars a bag|two bags/three pounds|a box/a basket|bought my own/forgot my bag|seven dollars/six pounds
+basketball|another team/a better player|two players short/one player left|Which side/What number|on his team/on our team|guard the player/watch the basket|pass the ball back/pick the ball up
+tent|take down the tent/set up the table|dry spot/flat rock|the riverbed/the hillside|stay on dry ground/stay near the road|carry the bags/pack the tent|get the ropes/get the pegs
+hotel|the pool closed/the gym open|on the first floor/near the top floor|buy a towel/get a key|ask the guests/find the staff|can I take/should I use|on your left/straight ahead
+robotLab|moving in circles/turning too fast|check the wires/check the lights|The right wheel/The back wheel|plug it in now/take it back out|try it later/test it again|going slowly/turning left
+bandRoom|play again/start here|playing too slowly/singing too fast|turn it down/slow it up|count to ten/let us in|give us two beats/give me four beats|Follow me/Watch him
+lostFound|turned up/taken in|feel like/sound like|with a yellow stripe/with a silver star|What's outside/What size|and a pen/and a card|Take it/Good luck
+canteen|this seat empty/that seat taken|go back/come in|my last day/my first week|green cart/blue bin|next to the window/behind the door|tell you/help you
+bus|go to the station/come from the harbor|transfer uptown/stop downtown|get on/get back|take the number five/take the number nineteen|use a new ticket/use the same card|transfer within a day/travel for an hour
+shoes|try them on/put these on|How do they fit/How do they look|a little loose/a bit light|half a size down/one size up|in black/in red|a larger pair/a white box
+bakery|order a pie/buy a cake|How many pieces/How many plates|put fresh cream on top/put fresh fruit inside|drop it off/pack it up|Saturday morning/Sunday evening|get it ready/have it delivered
+post|send this letter/pick up this package|standard or priority/local or express|express delivery/home delivery|four business days/five working hours|very urgent/not heavy|ticket number/phone number
+cinema|the seven o'clock show/the six o'clock train|back row seats/front door tickets|the last show/the late train|two seats apart/three seats together|We'll keep those/We'll take these|row four/seat five
+museum|take a video/draw a picture|turn on the flash/turn off the light|made/shown|in front of you/beside you|a group tour/an audio guide|starts at seven/ends at eleven
+skate|buy a pair of skates/rent a pair of shoes|your first lesson/your second time|a class for adults/a coach for beginners|a quarter of an hour/an hour and a half|call the coach/meet the class|red gate/blue bench
+aquarium|see the sea lions/feed the sea turtles|at the start of the tunnel/at the end of the hall|opening time/closing time|two minutes/twenty minutes|a better time to watch/a quieter place to sit|lower deck/upper floor
+beach|the park cleanup/the beach trip|a blue box/a green bag|in the black bag/in the blue bin|plastic bags/glass bottles|meet tomorrow/meet outside|by the lifeguard/by the boat
+garden|grow there/plant now|some potatoes/some carrots|How deep/How long|half a mile/one meter|fill the holes/dig the rows|water bottle/garden hose
+observatory|the stars/the sun|a little bright/a bit far|very clearly/very quickly|make out the colors/see the mountains|take a look/take a video|set up the telescope/turn on the camera
+radio|Who inspired you/What stopped you|interesting stories/wonderful songs|your next episode/your first interview|bought it/found it|find those places/meet these people|put up a poster/put out a call
+newsroom|use for the poster/put on the cover|with the red bike/with the blue kite|no room for the photo/no time for the title|crop the top/cut the corner|send you a new photo/show you a new version|before class/after lunch
+recycle|sort these papers/sell these books|group them by color/sort them by size|put the study guides/find the travel books|next to the magazines/under the maps|make a list/write a note|set out the comics/collect the novels
+stage|enter from the right/exit on the left|hear the music/hear the telephone|walk to the door/run to the window|Wait for a moment/Pause for a minute|read the letter/leave the room|right behind the lamp/just beside the door

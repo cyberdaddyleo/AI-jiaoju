@@ -1,0 +1,136 @@
+{
+ "habitat": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "forestFloor",
+   "meadowBank",
+   "survey",
+   "transectPeg",
+   "ferns",
+   "oak",
+   "fir",
+   "stag",
+   "doe",
+   "rabbit",
+   "fox",
+   "woodLot",
+   "mill",
+   "litter",
+   "cloudy"
+  ]
+ },
+ "botany": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "rootWindow",
+   "beanCoat",
+   "sun",
+   "planter",
+   "trial",
+   "sprouted",
+   "dormant",
+   "alleleRack",
+   "pairAL",
+   "pairaL",
+   "pairAR",
+   "pairaR",
+   "folded",
+   "substrate",
+   "meterFace",
+   "foodShelf"
+  ]
+ },
+ "vision": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "retina",
+   "opticNerve",
+   "ciliary",
+   "cornea",
+   "crystal",
+   "spectacle",
+   "concave",
+   "convex",
+   "edgeDrop"
+  ]
+ },
+ "pathway": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "cord",
+   "sense",
+   "muscle",
+   "relay",
+   "ganglion",
+   "axonWrap"
+  ]
+ },
+ "thorax": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "tissue",
+   "alveoli",
+   "ribcage",
+   "kidney",
+   "liver",
+   "villi"
+  ]
+ },
+ "histology": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "lipid",
+   "port",
+   "glycan",
+   "helixUnit",
+   "pod",
+   "spindle",
+   "fold"
+  ]
+ },
+ "orchard": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "pericarp",
+   "kernel",
+   "islet",
+   "pond",
+   "slideSet"
+  ]
+ }
+}

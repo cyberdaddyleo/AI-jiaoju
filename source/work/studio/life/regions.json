@@ -1,0 +1,151 @@
+{
+ "instrument": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "cabinLift",
+   "mountainStation",
+   "windSock",
+   "collector",
+   "weatherStation",
+   "staff",
+   "instrumentDeck",
+   "aerial"
+  ]
+ },
+ "weatherkit": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "orchards",
+   "winterVale",
+   "riviera",
+   "canopy",
+   "isobar"
+  ]
+ },
+ "volcanic": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "crater",
+   "vent",
+   "pilot",
+   "cairn",
+   "mafic"
+  ]
+ },
+ "expedition": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "trailBase",
+   "larch",
+   "boulder",
+   "bushes",
+   "moss",
+   "cabin",
+   "milestone",
+   "ranger",
+   "camp",
+   "raincloud",
+   "rainMeter",
+   "gauging",
+   "barge",
+   "buoy"
+  ]
+ },
+ "orrery": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "celestial",
+   "telescopeStand",
+   "chronometer",
+   "orbit",
+   "jetliner",
+   "sunDial",
+   "dialPointer"
+  ]
+ },
+ "cartography": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "townMap",
+   "archipelago",
+   "brassRuler",
+   "magnet",
+   "northStar"
+  ]
+ },
+ "agriculture": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "nursery",
+   "wheat",
+   "cabbages",
+   "bouquets",
+   "silo",
+   "market",
+   "marketBase",
+   "fieldGauge"
+  ]
+ },
+ "district": {
+  "view": [
+   0.123,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "junior",
+   "adult",
+   "elder",
+   "passenger",
+   "tier",
+   "plinth",
+   "farmstead",
+   "metropolis",
+   "foundry",
+   "riverside",
+   "boulevard",
+   "station",
+   "train",
+   "taxi",
+   "pickup",
+   "flag",
+   "neighbourhood"
+  ]
+ }
+}

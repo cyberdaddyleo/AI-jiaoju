@@ -55,31 +55,43 @@ export async function board({T,m,base,load,root,params,refresh,subject,explain,p
      lines.push(str);if(lines.length*size*1.4<=height)break}
     lines.forEach((v,i)=>text(v,x,y+height/2+size*1.4*(i-(lines.length-1)/2),size,col,weight))
    }
-   c.fillStyle='#fdfdfc';c.fillRect(0,0,w,h)
-   rect(42,23,12,45,6,blue);text(back?'参考解析':m.reason?'课堂辨析':m.unit?'知识配对':'随堂自测',78,46,40,blue,650)
-   fit(m.name,373,1,1030,90,38,muted,500)
-   text(back?'反面':sets.length>1?(qnum+1)+' / '+sets.length:'正面',1574,48,37,muted)
-   rect(42,99,1708,3,1,'#d1deeb')
+   const inkWash=c.createLinearGradient(0,0,0,h)
+   inkWash.addColorStop(0,'#eff6ff');inkWash.addColorStop(.22,'#fbfdff');inkWash.addColorStop(.82,'#ffffff');inkWash.addColorStop(1,'#f3f8ff')
+   c.fillStyle=inkWash;c.fillRect(0,0,w,h)
+   const page=sets.length>1?(qnum+1)+' / '+sets.length:back?'反面':'正面'
+   rect(47,23,232,68,20,back?'#ddf3ec':'#dfedff')
+   text(back?'参考解析':m.reason?'课堂辨析':m.unit?'知识配对':'随堂自测',82,57,40,back?'#066b53':blue,670)
+   fit(m.name,318,9,1134,94,40,muted,540)
+   c.textAlign='right';text(page,1740,57,38,muted,560);c.textAlign='left'
+   rect(49,114,1698,3,1,'#d5e3f3')
+   if(sets.length>1)rect(49,113,1698*(qnum+1)/sets.length,6,3,blue)
    if(back){
     const ok=choice===item.answer
-    text(choice<0?'参考答案':ok?'判断正确':'再看一看',50,168,45,ok||choice<0?'#068569':'#b85411',680)
-    fit(' '+String.fromCharCode(65+item.answer)+'   '+item.choices[item.answer],50,212,1670,180,64)
+    const hue=ok||choice<0?'#087455':'#ad4818'
+    rect(49,153,1698,237,26,ok||choice<0?'#e8f8f2':'#fff3e9')
+    text(choice<0?'参考答案':ok?'判断正确':'再看一看',91,207,42,hue,660)
+    fit(String.fromCharCode(65+item.answer)+'    '+item.choices[item.answer],88,234,1620,140,61,ink,660)
     const note=(item.why||m.conclusion||'')+(m.transfer?'\n\n再想一想　'+m.transfer:'')
-    fit(note,55,416,1670,364,50,'#304c70',470)
-    text('点击卡片返回题目',52,862,38,muted,500)
+    fit(note,58,404,1676,395,51,'#253e60',490)
+    text('点击卡片返回题目',56,866,37,muted,520)
    }else{
-    boxes=[];let top=n>3?318:n===3?362:403
-    fit(item.question,46,129,1700,top-152,66)
-    const step=(835-top)/n
+    boxes=[];const top=n>3?306:n===3?352:390
+    fit(item.question,58,133,1684,top-153,65)
+    const step=(826-top)/n
     item.choices.forEach((v,i)=>{
      const off=top+step*i,on=i===choice,ok=viewed&&item.answer===i
-     boxes.push([off,off+step]);rect(38,off,1712,step-20,26,ok?'#d6f6eb':on?'#d8eaff':'#ecf2fb')
-     const y=off+(step-20)/2;rect(76,y-36,72,72,36,ok?'#07815e':on?blue:'white')
-     text('ABCD'[i],97,y+2,42,on||ok?'white':blue,660)
-     fit(v,187,off+6,1515,step-32,50,ok?'#075d41':on?'#104db2':ink,550)
+     const shade=ok?'#108262':on?blue:'#d7e5f5',y=off+(step-18)/2,r=Math.min(40,(step-34)*.49)
+     boxes.push([off,off+step])
+     rect(49,off,1698,step-18,27,shade)
+     rect(53,off+4,1690,step-26,23,ok?'#effcf6':on?'#edf5ff':'#fff')
+     rect(135-r,y-r,r*2,r*2,r,ok||on?shade:'#e7f1ff')
+     c.textAlign='center';text(String.fromCharCode(65+i),135,y+2,Math.min(43,r*1.31),on||ok?'white':blue,680);c.textAlign='left'
+     fit(v,211,off+6,1480,step-30,50,ok?'#075d41':on?'#104db2':ink,560)
     })
-    text(choice<0?'点击选项作答，翻面查看解析':'已选 '+('ABCD'[choice])+'　·　翻面查看解析',52,873,36,muted)
+    text(choice<0?'点击选项作答，翻面查看解析':'已选 '+String.fromCharCode(65+choice)+'　·　翻面查看解析',56,867,37,muted,510)
    }
+   // Page-turn cue on the free edge. It remains part of the same UV surface.
+   for(let i=0;i<3;i++)rect(1607+i*48,857,30,10,5,back?['#b3c9e1','#7da8e9','#327deb'][2-i]:['#b3c9e1','#7da8e9','#327deb'][i])
    texture.needsUpdate=true
   })
  }
@@ -87,6 +99,7 @@ export async function board({T,m,base,load,root,params,refresh,subject,explain,p
  function turn(b){
   cancelAnimationFrame(tween);flip=b;if(b)viewed=true;paint()
   const start=performance.now(),orig=body.rotation.y,goal=flip?Math.PI:0
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){body.rotation.y=goal;refresh();return}
   const f=()=>{const t=Math.min(1,(performance.now()-start)/460);body.rotation.y=orig+(goal-orig)*(1-Math.pow(1-t,3));refresh();if(t<1)tween=requestAnimationFrame(f)}
   f()
  }

@@ -1,0 +1,64 @@
+.speakingSheet{--pine:#00685d;--rule:#ccdae4}
+.speakingSheet .spTitle{display:flex;align-items:center;gap:1em;margin:.74em 0}
+.speakingSheet .spTitle>div{flex:1;min-width:0}
+.speakingSheet .spTitle img{object-fit:contain;width:7.2em;height:5.4em}
+.speakingSheet .spTitle h1{font-weight:720;letter-spacing:.018em;margin:.06em 0 .32em}
+.speakingSheet h1 small,.speakingSheet h3 small{font-size:.65em;margin-left:1em;letter-spacing:0;display:inline-block;font-weight:540;color:var(--pine)}
+.speakingSheet .sheetNames{margin:0}
+.speakingSheet h3{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;margin:.61em 0 .17em;padding:.24em 0;border-bottom:1.5px solid #8daaba;color:#163d59;letter-spacing:.021em}
+.speakingSheet h3 small{margin:0 0 0 .64em;font-size:.78em}
+.speakingSheet .spRows{padding:0;margin:0;list-style:none}
+.speakingSheet .spRows li{display:flex;gap:.76em;align-items:baseline;margin:0;padding:.42em 0 .46em;border-bottom:1px solid var(--rule)}
+.speakingSheet .spRows li:last-child{border-bottom:0}
+.spSpeaker{display:flex;align-items:baseline;gap:.47em;color:#617689;flex:none;font-variant-numeric:tabular-nums}
+.spSpeaker b{display:inline-grid;place-items:center;width:1.67em;height:1.67em;border-radius:50%;color:var(--pine);background:#e7f3f0;font-weight:700;font-size:.95em}
+.spRows li:nth-child(2n) .spSpeaker b{color:#994617;background:#fbefe4}
+.spRows li>div+div{flex:1;min-width:0}
+.spPhrase{font-weight:570;font-size:1.045em;color:#122f45;line-height:1.36}
+.spBlank{display:inline-block;width:5.5em;vertical-align:baseline;border-bottom:1px solid #44566d}
+.spPhrase strong{color:var(--pine);text-decoration:underline;text-underline-offset:.16em}
+.spChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.87em;color:#364f68;margin-top:.24em;font-size:.942em;line-height:1.29}
+.spChoices span{display:flex;align-items:baseline;gap:.5em}
+.spChoices span i{color:#516b7d;font-style:normal;font-size:.82em;font-weight:570;display:inline-block;flex:none}
+.spChoices .rightWord,.spChoices .rightWord i{color:var(--pine);font-weight:740}
+.spTeacher .spChoices .rightWord i{text-decoration:underline}
+/* Make the paper key unambiguous even on a monochrome printer. */
+.spTeacher .spChoices .rightWord{border-left:.16em solid #24655f;padding-left:.52em}
+.spGloss{font-size:.838em;color:#506a77;line-height:1.35;margin:.3em 0 0}
+.spPeer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5em 1em;color:#153e56;font-size:1em;margin:.61em 0 .82em}
+.spPeer span{display:inline-flex;align-items:center;gap:.44em}
+.spPeer span:before{content:'';width:.94em;height:.94em;border:1px solid #557584;border-radius:.19em}
+.spDetail{padding:.34em 0}
+.speakingSheet .spChoices.detailAnswers{display:flex;gap:.13em 1.6em;flex-wrap:wrap}
+.spEvidence,.spReason{color:#34556f;font-size:.899em;margin-top:.24em}
+.spEvidence{display:flex;align-items:baseline;gap:.65em}
+.spEvidence:after{content:"";height:1em;border-bottom:1px solid #95a9b9;flex:1}
+.spMission{margin:.34em 0 .16em}
+.spReply p{display:flex;align-items:baseline;margin:0;gap:.72em;line-height:1.27;padding:.33em 0 .28em;border-bottom:1px solid #abc0d0;min-height:2.31em}
+.spTeacher .spReply p{min-height:1.8em}
+#speakingVersion{margin-right:auto;color:#067468;border-color:#c5dcd6}
+@media screen and (max-width:610px){
+ .speakingSheet .spTitle img{display:none}
+ .speakingSheet h1 small{display:block;margin:.1em 0}
+ .speakingSheet h3 small{margin:.22em 0}
+ .speakingSheet .spRows li{gap:.62em}
+ .spSpeaker{gap:.27em}
+ .spChoices{grid-template-columns:1fr;row-gap:.24em}
+ .sheetPreview:has(.speakingSheet) .modalFoot{flex-wrap:wrap;row-gap:.37em}
+ .sheetPreview:has(.speakingSheet) .modalFoot .btn{padding:.52em .68em;font-size:.86em}
+}
+@media print{
+ .toPrint.speakingSheet{font-size:11.56pt;line-height:1.4;min-height:261mm;display:flex;flex-direction:column}
+ .toPrint.speakingSheet .sheetCredit{margin-top:auto;padding-top:.75em}
+ .toPrint.speakingSheet .spTitle{margin:.43em 0 .04em}
+ .toPrint.speakingSheet .spRows li{padding:.41em 0 .52em}
+ .toPrint.speakingSheet .spRows li,.toPrint.speakingSheet .spReply{break-inside:avoid}
+ .toPrint.speakingSheet h3{margin:.47em 0 .16em}
+ .toPrint.speakingSheet .spReply p{min-height:2.74em}
+ .toPrint.speakingSheet .spEvidence{margin-top:.65em}
+ .toPrint.speakingSheet .spRows li{padding:.53em 0 .65em}
+ .toPrint.speakingSheet.spTeacher .spRows li{padding:.33em 0 .41em}
+ .toPrint.speakingSheet.spTeacher{font-size:11.37pt}
+ .toPrint.speakingSheet .spGloss{font-size:9.9pt}
+ .toPrint.speakingSheet.spTeacher .spReply p{min-height:1.92em}
+}

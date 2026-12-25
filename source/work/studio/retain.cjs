@@ -10,7 +10,7 @@ await p.goto(file(k));const pic=x=>p.screenshot({path:'qa/'+k+'-'+x+'.png'});
 const qx=a=>p.locator('[data-qx="'+a+'"]:visible').first().click(),st=a=>p.locator('[data-st="'+a+'"]:visible').first().click();
 const learn=async()=>p.locator('[data-ui=tool2]').click()
 
-const ss=require('../release/'+k+'.publication.json'),case1=require('../practice/cases.json')[ss.name],key='only-local-credential-quiz-984817263',host1='quiz-test.invalid',api='https://'+host1+'/v1/chat/completions',model='practice-mock-v1';
+const subject={phy:'物理',geo:'地理',chem:'化学',bio:'生物',math:'数学',zh:'语文',en:'英语'}[k],case1=require('./quiz-cases.json')[subject],key='only-local-credential-quiz-984817263',host1='quiz-test.invalid',api='https://'+host1+'/v1/chat/completions',model='practice-mock-v1';
 let payload=[],mode='good',requests=[],bad=[],finished=0;
 const one={question:case1.question,choices:[case1.a,case1.b,case1.c],answer:'ABC'.indexOf(case1.key),why:case1.explain}
 let proposed=[one,{question:case1.follow,choices:['正确','错误'],answer:1,why:case1.answer},{...one,question:'多余的候选题，请教师删除。'}]
@@ -48,7 +48,7 @@ assert(!(await p.evaluate(()=>base.practice)))
 }
 mode='good';await gen();await p.waitForSelector('.qxReview')
 const req=requests.at(-1);assert(req.model===model)
-for(let v of [ss.name,case1.lesson,case1.prompt,'综合应用','混合题型','当前参数'])assert(req.messages[0].content.includes(v),v)
+for(let v of [subject,case1.lesson,case1.prompt,'综合应用','混合题型','当前参数'])assert(req.messages[0].content.includes(v),v)
 assert.equal((await p.locator('.qxReview').count()),3)
 assert(!await p.evaluate(()=>base.practice));await qx('del2')
 const t=p.locator('.qxQuestion').first()

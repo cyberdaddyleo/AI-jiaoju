@@ -1,0 +1,30 @@
+library|借书证忘带了。A 想知道能不能借书，B 给出一种解决办法。|I left my library card at home. Can I still borrow a book?|Sure. You can use the card on your phone.
+direction|路口在修路。A 再问去博物馆的路线，B 推荐另一条路。|This road is closed. Is there another way to the museum?|Yes. Go through the park and turn right at the gate.
+teaOrder|A 告诉顾客原来点的饮料卖完了。B 换一种饮品，并提出一个要求。|I'm sorry, we're out of lemon tea. What else would you like?|Could I have an orange juice with no ice, please?
+invite|A 邀请 B 到公园野餐。B 那天没空，提议改到另一天。|Would you like to have a picnic in the park on Saturday?|I have a game that day. How about Sunday?
+train|A 赶不上原来的火车。B 改荐下一班，说清发车时间和站台。|I can't make that train. When's the next one?|There's another train at eleven twenty from platform four.
+artStudio|A 想借一支画笔画树叶。B 推荐一支，并说明原因。|Could I borrow a brush to paint these leaves?|Try this small one. It's good for fine lines.
+airport|A 的登机口变了。B 说明新登机口和从这里走过去的时间。|Has the gate for my flight changed?|Yes, it's Gate Twelve now. It's a five-minute walk from here.
+market|A 想买两种水果，预算只有五英镑。B 说出一组可行的搭配和价格。|What can I get for five pounds?|Two apples for a pound and a box of berries for three.
+basketball|A 想加入比赛，但不擅长投篮。B 安排一个适合的任务。|I'm not very good at shooting. Can I still play?|Of course. Can you guard the player in the red shirt?
+tent|A 担心选定的营地风太大。B 提议换个位置并说明理由。|It looks windy here. Could we move the tent?|Let's try the spot behind that hill. There's less wind there.
+hotel|A 询问早餐的时间和地点。B 先说楼层，再说开放时间。|Where can I have breakfast, and when does it start?|It's on the second floor. We open at seven.
+robotLab|小车走偏了。A 说出观察到的问题，B 提出一个可以检查的地方。|The robot keeps turning left. What should we check?|Let's see if the wheels are moving at the same speed.
+bandRoom|A 想再练一遍副歌。B 提议放慢节拍并说明怎样起拍。|Can we play the chorus one more time?|Sure. Let's slow it down. I'll count us in.
+lostFound|A 丢了一把伞。B 找到了好几把，追问一个便于辨认的特征。|I left my umbrella on the bus this morning.|We have three here. What color is the handle?
+canteen|A 第一次来食堂，询问水杯和餐具在哪里。B 分别说明位置。|Excuse me, where can I get a cup and a fork?|The cups are by the water. The forks are next to the trays.
+bus|A 坐反了方向。B 说明在哪里下车，再去哪一侧坐车。|Am I on the right bus for the park?|Get off at the next stop and take the bus across the street.
+shoes|A 试过鞋子后觉得太窄。B 追问是否想试同尺码的宽版。|These feel a little tight around my toes.|Would you like to try a wider pair in the same size?
+bakery|A 想把取蛋糕的时间推迟。B 说出最晚可以来取的时间。|Could I pick up my cake a little later?|Of course. Just come before we close at six.
+post|A 希望包裹星期五前到。B 对比两种寄送方式，推荐一种。|I'd like this to arrive before Friday. Which service should I use?|Express takes two days. Standard takes a week, so I'd choose express.
+cinema|A 想要两个相邻的座位。B 说出可选的排数和座位号。|Do you have two seats together near the back?|Yes. Row H, seats eleven and twelve are still free.
+museum|A 想参观另一场展览。B 告诉 A 展厅位置和最后的入场时间。|Where's the photography show? Can I still get in?|It's upstairs. They let the last visitors in at four thirty.
+skate|A 试穿的冰鞋太松。B 提议换码并说明归还地点。|These skates feel too loose. Could I try a smaller size?|Sure. Bring this pair back to the rental desk.
+aquarium|A 想看下一场喂食展示。B 告知开始时间，并推荐观察位置。|When can we see the penguins being fed?|At two thirty. You'll get a good view from the glass wall.
+beach|A 发现一件不认识的物品。B 提醒先别碰，并提出通知领队。|I'm not sure what this is. Should I pick it up?|Leave it there for now. Let's tell the team leader.
+garden|A 提议交换任务。B 接受，并把两人的新分工说清楚。|Could we switch jobs for a while?|Sure. I'll water the plants and you can label the pots.
+observatory|云挡住了月亮。A 询问怎么办，B 换一个观察目标并解释原因。|The moon is behind a cloud. What can we look at instead?|Let's try that bright star. The sky is clear on the other side.
+radio|A 询问采访中最意外的发现。B 举一个具体例子。|What surprised you most during the interviews?|One of our neighbors has kept a diary for fifty years.
+newsroom|A 想用横版照片。B 说明版面限制，并提出一个裁剪建议。|Could we use this wide shot of the team?|The space is narrow. Can we crop out the empty seats?
+recycle|A 收到一批旧玩具。B 提出一个分类标准，并说明放置地点。|Where should we put these toys?|Put the puzzles on the shelf and the other games in this box.
+stage|A 没听清进场信号。B 用一句话重新说明看到什么动作后进场。|Sorry, when do I walk onstage again?|Come in as soon as I raise my hand.

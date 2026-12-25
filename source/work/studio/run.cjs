@@ -34,7 +34,7 @@ for(const k of process.argv.slice(2)){
  if(!spin&&/拖动旋转|旋转到背面|切回光路图|见原演示|旋转赏景|左右拖动卡片/.test(world.textContent))throw Error('bad hint')
  if(spin){
    a.orbit++
-   if(kind!=='demo'||!['bio','chem','geo'].includes(k))throw Error('unexpected orbit')
+   if(kind==='demo'?!['bio','chem','geo'].includes(k):!['math','chem','geo','bio'].includes(k))throw Error('unexpected orbit')
  }else{
    ctrl.command('spin')
    world.querySelector('canvas').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}))
@@ -58,7 +58,7 @@ for(const k of process.argv.slice(2)){
  if(item.id!==m.id)throw Error('lesson selection mismatch')
  if(!LessonQuiz.fixed()?.length)throw Error('missing quiz')
  if(!document.querySelector('.uDock'))throw Error('missing dock')
- if(!document.querySelector('.uHead h1').textContent.includes(item.name))throw Error('wrong title')
+ if(!document.querySelector('.uHead h1').textContent.includes(item.readingSet?.title||item.name))throw Error('wrong title')
  if(document.documentElement.scrollWidth>innerWidth+2)throw Error('overflow')
  a.n++
  }catch(e){a.bad.push(item.id+' '+e.stack.slice(0,288));if(a.bad.length>=12)break}

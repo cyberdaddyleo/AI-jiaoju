@@ -16,19 +16,18 @@ h1:after{transform:scaleX(-1) skew(-24deg)}
 .card{--radius:clamp(22px,2vw,36px);width:var(--box);height:min(calc(.935 * var(--box)),34.3vh);border-radius:var(--radius);position:relative;background:radial-gradient(ellipse at 50% 40%,white 27%,#f3f8ff 100%);box-shadow:inset 0 0 0 1px #ffffffbc,0 8px 18px #24508717,0 1px 2px #4c6a8a0d;transition:transform .25s,box-shadow .25s;overflow:hidden}
 .open{mix-blend-mode:multiply;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;border-radius:inherit;justify-content:center;gap:1.5%;padding-top:1.8%;padding-bottom:4%;position:relative;z-index:1}
 .open:focus-visible{outline-offset:-4px}
-.art{transform:scale(1.055);position:relative;display:block;flex:0 1 81%;height:81%;width:auto;min-height:0;aspect-ratio:1;isolation:isolate;mix-blend-mode:multiply;max-width:94%;background:no-repeat var(--x) var(--y) / 400% 200%;transition:transform .42s cubic-bezier(.2,1,.2,1)}
 .title{width:100%;display:flex;gap:.58em;padding:0 8.4%;align-items:baseline;font-size:clamp(21px,min(2vw,3.18vh),40px);font-weight:720;line-height:1.45}
 .title small{font-size:.62em;color:#526884;font-weight:450;letter-spacing:0}.title svg{margin-left:auto;align-self:center;width:1.03em;height:1.03em;border:1px solid #8ca6c9;border-radius:50%;padding:.1em;color:#254576}
 .fav{position:absolute;z-index:3;right:3.6%;top:3.6%;padding:.44em;background:#ffffff93;color:#3a547b;border-radius:50%;line-height:1;font-size:clamp(17px,1.48vw,26px)}
 .fav:hover{color:#df8a00;background:white}.fav svg,#pref svg{width:1.16em;height:1.16em}
 .fav[aria-pressed=true] svg,#pref.on svg,.defaultChoice.on svg{fill:#ffbf28;stroke:#c77b00}.fav[aria-pressed=true]{background:#fff7db}
 .card.isDefault{box-shadow:0 0 0 2px #3581f9,0 10px 34px #2860be1f}
-@media(hover:hover){.card:has(.open:hover){transform:translateY(-5px);box-shadow:0 15px 28px #3762a12b,0 1px 2px #4c6a8a14}.open:hover .art{transform:scale(1.095) translateY(-1%)}.open:hover .title svg{background:#126aff;color:white;border-color:#126aff}}
+@media(hover:hover){.card:has(.open:hover){transform:translateY(-5px);box-shadow:0 15px 28px #3762a12b,0 1px 2px #4c6a8a14}.open:hover .title svg{background:#126aff;color:white;border-color:#126aff}}
 footer{font-size:clamp(13px,1.05vw,19px);font-weight:480;color:#506a89;display:flex;align-items:center;gap:1.6em;margin:3.3vh 0 2vh}footer:before,footer:after{content:"";width:3.3em;height:1px;background:#7397c75e}
 dialog{color:inherit;border:0;background:white;border-radius:22px;box-shadow:0 15px 60px #001b4733;width:min(402px,93vw);padding:24px 26px}dialog::backdrop{background:#0f254954;backdrop-filter:blur(6px)}
 dialog h2{font-size:22px;margin:0;display:flex;justify-content:space-between;align-items:center}dialog p{font-size:14px;color:#506789;margin:.35em 0 1em}.defaultChoice{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 12px;border-radius:12px;font-weight:550}.defaultChoice:hover,.defaultChoice.on{background:#edf5ff;color:#1162d6}.defaultChoice img{width:32px;height:32px;object-fit:contain}.defaultChoice svg{margin-left:auto}#loading{display:flex;inset:0;align-items:center;justify-content:center;position:fixed;z-index:20;background:#eaf4ff;color:#16427d;gap:14px;font-size:18px}#loading:before{content:"";width:22px;height:22px;border-radius:50%;border:3px solid #bfd8ff;border-top-color:#1671f7;animation:turn 1s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
 @media(max-aspect-ratio:6/5),(max-width:840px){#hall{--w:min(92vw,115vh);--box:calc((var(--w) - 2 * var(--gap))/3);padding-top:90px}.header{top:20px}h1{margin-top:0}.card{height:calc(.93 * var(--box))}.title{font-size:clamp(18px,2.5vw,30px)}#tip{margin-bottom:22px}}
-@media(max-width:620px){#hall{--w:92vw;--gap:12px;--box:calc((var(--w) - var(--gap))/2);padding-top:86px;justify-content:flex-start}.header{top:16px;padding:0 4vw}.brand{font-size:16px;gap:.22em}.brand img{width:2.18em;height:2.18em}#pref{font-size:13px;padding:.42em .86em}h1{font-size:29px}#tip{font-size:13px;margin:.52em 0 1.5em;letter-spacing:0}.title{font-size:clamp(16px,4.7vw,24px);gap:.35em;padding:0 7.5%}.fav{font-size:16px;padding:.45em;right:1.5%;top:1.5%}.card{--radius:19px;height:var(--box)}.art{max-width:83%}.open{padding:3% 0 6%}.title small{font-size:.59em}footer{font-size:12px}}
+@media(max-width:620px){#hall{--w:92vw;--gap:12px;--box:calc((var(--w) - var(--gap))/2);padding-top:86px;justify-content:flex-start}.header{top:16px;padding:0 4vw}.brand{font-size:16px;gap:.22em}.brand img{width:2.18em;height:2.18em}#pref{font-size:13px;padding:.42em .86em}h1{font-size:29px}#tip{font-size:13px;margin:.52em 0 1.5em;letter-spacing:0}.title{font-size:clamp(16px,4.7vw,24px);gap:.35em;padding:0 7.5%}.fav{font-size:16px;padding:.45em;right:1.5%;top:1.5%}.card{--radius:19px;height:var(--box)}.open{padding:3% 0 6%}.title small{font-size:.59em}footer{font-size:12px}}
 @media(max-height:530px) and (min-width:841px){#hall{padding-top:68px;--w:88vw}h1{margin-top:0}.card{height:calc(.88 * var(--box))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -45,13 +44,16 @@ let def='',persistent=true,active='',frames={},busy=false
 try{def=localStorage.getItem(key)||''}catch{persistent=false}
 if(!subjects.includes(def))def=''
 $('bot').src=entries.phy.logo
-let sheet=document.createElement('style');sheet.textContent='.card .art{background-image:url('+data.atlas+')}';document.head.append(sheet)
-$('cards').innerHTML=subjects.map((k,i)=>{const {name,en}=entries[k];return `<div class="card" id="card-${k}"><button class="open" data-go="${k}" aria-label="打开${name}教具"><span class="art" style="--x:${(i%4)*100/3}%;--y:${i>3?100:0}%"></span><span class="title">${name}<small>${en}</small>${arrow}</span></button><button class="fav" data-set="${k}">${star}</button></div>`}).join('')
+const highlights={zh:'诗文诵读 · 情境写作',math:'函数作图 · 几何推演',en:'情景对话 · 分角色跟读',phy:'实验演示 · 调节测量',chem:'分子结构 · 反应模拟',bio:'结构观察 · 生命过程',geo:'地形剖面 · 自然循环'}
+$('cards').innerHTML=subjects.map(k=>{
+ const {name,en,cover}=entries[k]
+ return `<div class="card" id="card-${k}"><button class="open" data-go="${k}" aria-describedby="about-${k}" aria-label="打开${name}教具"><span class="display"><img class="exhibit" alt="" src="${cover}" draggable="false" decoding="async"></span><span class="title"><span>${name}<small lang="en">${en}</small><em id="about-${k}">${highlights[k]}</em></span>${arrow}</span></button><button class="fav" data-set="${k}">${star}</button></div>`
+}).join('')
 $('close').innerHTML=symbol('M6 6l12 12M18 6 6 18')
 $('choices').innerHTML=subjects.map(k=>`<button class="defaultChoice" data-set="${k}"><img src="${entries[k].logo}" alt="">${entries[k].name}${star}</button>`).join('')+'<button class="defaultChoice" data-set="">每次打开时选择学科</button>'
 function sync(){
  $('pref').innerHTML=star+(def?'默认 · '+entries[def].name:'默认学科');$('pref').classList.toggle('on',!!def);
- $('tip').textContent=!persistent?'当前浏览器无法保存设置，仅本次有效':def?'下次打开将直接进入'+entries[def].name+'，再次点击星标可取消':'点击星标，设置下次打开时直接进入的学科'
+ $('tip').textContent=!persistent?'当前浏览器无法保存设置，仅本次有效':def?'下次打开将直接进入'+entries[def].name+'，再点一次星标可取消':'点亮星标，下次打开直接进入该学科'
  document.querySelectorAll('[data-set]').forEach(b=>{let k=b.dataset.set,on=def===k;b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);if(b.matches('.fav')){let label=on?'取消默认学科':'设'+entries[k].name+'为默认学科';b.title=label;b.setAttribute('aria-label',label);$('card-'+k).classList.toggle('isDefault',on)}})
 }
 function setDefault(k){if(k&&!subjects.includes(k))return;def=k;try{def?localStorage.setItem(key,k):localStorage.removeItem(key);persistent=true}catch{persistent=false}sync();$('pick').close();for(let f of Object.values(frames))f.contentWindow?.schoolSync?.()}
@@ -71,12 +73,19 @@ async function enter(k,topic){
  try{
  const [h,js]=await Promise.all([unzip(entries[k].html),unzip(data.bundles[entries[k].group])])
  f=document.createElement('iframe');f.title=entries[k].name+'教具';f.allow='fullscreen *; autoplay *';f.name=k
- const assets=JSON.stringify({...data.models[entries[k].group],...data.models.shared})
+ const assets=JSON.stringify({...Object.fromEntries(entries[k].meshes.map(name=>[name,data.models[name==='earth.glb'?'life':entries[k].group][name]])),...data.models.shared})
  f.srcdoc=h.replace('__SCHOOL_MODELS__',()=>assets).replace('__SCHOOL_SCRIPT__',()=>js)
  frames[k]=f;await new Promise(resolve=>{f.onload=resolve;document.body.appendChild(f)})
  }catch(e){console.error('加载教具失败',e);home();$('tip').textContent='当前浏览器加载失败，请使用新版 Chrome、Edge 或 Safari 打开。';return}finally{busy=false;$('loading').hidden=true}
  }
  f.hidden=false;f.contentWindow?.schoolResume?.(topic);f.focus()
 }
-sync();if(def)enter(def)
+// A teacher can bookmark a specific scene without changing the default subject.
+function followScene(){
+ const parts=/^#([a-z]{2,4})\/([A-Za-z][A-Za-z0-9_-]{0,105})$/.exec(location.hash)
+ if(!parts||!subjects.includes(parts[1]))return false
+ enter(parts[1],parts[2]);return true
+}
+addEventListener('hashchange',followScene)
+sync();if(!followScene()&&def)enter(def)
 </script></body></html>

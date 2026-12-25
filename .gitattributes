@@ -1,0 +1,2 @@
+# Preserve the byte grid used to build terrain even on CRLF checkouts.
+source/work/studio/art/relief.dat binary

@@ -189,9 +189,17 @@ def writefile():
     empty=bpy.data.scenes.get('Scene')
     if empty and len(empty.objects)==0:bpy.data.scenes.remove(empty)
     bpy.context.window.scene=bpy.data.scenes.get('plant') or bpy.data.scenes[0]
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(BASE,'LifeAtlas.blend'),compress=True)
+    # Preserve the globe texture without storing the creator's home path.
+    image=bpy.data.images.get('ne-earth.jpg')
+    if image and image.packed_file:
+        data=image.packed_file.data
+        image.unpack(method='REMOVE')
+        image.filepath_raw='//ne-earth.jpg'
+        image.pack(data=data,data_len=len(data))
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(BASE,'LifeAtlas.blend'),relative_remap=False,compress=True)
 if __name__=='__main__':
-    globe();cell();cell(True)
+    # Current cell and heart assets have their own generators, sections.py and cardiac.py.
+    globe()
     for section in ['flora','terrain','other']:
         code=os.path.join(BASE,section+'.py')
         if os.path.exists(code):

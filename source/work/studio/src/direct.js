@@ -5,7 +5,7 @@ export function makeEditor({box,area,mod,read,params,explain}){
  const enabled=!!options.length&&!mod.unit&&!mod.reason
  const byKey=k=>options.find(q=>q.key===k)
  const clamp=(v,a,b)=>Math.max(a,Math.min(v,b))
- let panel,rows=[],anchor=null,feedback,timer=0,ts=0
+ let panel,rows=[],anchor=null,feedback,timer=0,ts=0,readTitle=null
  const element=(tag,cls,parent,txt='')=>{
   const x=document.createElement(tag);x.className=cls;x.textContent=txt;parent.append(x);return x
  }
@@ -35,17 +35,29 @@ export function makeEditor({box,area,mod,read,params,explain}){
  }
  function hide(){
   if(!panel)return
-  panel.remove();panel=null;rows=[];anchor=null
+  panel.remove();panel=null;rows=[];anchor=null;readTitle=null
   document.removeEventListener('pointerdown',outside,true)
  }
  function outside(ev){if(!panel?.contains(ev.target))hide()}
  function silent(){clearTimeout(timer);feedback?.remove();feedback=null}
  function sync(){
   if(!panel)return
+  readTitle?.()
   const q=read()[0]
   for(const row of rows){
    const {field:f,num,slide,less,more,sel,units}=row,v=q[f.key]
-   if(sel){sel.value=String(v);continue}
+   if(sel){
+    if(f.key==='focus'&&mod.id==='cellMap'){
+      const parts=box.closest('main')?.querySelector('select[data-param=focus]')
+      if(parts)for(const [i,opt] of [...sel.options].entries()){
+        const choice=parts.options[i]
+        if(!choice)continue
+        if(opt.textContent!==choice.textContent)opt.textContent=choice.textContent
+        opt.disabled=opt.hidden=choice.disabled
+      }
+    }
+    sel.value=String(v);continue
+   }
    if(num.value!==String(v))num.value=v
    if(units)units.textContent=f.unit||''
    if(slide){slide.value=v;slide.style.setProperty('--pct',(100*(v-f.min)/(f.max-f.min)||0)+'%')}
@@ -87,13 +99,15 @@ export function makeEditor({box,area,mod,read,params,explain}){
  }
  function show(e,keys,info){
   hide();silent()
-  if(!enabled){if(info)explain(...info);return false}
+  if(!enabled){if(info)explain(...info.map(a=>typeof a==='function'?a():a));return false}
   explain()
   let chosen=[keys].flat().map(byKey).filter(Boolean)
   if(!chosen.length)chosen=options
   const r=area.getBoundingClientRect()
   anchor={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}
-  const name=info?.[0]||chosen[0].section||mod.name
+  const readName=typeof info?.[0]==='function'?info[0]:null
+  const fallback=chosen[0].section||mod.name
+  const name=(readName?readName():info?.[0])||fallback
   panel=element('section','vTune',box)
   panel.setAttribute('role','group');panel.setAttribute('aria-label',name+' · 模型调节')
   panel.style.maxWidth=Math.max(164,r.width-18)+'px'
@@ -102,11 +116,16 @@ export function makeEditor({box,area,mod,read,params,explain}){
   if(isHook)panel.classList.add('vLeverEdit')
   if(chosen[0].color==='orange')panel.classList.add('orange')
   const title=element('div','vTuneHead',panel)
-  element('strong','',title,name)
+  const heading=element('strong','',title,name)
+  if(readName)readTitle=()=>{
+   const text=readName()||fallback
+   if(heading.textContent!==text){heading.textContent=text;panel.setAttribute('aria-label',text+' · 模型调节')}
+  }
   if(isHook)element('small','',title,'每个钩码 1 N')
   button(title,'关闭调节','×',hide)
   for(const f of chosen)adjust(f)
-  if(!isHook&&info?.[1])element('p','',panel,info[1])
+  const copy=typeof info?.[1]==='function'?info[1]():info?.[1]
+  if(!isHook&&copy)element('p','',panel,copy)
   sync();place()
   document.addEventListener('pointerdown',outside,true)
   return true

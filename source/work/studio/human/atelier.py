@@ -81,29 +81,66 @@ def path(pts,r,c,n=8):
  for p,q in zip(pts,pts[1:]):tube(p,q,r,c,n=n)
 W='f5f8ee';gold='e4ad52';ink='1b3b53';snow='f5fcff';orange='e85332'
 def pine(x,y,z,k,winter=False):
- cyl(x,y,z+.34*k,.055*k,.69*k,'433c34',.028*k,7)
- for i,(h,r) in enumerate([(.25,.29),(.45,.25),(.64,.18)]):
-  for p in range(2 if winter else 1):
-   Z=z+k*(h+.067*p);r2=k*r*(1-.07*p)
-   cyl(x,y,Z+k*.19,r2,.38*k,(snow if p else ['12445a','156575','258477'][i]),.012*k,8)
+ # Individual whorls in the canopy catch snow. The branch skirts use a
+ # separate silhouette from their cap, and cast shadows on the tier below.
+ rnd=R.Random(round(x*672+y*167))
+ cyl(x,y,z+.418*k,.044*k,.817*k,'543933',.016*k,10)
+ for i in range(5):
+  d=z+k*(.155+.137*i);r=k*(.319-i*.046)
+  for layer in range(2 if winter else 1):
+   rows=[];angles=20
+   for v,s in [(0,.39),(.086,1),(.37,.727),(.68,.385),(1,.046)]:
+    ring=[]
+    for j in range(angles):
+     a=j*2*pi/angles+i*2.125
+     radius=r*s*(1-.085*layer)*(.949+.126*cos(5*a)+.09*sin(9*a+.4*i))
+     depth=(.061*sin(a*7+3.1*i)+.051*cos(a*3+i))*(1-v)
+     ring.append((x+cos(a)*radius,y+sin(a)*radius,d+k*((v+depth)*(.327-.017*i)+.04*layer)))
+    rows.append(ring)
+   ringmesh(rows,('f1fbff' if i%2 else 'dbecf8') if layer else ['134959','155360','195e63','247064','288673'][i],True)
+  for j in range(5):
+   a=2*pi*j/5+i
+   tube((x,y,d+.088*k),(x+.79*r*cos(a),y+.79*r*sin(a),d-.013*k),k*.013,'694739',.003*k,5)
 def maple(x,y,z,k,autumn=True):
- cyl(x,y,z+.29*k,.055*k,.58*k,'613d39',.03*k,7)
- for i,(u,v,h) in enumerate([(-.23,0,.59),(.14,-.14,.64),(.05,.15,.66),(.02,.02,.9)]):
-  tube((x,y,z+.29*k),(x+u*k,y+v*k,z+h*k),.033*k,'613d39',.017*k,6)
-  c=(['c13233','e45224','f39321','fcaa34'] if autumn else ['238266','4f9a41','8cba47','91c657'])[i]
-  ball(x+u*k,y+v*k,z+h*k,.3*k,.28*k,.27*k,c,7,4,True)
+ cyl(x,y,z+.302*k,.052*k,.608*k,'633e2c',.026*k,10)
+ rng=R.Random(int((x+4)*53531))
+ colors=['b63720','d84d29','f37a24','ffae36','ffa31c','ed5b1c'] if autumn else ['156f56','278559','59a846','94bc51','83b35e','38934e']
+ for i in range(10):
+  a=i*2.39;rr=.286-i*.022
+  u,v,h=rr*cos(a),rr*sin(a),.513+i*.053
+  m=x+u*k,y+v*k,z+h*k
+  tube((x,y,z+k*(.249+.047*i)),m,.031*k,'754535',.012*k,7)
+  ball(*m,.221*k,.207*k,.161*k,colors[i%6],11,6)
+  for j in range(3):
+   f=j*2.4+i;w=.147*k
+   ball(m[0]+w*cos(f),m[1]+w*sin(f),m[2]+rng.random()*.083*k,w*.88,w,w*.885,colors[(i+3+j)%6],7,4)
 def mount(x,y,r,h,ice,night=False):
+ # Undulating radial ridges keep each poem's original mountain silhouette
+ # while adding broken snow cover, ledges and shaded nearer foothills.
+ rng=R.Random(int(x*113+y*367));n=52
+ base=[rng.uniform(.82,1.06) for j in range(n)];xd=rng.uniform(-.24,.272)
+ shades=(['233351','293c60','374565','455378','566485','66749c'] if night else ['144761','235e7d','327796','6e9bb8','aac6da','deedf4'] if ice else ['20535f','266769','347773','529277','80a37a','b8c689'])
  rows=[]
- n=11;rng=[R.uniform(.79,1.05) for j in range(n)];xd=R.uniform(-.26,.26)
- for i,(z,a) in enumerate([(0,1),(.27,.86),(.53,.66),(.74,.4),(.93,.19),(1,.044)]):
-  q=[]
+ for i in range(24):
+  f=i/23;row=[]
   for j in range(n):
-   t=2*pi*j/n
-   b=a*rng[j]*r*R.uniform(.83,1.14)
-   q.append((x+b*cos(t)+xd*z*r,y+b*sin(t)*.83,h*(z+(R.uniform(-.12,.09) if i in (2,3) else 0))))
-  rows.append(q)
- shades=(['182944','273b60','354679','5c638f','716996'] if night else ['1c586e','37718e','6495b1','f5fcff','fefefe'] if ice else ['20545a','266f6d','40827a','68977b','a7bc81'])
- for i in range(5):ringmesh(rows[i:i+2],shades[i],False,False)
+   a=2*pi*j/n
+   dd=(.073*sin(6*a+.33*f)+.036*sin(15*a+1.96*f)+.098*cos(3*a+.8*f)+.059*cos(8*a-3*f))
+   b=(.006+(1-f)**.856)*r*(base[j]+dd+rng.uniform(-.053,.092))
+   row.append((x+b*cos(a)+xd*f*r,y+b*sin(a)*.841+.031*sin(f*14),h*(f+rng.uniform(-.041,.038)*sin(pi*f))))
+  rows.append(row)
+ # Continuous geometry with clustered colour facets and broken caps.
+ F={};v=[p for row in rows for p in row]
+ for i in range(23):
+  for j in range(n):
+   a=2*pi*j/n;t=i/23+sin(j*7.34)*.036+cos(4.3*a+i*.12)*.019
+   col=shades[min(5,max(0,int(t*6)))]
+   if ice and t>.512+.121*sin(4*a)+.086*cos(13*a+.122*i):col=['d8e9f4','edf7ff','f9fdff'][min(2,max(0,round((t-.531)*5)))]
+   f=(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j)
+   F.setdefault(col,[]).append(f)
+ for col,faces in F.items():
+  used=list(dict.fromkeys(k for q in faces for k in q));ix={k:i for i,k in enumerate(used)}
+  geo([v[k] for k in used],[[ix[k] for k in q] for q in faces],col,True)
 def vessel(x,y,k,ice=False):
  def p(u,v,w):return (x+k*u,y+k*v,k*w+.011)
  rows=[]
@@ -115,7 +152,18 @@ def vessel(x,y,k,ice=False):
  ball(*p(-.21,0,.465),.178*k,.165*k,.26*k,orange)
  cyl(*p(-.24,0,.453),.22*k,.27*k,'c18b4d',.1*k,12)
  ball(*p(-.16,0,.728),.12*k,.12*k,.13*k,'7d442d')
- cyl(*p(-.16,0,.877),.307*k,.168*k,'df943c',.033*k,18)
+ cyl(*p(-.16,0,.877),.319*k,.182*k,'d89849',.032*k,32)
+ cyl(*p(-.16,0,.791),.318*k,.019*k,'79472c',n=36)
+ for j in range(17):
+  a=j*pi*2/17
+  tube(p(-.16+.028*cos(a),.028*sin(a),.969),p(-.16+.32*cos(a),.32*sin(a),.798),k*.0057,'f4c477',n=5)
+  tube(p(-.232+.083*cos(a),.081*sin(a),.589),p(-.232+.217*cos(a),.217*sin(a),.33),.008*k,'86572e',n=5)
+ for t in range(2):
+  pts=[p(1.154*cos(i*pi/20),.271*sin(i*pi/20),.205+.18*cos(i*pi/20)**4+t*.014) for i in range(41)]
+  path(pts,.011*k,'f1c186' if t else '703c2a',6)
+ ball(*p(.096,-.098,.504),.059*k,.051*k,.059*k,'edb589')
+ box(*p(.359,.04,.326),.317*k,.241*k,.197*k,'915528',.036*k)
+ for i in [-1,1]:box(*p(.359+i*.09,.04,.326),.024*k,.248*k,.21*k,'d49b5f')
  tube(p(-.22,-.118,.615),p(.109,-.095,.49),k*.068,orange)
  path([p(.04,-.11,.47),p(.742,-.12,.91),p(1.3,-.131,1.093),p(1.9,-.145,1.135)],.014*k,'50322b')
  tube(p(1.9,-.145,1.135),p(1.88,-.15,.018),.006*k,'24405a',n=5)
@@ -140,8 +188,12 @@ def pagoda(x,y,z):
 def moon(x,y,z,r,c):
  tube((x,y-.06,z),(x,y+.06,z),r,c,n=40)
 def bank(x,y,r,h,color,top):
- cyl(x,y,h*.4-.04,r*1.05,h*.8+.08,color,r*.93,10)
- cyl(x,y,h*.88,r*.94,h*.24,top,r*.86,10)
+ rng=R.Random(round((x+2)*172));n=28
+ rr=[rng.uniform(.92,1.04) for i in range(n)]
+ def ring(a,b,offset=0):
+  return [(x+r*a*rr[j]*cos(2*pi*j/n),y+r*a*rr[j]*sin(2*pi*j/n),b*h+.033*sin(j*5.836)+offset) for j in range(n)]
+ ringmesh([ring(1.061,-.16),ring(1.041,.281),ring(.972,.702),ring(.848,.84)],color,True)
+ ringmesh([ring(.934,.755),ring(.957,.87),ring(.815,.99),ring(.56,1.06),ring(.005,1.083)],top,True)
 def arch(x,y,z,s=1):
  for side in [-.3,.3]:
   path([(x+s*j*.112,y+side*s,z+.5*s*(1-(j/10)**2)) for j in range(-10,11,2)],.058*s,'ead9bb')
@@ -157,13 +209,13 @@ def landscape(code):
  cyl(0,0,-.167,3.64,.16,ink,3.7,64)
  cyl(0,0,-.049,3.65,.098,('6acee0' if ice else '427498' if night else '6abbae'),n=64)
  G('water')
- for i in range(42):
+ for i in range(76):
   x=R.uniform(-3.2,3.2);y=R.uniform(-3.1,.9)
   if x*x+y*y>10.6 or (abs(y+1.35)<.33 and -1.4<x<1.9):continue
   ball(x,y,.006,R.uniform(.1,.42),.015,.009,R.choice(['e9f9ff','bcf6ff'] if not night else ['689fc6','8ec4dd']),8,2)
  G('peaks')
  for x,y,r,h in ((-2.13,1.34,.89,2.05),(-1.36,1.69,1.08,3.01),(-.28,2.45,1.16,2.19),(.84,2.31,.91,1.68),(1.95,1.8,.7,2.38),(2.55,.98,.85,1.74),(-2.69,.42,.77,1.21)):
-  mount(x,y,r,h,ice,night)
+  mount(x,y,min(r,(3.67-sqrt(x*x+y*y))/.981),h,ice,night)
  if not ice:
   G('moon')
   moon(1.0,2.47,2.65,.51,'ff972e' if not night else 'ffe4ab')
@@ -185,6 +237,10 @@ def landscape(code):
   elif code=='mountain' or code=='night':maple(x,y,h,k,True)
   elif j%2:pine(x,y,h,k)
   else:maple(x,y,h,k,False)
+ for j in range(10):
+  x=(j%5-2)*.61+.23; y=.927+.236*cos(j*1.216)+.466*(j//5)
+  bank(x,y,.283,.12,'536879',land)
+  pine(x,y,.115,.312+((j*31)%7)*.093,ice)
  if code in ['riverSnow','night','tower']:
   G('boat')
   vessel(-.47,-1.32,1.05,ice)
@@ -210,7 +266,8 @@ def landscape(code):
   for i in range(12):
    ball(R.uniform(-1.7,1.86),R.uniform(-2.6,-1.99),.035,.064,.056,.023,'ed6630' if code=='mountain' else 'ffc876',6,3)
  finish()
-for code in ('riverSnow','tower','night','mountain','bird'):landscape(code)
+if __name__=='__main__':
+ for code in ('riverSnow','tower','night','mountain','bird'):landscape(code)
 
 
 # Conversation scenes
@@ -221,7 +278,11 @@ def room():
  box(0,0,-.282,6.82,4.72,.32,ink,.12)
  box(0,0,-.137,6.85,4.75,.077,gold,.034)
  box(0,0,-.051,6.88,4.8,.132,'e6c49a',.05)
- for j in range(12):box(0,-2.2+j*.4,.019,6.76,.388,.022,('e4b987' if j%3 else 'edc797'))
+ for j in range(12):
+  y=-2.2+j*.4
+  box(0,y,.019,6.76,.388,.022,('e4b987' if j%3 else 'edc797'))
+  for i in range(3):box(-2.872+(j*13%5)*.225+2.055*i,y,.033,.014,.388,.006,'c79562')
+  for i in range(4):box(-2.09+1.367*i,y+.113*sin(i+j),.031,1.344,.009,.005,'f3cea1')
 def plant(x,y,z,k):
  cyl(x,y,z+.222*k,.203*k,.444*k,'e9915c',.275*k,14)
  cyl(x,y,z+.408*k,.291*k,.1*k,'cd693a',n=14)
@@ -229,7 +290,11 @@ def plant(x,y,z,k):
  for i in range(6):
   t=i*2.4;vx=cos(t)*.27*k;vy=sin(t)*.27*k;sz=k*(.9+.13*(i%3))
   tube((x,y,z+.48*k),(x+vx,y+vy,z+sz),k*.021,'18665a',n=6)
-  ball(x+vx,y+vy,z+sz,.161*k,.061*k,.289*k,['3c9966','78b444','298b75'][i%3],7,4,False,t)
+  for side in [-1,1]:
+   u=vx+.074*k*side*cos(t);v=vy+.074*k*side*sin(t)
+   ball(x+u,y+v,z+sz+.044*k*side,.165*k,.061*k,.222*k,['288457','6ca844','207463'][i%3],12,8,False,t)
+   tube((x+u,y+v-.043*k,z+sz-.134*k),(x+u,y+v-.057*k,z+sz+.192*k),.007*k,'a7cf6d',.003*k,6)
+ cyl(x,y,z+.384*k,.281*k,.032*k,'f2b169',.291*k,n=24)
 def bookstack(x,y,z,k):
  for i in range(3):
   col=[orange,teal,'314970'][i];a=[.21,-.08,.05][i]
@@ -247,7 +312,7 @@ def person(x,y,a,color,role,z=.033,k=1):
  G(role)
  def p(X,Y,H):
   return (x+k*(cos(a)*X-sin(a)*Y),y+k*(cos(a)*Y+sin(a)*X),z+k*H)
- def b(X,Y,H,w,d,h,c,n=10):ball(*p(X,Y,H),k*w,k*d,k*h,c,n,6,False,a)
+ def b(X,Y,H,w,d,h,c,n=10):ball(*p(X,Y,H),k*w,k*d,k*h,c,2*n,12,False,a)
  skin='f7b693' if role=='guest' else 'd48660'
  hair=ink if role=='guest' else cocoa
  for j in [-1,1]:
@@ -256,13 +321,19 @@ def person(x,y,a,color,role,z=.033,k=1):
   b(.134*j,-.039,.063,.118,.201,.051,orange,8)
  b(0,0,.889,.306,.22,.448,color,14)
  b(0,0,1.206,.178,.176,.076,W)
+ for j in range(3):b(0,-.220,1.064-j*.122,.019,.023,.019,'ffedb3',6)
+ for j in [-1,1]:
+  tube(p(.172*j,-.108,1.232),p(.028*j,-.211,1.083),.047*k,W,.041*k,10)
+  b(.317*j,-.315,1.013,.064,.046,.06,W,6)
+ b(0,-.314,1.548,.026,.026,.026,skin,8)
  b(0,0,1.613,.346,.314,.367,skin,14)
  b(0,.065,1.707,.369,.334,.336,hair,14)
  b(-.113,-.159,1.889,.237,.137,.136,hair)
  b(.122,-.165,1.885,.178,.131,.105,hair)
  if role=='host':b(.094,.216,1.968,.187,.165,.157,hair)
  for j in [-1,1]:
-  b(j*.128,-.299,1.616,.032,.025,.047,cocoa,7)
+  b(j*.128,-.299,1.616,.033,.026,.049,cocoa,7)
+  path([p(.079*j,-.277,1.706),p(.121*j,-.276,1.721),p(.168*j,-.264,1.706)],.011*k,cocoa,6)
   b(j*.134,-.309,1.636,.009,.016,.013,W,6)
   b(j*.186,-.268,1.52,.061,.022,.025,'dc7e60',6)
   b(j*.327,0,1.58,.053,.05,.09,skin,7)
@@ -293,11 +364,26 @@ def library():
     if x+w>col*2.08-1.17:break
     cx=x+w/2;z=.206+j*.804;dy=R.uniform(-.05,.05)
     c=R.choice(palette)
-    box(cx,1.593+dy,z+h*.5,w,.403,h,c)
+    box(cx,1.593+dy,z+h*.5,w,.403,h,c,.018)
+    if i%3!=1:
+     box(cx,1.38+dy,z+h*.53,w*.62,.017,.129,cream,.005)
+     for v in [-1,1]:box(cx,1.369+dy,z+h*.53+.022*v,w*(.47 if v>0 else .37),.01,.012,ink)
+    else:
+     for v in [0,1,2]:box(cx,1.382+dy,z+h*.51-.034*v,w*.58,.02,.012,'ffcc84')
+    box(cx,1.589+dy,z+h+.001,w*.72,.348,.008,'fae4bc')
+    box(cx,1.386+dy,z+h-.019,w*.83,.014,.008,'e7aa64')
     box(cx,1.385+dy,z+h*.74,w*.81,.014,.033,gold if i%2 else W)
     if i%2:box(cx,1.385+dy,z+.062,w*.9,.014,.027,cream)
     x+=w+.018
  box(0,1.7,3.472,6.484,.986,.167,walnut,.071)
+ for j in range(5):
+  box(0,1.207,.155+j*.804,6.322,.018,.018,'b27543')
+ for x in [-3.104,-1.041,1.041,3.104]:
+  box(x,1.317,1.724,.097,.029,3.353,'98603c',.01)
+  box(x,1.288,1.724,.038,.021,3.322,'f7c781',.008)
+ for x in [-2.114,2.134]:
+  box(x,1.198,3.49,.72,.044,.183,'714e34',.019)
+  for i in [0,1,2]:box(x+.171*(i-1),1.169,3.487,.108,.026,.021,gold)
  G('counter')
  box(-.4,-.497,.534,3.93,.784,.983,'196966',.071)
  for i in range(22):box(-2.219+i*.172,-.901,.563,.084,.05,.791,'2e9386')
@@ -306,9 +392,21 @@ def library():
  G('books');bookstack(-.06,-.504,1.099,1)
  bookstack(-1.97,-.472,1.099,.837);lamp(-1.516,-.38,1.096,1.22)
  plant(2.67,.057,.025,1.31)
+ # Reader's card, tray and pencils
+ box(1.171,-.49,1.124,.531,.49,.048,'815739',.026,.16)
+ box(1.171,-.49,1.152,.492,.459,.022,cream,.004,.16)
+ for j in range(4):box(1.153+.013*j,-.355-.073*j,1.166,.364,.014,.005,'b48e67',a=.16)
+ tube((1.217,-.701,1.169),(1.428,-.339,1.241),.019,'da6048',n=9)
+ cyl(-.941,-.531,1.24,.121,.296,teal,n=24)
+ for j,col in enumerate([rose,ink,gold,W]):
+  a=j*.5*pi
+  tube((-.945,-.531,1.23),(-.945+.102*cos(a),-.531+.105*sin(a),1.554+.047*j),.016,col,n=6)
  G('rug')
  box(.78,-1.538,.048,3.62,1.311,.048,'286a8a',.02)
- for i in [-1,1]:box(.78,-1.538+i*.53,.076,3.355,.025,.014,cream)
+ for i in [-1,1]:
+  for y in [.487,.53]:box(.78,-1.538+i*y,.076,3.355,.021,.014,cream)
+  box(.78+i*1.654,-1.538,.076,.021,1.088,.013,cream)
+  for j in range(16):box(.78+1.864*i,-2.109+j*.077,.066,.109,.024,.019,cream)
  person(-.59,.402,.55,teal,'host',k=1.21)
  person(.971,-1.555,-2.18,saff,'guest',z=.074,k=1.05)
  finish()
@@ -323,6 +421,14 @@ def cafe():
  box(0,1.93,1.55,6.45,.484,3.07,'ffca73',.108)
  box(0,1.65,1.718,5.84,.089,2.253,teal,.039)
  box(0,1.58,1.231,5.939,.385,.161,oak,.041)
+ for t in [-1,1]:
+  X=t*2.232
+  box(X,1.576,2.059,1.057,.083,.977,'f3ba79',.036)
+  box(X,1.523,2.059,.975,.032,.891,'196260',.021)
+  for j in range(3):
+   box(X-.062,1.501,2.293-.244*j,.507,.009,.021,'d9f1e7')
+   box(X-.109,1.501,2.205-.244*j,.405,.009,.018,'95d3c6')
+   ball(X+.336,1.5,2.252-.244*j,.064,.012,.064,[saff,rose,W][j],10,5)
  for i in range(8):cup(-2.38+i*.308,1.519,1.317,.883,palette[i])
  for i in range(10):
   x=-2.93+i*.65;c=W if i%2 else orange
@@ -383,7 +489,7 @@ def city(invite):
  person(-.655,-.301,1.107,'1a947f','host',z=.072,k=1)
  person(.551,-.433,-1.046,'f8b141','guest',z=.072,k=1)
  finish()
-library();cafe();city(False);city(True)
+if __name__=='__main__':library();cafe();city(False);city(True)
 
 
 def reader():
@@ -395,6 +501,8 @@ def reader():
  for i in [-1,1]:
   box(i*2,.34,1.15,.35,.387,1.528,'80502d',.061)
   tube((i*2,.32,1.872),(i*2,.81,.473),.076,gold)
+ for i in range(2):
+  box(0,-.711,.148+i*.101,6.375,.016,.015,gold)
  G('volume')
  for i in [-1,1]:
   a=-.117*i
@@ -403,7 +511,7 @@ def reader():
   b(1.798,.129,2.823,3.613,.223,4.62,'225470',.081)
   b(1.797,-.004,2.823,3.499,.052,4.531,'dc994c',.023)
   b(1.757,-.135,2.823,3.391,.31,4.414,'efd9b5',.077)
-  for j in range(4):b(1.735,-.066-.054*j,2.823,3.511-j*.014,.025,4.422-j*.005,'fff1d4')
+  for j in range(8):b(1.735,-.049-.031*j,2.823,3.513-j*.013,.016,4.438-j*.005,'fff1d4' if j%2 else 'e9c490')
   b(1.739,-.302,2.823,3.409,.041,4.347,'fff6e1',.015)
   for j in range(2):b(1.685,-.363,4.91-j*.049,3.097,.023,.011,gold)
   b(1.685,-.361,.809,3.063,.025,.014,gold)
@@ -434,59 +542,69 @@ def station():
    box(i*4.193,.019,z,.167,.186,.174,'294b6c',.034)
    tube((i*4.192,-.106,z),(i*4.191,-.061,z),.049,gold)
  box(0,.028,6.493,8.431,.137,.11,'6584a2',.048)
+ box(0,-.037,6.507,8.261,.021,.021,'d2eafa',.005)
+ for s in [-1,1]:
+  box(4.179*s,-.035,3.504,.016,.022,5.93,'dceafe',.006)
+  for z in [.522,6.481]:
+   box(4.192*s,-.107,z,.056,.018,.012,'885c37')
+ box(2.79,-.454,.612,1.921,.353,.059,ink,.029)
+ for i,c in enumerate(['2976e5','e76a22','166873']):
+  x=2.19+.53*i
+  tube((x-.213,-.561,.681),(x+.213,-.561,.681),.046,'e7f5ff',n=14)
+  tube((x+.107,-.561,.681),(x+.234,-.561,.681),.049,c,n=14)
  finish()
-reader();station()
+if __name__=='__main__':reader();station()
 
 # Separate native workspaces for editing and inspection, with a shared light rig.
-titles={
- 'riverSnow':'语文 · 江雪','tower':'语文 · 登鹳雀楼','night':'语文 · 枫桥夜泊','mountain':'语文 · 山行','bird':'语文 · 鸟鸣涧',
- 'library':'英语 · 图书馆借书','teaOrder':'英语 · 点单','invite':'英语 · 邀请','direction':'英语 · 问路',
- 'reader':'语英 · 双页阅读架','gridstand':'数学 · 互动坐标架'
-}
-rig=bpy.data.collections.new('影棚灯光')
-for name,xyz,watts,scale,tint in [
- ('主光',(-4,-5,8),772,5,(1.0,.94,.85)),
- ('补光',(5,-3,4),361,4,(.81,.9,1.0)),
- ('轮廓光',(0,5,6),811,3,(.76,.9,1.0))
-]:
- src=bpy.data.lights.new(name,'AREA');src.energy=watts;src.size=scale;src.shape='DISK';src.color=tint
- lamp=bpy.data.objects.new(name,src);lamp.location=xyz
- lamp.rotation_euler=(Vector((0,0,1))-Vector(xyz)).to_track_quat('-Z','Y').to_euler()
- rig.objects.link(lamp)
-world=bpy.data.worlds.new('晴光')
-world.color=(.75,.856,.972)
-for i,col in enumerate(list(scene.collection.children)):
- S=scene if i==0 else bpy.data.scenes.new(col.name)
- S.name=f'{i+1:02d}   '+titles[col.name]
- if i:
-  scene.collection.children.unlink(col);S.collection.children.link(col)
- S.collection.children.link(rig);S.world=world
- body=bpy.data.cameras.new(S.name);body.type='ORTHO';body.ortho_scale=12.3 if col.name=='gridstand' else 10.4
- cam=bpy.data.objects.new('相机 · '+titles[col.name],body)
- S.collection.objects.link(cam);S.camera=cam
- S.render.resolution_x=1500;S.render.resolution_y=1024;S.render.resolution_percentage=100;S.render.image_settings.file_format='PNG'
- direction=(.145,-1,.063) if i>=9 else (-.28,-1,.446) if i>=5 else (.19,-1,.371)
- point=(0,0,3.2 if i>=9 else 1.58 if i>=5 else 1.09)
- cam.location=Vector(point)+Vector(direction)*12
- cam.rotation_euler=(-Vector(direction)).to_track_quat('-Z','Y').to_euler()
- S['WebGL']=col.name+'.glb'
- S['Usage']='请在界面右上角的场景菜单切换模型。演示文字、题目、动态曲线由交互脚本在运行时绘制。'
-for obj in bpy.context.selected_objects:obj.select_set(False)
-readme=bpy.data.texts.new('00 · 使用说明')
-readme.write('赛博老爸AI教具　/　语文、英语、数学\n\n右上角场景菜单内有 11 个可单独编辑的模型场景。各场景附有照明和正交相机。\n\n语文五篇唐诗和英语四段对话各有独立的微缩场景。语文与英语另有双页阅读架，数学采用互动坐标架。书页排版、批注、字幕和函数图形等内容随教学参数在网页中绘制，Blender 源件展示可编辑的实体模型。\n\n文本编辑器另附 atelier.py，便于了解建模方法。若需重建，请将脚本另存至新目录，再从命令行运行。')
-source=bpy.data.texts.new('atelier.py')
-source.write(Path(__file__).read_text())
-prefs=bpy.context.preferences
-prefs.filepaths.save_version=0
-for screen in bpy.data.screens:
- for area in screen.areas:
-  if area.type=='VIEW_3D':
-   view=area.spaces.active
-   view.overlay.show_overlays=False
-   view.shading.color_type='MATERIAL';view.shading.show_cavity=True;view.shading.cavity_type='WORLD'
-   view.region_3d.view_rotation=scene.camera.rotation_euler.to_quaternion()
-   view.region_3d.view_distance=13.2
-   view.region_3d.view_location=(0,0,2)
-   view.region_3d.view_perspective='ORTHO'
-bpy.ops.wm.save_as_mainfile(filepath=str(D/'ClassroomMiniatures.blend'),compress=True)
-
+if __name__=='__main__':
+ titles={
+  'riverSnow':'语文 · 江雪','tower':'语文 · 登鹳雀楼','night':'语文 · 枫桥夜泊','mountain':'语文 · 山行','bird':'语文 · 鸟鸣涧',
+  'library':'英语 · 图书馆借书','teaOrder':'英语 · 点单','invite':'英语 · 邀请','direction':'英语 · 问路',
+  'reader':'语英 · 双页阅读架','gridstand':'数学 · 互动坐标架'
+ }
+ rig=bpy.data.collections.new('影棚灯光')
+ for name,xyz,watts,scale,tint in [
+  ('主光',(-4,-5,8),772,5,(1.0,.94,.85)),
+  ('补光',(5,-3,4),361,4,(.81,.9,1.0)),
+  ('轮廓光',(0,5,6),811,3,(.76,.9,1.0))
+ ]:
+  src=bpy.data.lights.new(name,'AREA');src.energy=watts;src.size=scale;src.shape='DISK';src.color=tint
+  lamp=bpy.data.objects.new(name,src);lamp.location=xyz
+  lamp.rotation_euler=(Vector((0,0,1))-Vector(xyz)).to_track_quat('-Z','Y').to_euler()
+  rig.objects.link(lamp)
+ world=bpy.data.worlds.new('晴光')
+ world.color=(.75,.856,.972)
+ for i,col in enumerate(list(scene.collection.children)):
+  S=scene if i==0 else bpy.data.scenes.new(col.name)
+  S.name=f'{i+1:02d}   '+titles[col.name]
+  if i:
+   scene.collection.children.unlink(col);S.collection.children.link(col)
+  S.collection.children.link(rig);S.world=world
+  body=bpy.data.cameras.new(S.name);body.type='ORTHO';body.ortho_scale=12.3 if col.name=='gridstand' else 10.4
+  cam=bpy.data.objects.new('相机 · '+titles[col.name],body)
+  S.collection.objects.link(cam);S.camera=cam
+  S.render.resolution_x=1500;S.render.resolution_y=1024;S.render.resolution_percentage=100;S.render.image_settings.file_format='PNG'
+  direction=(.145,-1,.063) if i>=9 else (-.28,-1,.446) if i>=5 else (.19,-1,.371)
+  point=(0,0,3.2 if i>=9 else 1.58 if i>=5 else 1.09)
+  cam.location=Vector(point)+Vector(direction)*12
+  cam.rotation_euler=(-Vector(direction)).to_track_quat('-Z','Y').to_euler()
+  S['WebGL']=col.name+'.glb'
+  S['Usage']='请在界面右上角的场景菜单切换模型。演示文字、题目、动态曲线由交互脚本在运行时绘制。'
+ for obj in bpy.context.selected_objects:obj.select_set(False)
+ readme=bpy.data.texts.new('00 · 使用说明')
+ readme.write('赛博老爸AI教具　/　语文、英语、数学\n\n右上角场景菜单内有 11 个可单独编辑的模型场景。各场景附有照明和正交相机。\n\n语文五篇唐诗和英语四段对话各有独立的微缩场景。语文与英语另有双页阅读架，数学采用互动坐标架。书页排版、批注、字幕和函数图形等内容随教学参数在网页中绘制，Blender 源件展示可编辑的实体模型。\n\n文本编辑器另附 atelier.py，便于了解建模方法。若需重建，请将脚本另存至新目录，再从命令行运行。')
+ source=bpy.data.texts.new('atelier.py')
+ source.write(Path(__file__).read_text())
+ prefs=bpy.context.preferences
+ prefs.filepaths.save_version=0
+ for screen in bpy.data.screens:
+  for area in screen.areas:
+   if area.type=='VIEW_3D':
+    view=area.spaces.active
+    view.overlay.show_overlays=False
+    view.shading.color_type='MATERIAL';view.shading.show_cavity=True;view.shading.cavity_type='WORLD'
+    view.region_3d.view_rotation=scene.camera.rotation_euler.to_quaternion()
+    view.region_3d.view_distance=13.2
+    view.region_3d.view_location=(0,0,2)
+    view.region_3d.view_perspective='ORTHO'
+ bpy.ops.wm.save_as_mainfile(filepath=str(D/'ClassroomMiniatures.blend'),compress=True)

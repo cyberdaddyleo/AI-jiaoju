@@ -1,0 +1,537 @@
+/* Atlas 2 · presentation only. Keep the brand header, logo assets and
+   developer attribution in their original locations and typography. */
+@media screen {
+html[data-course]{
+ --rim:#dce6f3;--tip:#48627f;--thin:#e6edf6;
+ --sheet:0 3px 5px #274c8306,0 8px 25px #234c8910;
+ --glass:0 2px 4px #24497a0a,0 6px 18px #183e761a;
+ --serif:'Songti SC','Source Han Serif SC','Noto Serif CJK SC',STSong,'SimSun',serif;
+}
+body #root main.uMain{
+ --gutter:14px;
+ background:
+ radial-gradient(ellipse at 45% 33%,#ffffff 0%,#f6fbff 42%,#e6f2ff 85%,#e3effe 100%);
+}
+body #root main.uMain:before{
+ inset:0;transform:none;width:auto;height:auto;
+ background:radial-gradient(#96bdef82 .9px,transparent 1.25px) 0 0/11px 11px;
+ mask-image:radial-gradient(ellipse at 3% 19%,#0006,transparent 17%),radial-gradient(ellipse at 74% 7%,#0008,transparent 24%),radial-gradient(ellipse at 3% 86%,#0008,transparent 22%),radial-gradient(ellipse at 75% 78%,#0007,transparent 22%);
+}
+/* Library */
+body.lab #root>.rail{border-color:var(--rim);padding:1.14em .88em .22em;box-shadow:2px 0 15px #3369b007}
+body.lab #root>.rail .libraryName{display:flex;margin:0 0 .83em;gap:.53em;min-height:2em}
+body.lab #root>.rail .libraryName strong{font-weight:690;color:var(--dark);font-size:1.27em;white-space:nowrap}
+body.lab #root>.rail .libraryName>svg{width:1.52em;height:1.52em}
+.atlasSection{background:transparent;border:none;border-radius:.53em;display:inline-flex;align-items:center;justify-content:flex-end;gap:.24em;padding:.41em .24em .41em .55em;margin-left:auto;color:#425b78;font:inherit;font-size:.92em;font-weight:540;line-height:1.3;white-space:nowrap;cursor:pointer}
+.atlasSection svg{height:1.11em;width:1.11em}
+.atlasSection[aria-expanded=true] svg{transform:rotate(180deg)}
+.atlasSection:hover,.atlasSection[aria-expanded=true]{color:var(--accent);background:var(--tint)}
+body.lab #root>.rail .domain{display:none}
+body.lab #root>.rail.pickSection .domain{display:grid;position:absolute;top:3.74em;left:.65em;right:.65em;z-index:11;max-height:calc(100% - 5em);overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr));padding:.53em;background:#fff;border:1px solid var(--rim);box-shadow:0 8px 35px #153d7329,0 3px 6px #153d7311;border-radius:.9em;gap:.22em}
+body.lab #root>.rail .domain .btn{font-size:.9em;min-height:2.72em;padding:.36em .22em;display:flex;align-items:center;justify-content:center;flex-direction:row}
+body.lab #root>.rail .domain .btn:is([data-long],.atlasAll) svg{display:none}
+body.lab #root>.rail .domain .btn.atlasAll{grid-column:1/-1}
+body.lab #root>.rail .search{background:#f9fbfe;border:1px solid #d3dfed;border-radius:.75em;min-height:2.67em;margin-bottom:.8em;transition:border-color .15s}
+body.lab #root>.rail .search:focus-within{background:white;border-color:var(--tone);box-shadow:0 0 0 3px #1974ff12}
+body.lab #root>.rail .search input{background:transparent;min-width:0}
+body.lab #root>.rail .search input::placeholder{color:#647993}
+body.lab #root>.rail .segments{display:flex;background:none;gap:.4em;margin-bottom:.5em;padding:0}
+body.lab #root>.rail .segments .btn{font-size:.92em;min-height:2.14em;background:#f7f9fc;border:1px solid #e0e8f2;box-shadow:none;color:#3f5673;border-radius:3em;flex:1;padding:.21em .22em;min-width:0}
+body.lab #root>.rail .segments .btn:hover{color:var(--accent);border-color:var(--accent)}
+body.lab #root>.rail .segments .btn.selected{color:white;background:var(--tone);border-color:var(--tone)}
+body.lab #root>.rail #modelList{margin:.3em -.5em 0;padding:0 .08em .5em;scrollbar-width:thin;scrollbar-color:#b9cde1 transparent;overscroll-behavior:contain;scroll-padding:.25em}
+body.lab #root>.rail #modelList .group .btn{position:relative;text-align:left;color:#263d5b;border:1px solid transparent;display:flex;justify-content:flex-start;gap:.58em;min-width:0;width:100%;border-radius:.68em;background:transparent}
+body.lab #root>.rail #modelList .group .btn:hover{background:#f2f7fe}
+body.lab #root>.rail #modelList .group .btn.chosen{background:var(--tint);color:var(--accent)}
+body.lab #root>.rail #modelList .group .btn.chosen:before{position:absolute;content:'';left:-1px;top:17%;bottom:17%;width:3px;border-radius:4px;background:var(--accent)}
+body.lab #root>.rail #modelList .group .btn[data-album=object]{min-height:4.57em;padding:.42em .57em .42em .45em;align-items:center;gap:.67em}
+body.lab #root>.rail #modelList .group .btn[data-album=object]+button[data-album=object]:not(.chosen):after{position:absolute;content:'';left:5.38em;right:.63em;top:-1px;border-top:1px solid #e9eff6}
+body.lab #root>.rail #modelList .group .btn[data-album=object].chosen+button[data-album=object]:after{display:none}
+body.lab #root>.rail #modelList .atlasMini{display:grid;place-items:center;flex:none;width:4.28em;height:3.67em}
+body.lab #root>.rail #modelList .atlasMini img{width:100%;height:100%;max-height:3.54em;object-fit:contain;filter:drop-shadow(0 3px 2px #041e3a17);pointer-events:none}
+body.lab #root>.rail #modelList button[data-album=object]>span{display:block;min-width:0;overflow:visible;white-space:normal;line-height:1.32}
+.atlasCaption{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-clamp:2;text-overflow:ellipsis;overflow:hidden;font-size:1.02em;line-height:1.32;font-weight:640;color:#112b4d}
+.atlasMeta{display:block;font-size:.838em;line-height:1.28;color:#57708b;margin-top:.3em;font-weight:450}
+.chosen .atlasCaption{color:var(--accent)}
+body.lab #root>.rail .allModels{padding-top:.39em;border-color:var(--rim);margin-top:.35em}
+/* Museum title, stage and callout pins */
+body #root main.uMain .uHead .uText{display:flex;flex-direction:column-reverse;gap:.24em}
+body #root main.uMain .uHead small{font-weight:540;color:var(--tip);margin:0;line-height:1.3}
+body #root main.uMain .uHead h1{font-family:var(--serif);font-weight:850;line-height:1.28;color:#0b2345;letter-spacing:.01em}
+body #root main.uMain .uHead .uTrip{align-self:flex-end;color:#637fa0;margin-bottom:.14em}
+body #root main.uMain .uHead .uTrip svg{stroke-width:3.2}
+.vWorld .vFrame:before{width:80%;left:10%;background:radial-gradient(ellipse closest-side,#234a7338,transparent);bottom:-.5%}
+.vWorld[data-lesson=cellMap] .vFrame:before,.vWorld[data-lesson=waterCell] .vFrame:before{background:radial-gradient(ellipse closest-side,#2d4d5791,#47687623 75%,transparent);height:24%;bottom:-1.1%;transform:none;width:86%;left:7%;mask-image:linear-gradient(black 65%,transparent 96%)}
+.vWorld:not([data-kind=card]) .vLabel{border-color:#d8e4ef;background:#fffffff7;box-shadow:0 2px 4px #15335614,0 4px 10px #19365816}
+.vWorld:is([data-lesson=cellMap],[data-lesson=waterCell]) .vLabel{font-size:clamp(13px,1.28vw,25px);padding:.24em .75em;color:#132542!important;font-weight:660;border-color:#dce7ef}
+.vWorld:is([data-lesson=cellMap],[data-lesson=waterCell]) .vLabel.isPin{border-color:var(--structure);box-shadow:0 2px 8px #14385822,0 0 0 2px #ffffffc9;color:var(--structure)!important}
+.vWorld .vGuide{height:2.4px;box-shadow:0 1px 4px #102b447f}
+.vWorld .vGuide:before{background:var(--marker);width:.84em;height:.84em;border:2.5px solid white;left:1px;top:50%;transform:translate(-50%,-50%);box-shadow:0 1px 6px #12385a77}
+.uMain .vWorld .vTools{border:1px solid #dce6f3;background:#fffe;box-shadow:var(--glass);border-radius:1.33em;color:#113968}
+.uMain .vWorld .vTools .uBtn{color:#143968;border-radius:.97em}
+.uMain .vWorld .vTools .uBtn:is(:hover,.on,[aria-pressed=true]){background:#e8f3ff;color:#096dfe}
+.uMain .vTools i{height:1.1em;background:#dfebf6}
+.uMain .uDock{box-shadow:0 -1px #dbe7f5,0 -4px 20px #0f539107}
+.uMain .uDock .uBtn svg{color:var(--tone)}
+.uMain .uDock .uBtn{color:#153256}
+.uMain .vActions button{color:#183968;background:white;border-color:#dce6f3;box-shadow:0 1px 5px #11386c09;border-radius:.71em;gap:.42em}
+.uMain .vActions button svg{color:#176cec}
+.uMain .vActions button:hover{border-color:#89baff;background:#f9fcff}
+.uMain .vHint{color:#54708d;font-weight:460}
+.uMain .vInfo,.uMain .uKnob,.uMain .vTune{box-shadow:var(--glass);border:1px solid var(--rim)}
+/* Two independent inspector sections */
+body #root main.uMain .controls,.atlasSide{
+ background:#fffffff7;border:1px solid #dce8f4;border-radius:1.13em;box-shadow:var(--sheet);
+}
+.atlasSide{position:absolute;right:var(--gutter);width:var(--wide);font-size:clamp(14px,.986vw,18px);line-height:1.56;z-index:6;padding:0 1.15em 1.05em;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.atlasSide[hidden],.atlasNative[hidden],.uMain:is(.uFold,.noCtl,.legacy,.isAI,.isUnit,.isReason) .atlasSide,body.uFocus .atlasSide,body.playing .atlasSide,body.editing .atlasSide{display:none!important}
+.uMain .controlName .uBtn svg,.atlasHeading svg{color:var(--tone);width:1.28em;height:1.28em;flex:none}
+.atlasHeading{display:flex;align-items:center;gap:.56em;font-weight:670;line-height:1.4;color:var(--dark);font-size:1.17em;padding:.88em 0 .68em}
+.atlasHeading strong{font-weight:680}
+.atlasFigure{width:100%;height:clamp(108px,calc(var(--free) - 15.2em),14.65em);display:grid;place-items:center;position:relative}
+.atlasFigure img{width:100%;height:100%;position:absolute;object-fit:contain;filter:drop-shadow(0 6px 5px #15334e21)}
+.atlasName{display:flex;gap:.42em;font-size:1.42em;line-height:1.35;align-items:center;margin:.64em 0 .28em}
+.atlasName:before{content:'';width:.45em;height:.45em;background:var(--spec);border-radius:50%}
+.atlasDescription{font-size:1em;line-height:1.7;font-weight:470;margin:0;color:#283e59;padding-top:.64em;border-top:1px solid var(--rim);text-wrap:pretty}
+.atlasQuestion{line-height:1.7;color:#334c6a;font-weight:470;font-size:1em;margin:.79em 0 0;padding-top:.67em;border-top:1px solid var(--rim);text-wrap:pretty;overflow-wrap:anywhere}
+.atlasQuestion:first-child,.noRead .atlasQuestion{border:0;padding:0;margin:0}
+.atlasRow,.atlasFlow,.atlasBalance{font-size:.95em;display:flex;align-items:center;gap:.6em;justify-content:space-between;padding:.42em 0;color:#4e647e;font-variant-numeric:tabular-nums}
+.atlasRow+.atlasRow{border-top:1px solid #edf2f8}
+.atlasRow span,.atlasFlow span{flex-shrink:0}
+.atlasRow b,.atlasFlow b{font-size:1.005em;font-weight:630;color:#143765;text-align:right;overflow-wrap:anywhere}
+.atlasBalance{border-top:1px dashed #d7e5f3;padding:.68em 0 0;margin-top:.4em;color:#1260c2;font-weight:620}
+.atlasBar{flex:1;background:#edf3f9;overflow:hidden;height:7px;border-radius:8px}
+.atlasBar i{display:block;height:100%;border-radius:8px;transition:width .14s}
+.atlasSide.compact .atlasFigure{float:right;width:36%;height:4em;margin:-.65em 0 .65em .64em}
+.atlasSide.compact .atlasHeading{padding:.72em 0 .45em}
+.atlasSide.compact .atlasName{font-size:1.18em;margin:0 0 .65em}
+.atlasSide.compact .atlasDescription{clear:both;padding-top:.4em}
+.atlasSide.compact .atlasQuestion:not(:first-child):not(:only-child){padding-top:.46em;margin-top:.45em}
+.atlasSide.tiny:not(.noRead) .atlasValues+.atlasQuestion,.atlasSide.tiny[data-face=part] .atlasHeading{display:none}
+.atlasSide.tiny[data-face=part] .atlasContent{padding-top:.94em}
+.atlasSide.tiny .atlasRow,.atlasSide.tiny .atlasFlow{padding:.16em 0;font-size:.92em}
+.atlasSide.tiny .atlasFigure{height:2.75em;margin-top:-.44em}
+.uMain .controls .param select{color:#193459;font-weight:530;border:1px solid #d4dfed;background:#fbfdff;border-radius:.61em;padding-left:.64em}
+.atlasPair{display:flex;flex:1;max-width:100%;min-width:10em;gap:.19em;padding:.18em;border-radius:.63em;border:1px solid #d6e0ef;background:#f8fbff}
+.atlasPair button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;font-size:.94em;font-weight:540;line-height:1.47;color:#213b5b;background:transparent;padding:.27em .2em;border:0;border-radius:.45em;cursor:pointer;white-space:nowrap}
+.atlasPair button[aria-pressed=true]{background:var(--tone);color:#fff;box-shadow:0 1px 3px #1c62cc26}
+.atlasPair button:not([aria-pressed=true]):hover{background:var(--cTint)}
+.atlasPair button:focus-visible,.atlasSection:focus-visible{outline:2px solid var(--tone);outline-offset:1px}
+.uMain .uReset{justify-content:flex-end;padding:.63em 0 .49em}
+.uMain .uReset .uBtn{border:1px solid #d6e1ef;background:#f7faff;border-radius:.7em;padding:.45em .79em;color:#435b78}
+.uMain .uReset .uBtn:hover{background:#e8f3ff;color:#115dd2}
+}
+@media screen and (min-width:960px){
+ body.lab{--shelf:clamp(215px,18.52vw,361px);--wide:clamp(231px,20.54vw,395px)}
+ body.lab #root>main.uMain:not(.uFold,.noCtl,.mode3.isUnit){--reserved:calc(var(--wide) + var(--gutter) + 5px)}
+ body.lab #root>main.uMain .uHead{left:1.42em;top:1.08em;gap:.82em}
+ body.lab #root>main.uMain .uHead h1{font-size:clamp(25px,2.42vw,46px)}
+ body.lab #root>main.uMain:has(.vActions button):not(.uFold) .uHead{max-width:calc(100% - var(--reserved) - 14em)}
+ body.lab #root>main.uMain .uHead small{font-size:.93em}
+ body.lab #root>main.uMain:not(.isUnit,.isReason) .vFrame{top:clamp(74px,9.45vh,121px);bottom:clamp(71px,9.2vh,116px)}
+ body.lab #root>main.uMain:has(.vWorld:is([data-lesson=cellMap],[data-lesson=waterCell])) .vFrame{top:clamp(64px,8.12vh,109px);bottom:clamp(64px,8.2vh,100px)}
+ body.lab #root>main.uMain .controls{right:var(--gutter);top:var(--gutter);max-height:calc(100% - var(--dockplus) - 2 * var(--gutter));padding-inline:1.15em}
+ body.lab #root>main.uMain .controlName .uBtn{padding:.87em 0;font-weight:680;font-size:1.17em}
+ body.lab #root>main.uMain .controls .field{padding:.44em 0}
+ body.lab #root>main.uMain .controls .toggle{padding:.92em 0}
+ body.lab #root>main.uMain .vActionWrap{inset:0 var(--reserved) 0 0;max-width:none;display:block}
+ body.lab .vActionWrap .vActions{position:absolute;align-items:center;justify-content:flex-end;gap:.32em;right:1em;top:1.38em;max-width:46%;font-size:.97em}
+ body.lab .uMain.uFold:not(.noCtl,.isUnit) .vActions{right:9.2em;max-width:43%}
+ body.lab .vActionWrap .vHint{position:absolute;right:1.14em;bottom:2.25em;max-width:31%;font-size:.845em;text-wrap:balance}
+ body.lab .vActions button{padding:.54em .82em}
+ body.lab .vActions:has(button:nth-child(3)) button[data-caption] span{display:none}
+ body.lab .vActions:has(button:nth-child(3)){border:1px solid #dbe6f2;background:#fff;border-radius:.88em;padding:.26em;box-shadow:var(--glass);gap:.1em}
+ body.lab .vActions:has(button:nth-child(3)) button{padding:.55em .69em;border:0;box-shadow:none;border-radius:.68em}
+ body.lab .vActions:has(button:nth-child(3)) button svg{width:1.42em;height:1.42em}
+ body.lab .vActions:has(button:nth-child(3)) button:hover{background:#e6f1ff}
+ body.lab .uMain .vTools{bottom:clamp(14px,2.45vh,33px);padding:.27em .65em}
+ body.lab .uMain .vTools .uBtn{padding:.54em .79em}
+ body.lab .uMain .vTools .uBtn svg{width:1.41em;height:1.41em}
+ body.lab:not(.uFocus,.playing,.editing) .uMain:has(.atlasSide[data-face=part]:not([hidden])):not(.uFold) .vInfo{visibility:hidden;pointer-events:none}
+}
+@media screen and (min-width:960px) and (max-width:1310px){
+ body.lab #root>.rail #modelList .atlasMini{width:3.55em;height:3.29em}
+ body.lab #root>.rail #modelList .group .btn[data-album=object]{gap:.49em;min-height:4em;padding:.35em .34em}
+ body.lab #root>.rail #modelList .group .btn[data-album=object]+button[data-album=object]:after{left:4.2em!important}
+ body.lab #root>main.uMain .controls,.atlasSide{padding-inline:.88em}
+ body.lab .vActionWrap .vHint{display:none}
+ body.lab .uMain .vTools .uBtn{padding:.47em .63em}
+ body.lab #root>main.uMain{--gutter:10px}
+ body.lab .uMain.uFold:not(.noCtl,.isUnit) .vActions{right:9.2em;max-width:39%}
+ body.lab #root>main.uMain .uHead h1{font-size:clamp(22px,2.31vw,34px)}
+ body.lab #root>main.uMain .uHead{left:1.07em}
+}
+@media screen and (max-height:805px) and (min-width:960px){
+ body.lab #root>.rail{padding-top:.73em}
+ body.lab #root>.rail .libraryName{margin-bottom:.62em}
+ body.lab #root>.rail.pickSection .domain{top:3.12em}
+ body.lab #root>main.uMain .controlName .uBtn{padding:.64em 0}
+ body.lab #root>main.uMain .controls .field{padding:.28em 0}
+ body.lab #root>main.uMain .controls .toggle{padding:.57em 0;margin-top:.37em}
+ body.lab #root>main.uMain .controls .uReset{padding:.44em 0 .2em}
+ body.lab #root>main.uMain .controls .param select{height:2.3em}
+ .atlasHeading{padding:.7em 0 .43em}
+ body.lab #root>main.uMain .uHead{top:.91em}
+ body.lab #root>main.uMain .uHead h1{font-size:clamp(23px,2.15vw,35px)}
+ body.lab .uMain .vTools{bottom:13px}
+}
+@media screen and (min-width:960px) and (max-height:610px){
+ body.lab #root>main.uMain .vFrame{inset:57px var(--reserved) 55px 0!important}
+ body.lab #root>main.uMain .uHead small{display:none}
+ body.lab .uMain .vTools{bottom:6px}
+ body.lab .vActionWrap .vActions{top:.65em}
+ body.lab #root>main.uMain .controls{font-size:13px}
+ body.lab .vHint{display:none}
+}
+@media screen and (max-width:959px){
+ .atlasSide{display:none}
+ body.lab #root>.rail .libraryName .uBtn{margin-left:.25em}
+ body #root main.uMain .uHead{gap:.61em}
+ body #root main.uMain .uHead h1{font-size:clamp(22px,4.2vw,33px)}
+ body #root main.uMain .uHead .uTrip{padding:.25em;align-self:center}
+ body #root main.uMain .uHead .uText{gap:.31em}
+ .uMain .vActions button svg{height:1.21em;width:1.21em}
+ .uMain .vActions button{gap:.28em}
+ .uMain .uReset{padding:.51em 0 .27em}
+}
+@media screen and (max-width:560px){
+ .vWorld:is([data-lesson=cellMap],[data-lesson=waterCell]) .vLabel{font-size:12px;padding:.16em .45em}
+ .uMain .vWorld .vActions:has(button:nth-child(3)) button{padding:.5em .66em}
+ .uMain .vActions:has(button:nth-child(3)) button svg{display:none}
+}
+@media screen and (orientation:landscape) and (max-height:540px){
+ body #root main.uMain .uHead h1{font-size:19px}
+ .uMain .vActions button svg{display:none}
+}
+@media (prefers-reduced-motion:reduce){.atlasBar i{transition:none}}
+@media screen{
+ .uMain .vWorld .vLabel.basinTag{padding:.28em .65em .28em .56em;box-shadow:0 2px 6px #17315125,0 3px 9px #28578712;line-height:1.28;font-size:clamp(12px,1vw,19px);font-weight:610;color:#173653!important;border:1px solid #fffffffc;display:flex;align-items:center;gap:.38em;border-radius:1.22em}
+ .uMain .vWorld .vLabel.basinTag:before{content:'';width:.56em;height:.56em;background:var(--key);border-radius:50%;flex:none}
+ .uMain .vWorld .vLabel.basinTag[hidden]{display:none}
+ .uMain .vWorld .vLabel.basinTag:hover{border-color:var(--key);color:var(--key)!important;background:#fff}
+ .uMain .vWorld:is([data-lesson=waterBalance],[data-lesson=rainBudget],[data-lesson=rainSlope],[data-lesson=snowLine]) .vFrame:before{bottom:2%;width:95%;left:2.5%;height:16%;background:radial-gradient(ellipse closest-side,#12395252,#315a8222 66%,transparent);transform:rotate(4deg)}
+}
+@media screen and (max-width:600px){
+ .uMain .vWorld .vLabel.basinTag{font-size:11px;gap:.22em;padding:.2em .34em}
+}
+@media screen{
+ body #root main.uMain:has(.vWorld:is([data-lesson=waterBalance],[data-lesson=rainBudget],[data-lesson=rainSlope],[data-lesson=snowLine])){
+  background:radial-gradient(ellipse at 31% 30%,#c9e3ff87,transparent 49%),linear-gradient(176deg,#ecf6ff 0,#e1f0ff 28%,#f8fbfe 61%,#e7f1fc 100%)
+ }
+}
+@media screen and (max-width:760px) and (min-height:704px){
+ /* Portrait devices have enough height for the active observation directly
+    under the canvas. Keep clear of the existing pop-over controls and dock. */
+ body.lab:not(.uFocus) #root main.uMain.mode3.uFold:has(.atlasSide:not([hidden])) .vWorld .vFrame{top:81px;bottom:226px}
+ body.lab:not(.uFocus) #root main.uMain.mode3.uFold:has(.atlasSide:not([hidden])) .vWorld:not(:has(.vActions button)) .vFrame{bottom:176px}
+ body.lab:not(.uFocus) #root main.uMain.mode3.uFold .atlasSide:not([hidden]){
+  display:block!important;top:auto!important;max-height:99px!important;bottom:calc(var(--dockplus) + 119px);left:12px;right:12px;width:auto;font-size:13px;padding:11px 13px;border-radius:14px;line-height:1.52;scrollbar-width:thin
+ }
+ body.lab:not(.uFocus) #root main.uMain.mode3.uFold:not(:has(.vActions button)) .atlasSide:not([hidden]){bottom:calc(var(--dockplus) + 72px)}
+ body.lab:not(.uFocus) #root main.uMain.uFold .atlasSide .atlasHeading{display:none}
+ body.lab:not(.uFocus) #root main.uMain.uFold .atlasSide .atlasFigure{float:left;height:66px;width:78px;max-width:24vw;margin:0 12px 0 0}
+ body.lab:not(.uFocus) #root main.uMain.uFold .atlasSide .atlasName{font-size:15px;margin:.04em 0 .28em}
+ body.lab:not(.uFocus) #root main.uMain.uFold .atlasSide .atlasDescription{border:none;padding:0;clear:none;font-size:13px;line-height:1.54;overflow:hidden}
+ body.lab:not(.uFocus) #root main.uMain.uFold .atlasSide .atlasRow{padding:0;border:none;flex-direction:column;align-items:flex-start;gap:.18em;font-size:13px}
+ body.lab:not(.uFocus) #root main.uMain.uFold .atlasSide .atlasRow b{text-align:left}
+ body.lab:not(.uFocus) #root main.uMain.uFold .atlasSide .atlasValues:has(.atlasRow){display:flex;gap:.52em;justify-content:space-between}
+ body.lab:not(.uFocus) #root main.uMain.uFold .atlasSide .atlasValues:has(.atlasRow:only-child) .atlasRow{flex-direction:row;flex-wrap:wrap;gap:.34em}
+ body.lab:not(.uFocus) #root main.uMain.uFold .atlasSide .atlasValues:not(:empty)+.atlasQuestion{display:none}
+ body.lab:not(.uFocus) #root main.uMain.uFold .atlasSide .atlasFlow{padding:.08em 0;font-size:13px}
+ body.lab:not(.uFocus) #root main.uMain.uFold .atlasSide .atlasBalance{padding:.2em 0 0;margin-top:.13em}
+ body.lab:not(.uFocus) #root main.uMain.uFold .atlasSide[data-face=budget]{padding-block:4px}
+ body.lab:not(.uFocus) #root main.uMain.uFold:has(.vInfo:not([hidden])) .atlasSide:not([data-face=part]){display:none!important}
+ body.lab:not(.uFocus,.playing,.editing) #root main.uMain.uFold:has(.atlasSide[data-face=part]:not([hidden])) .vInfo{visibility:hidden;pointer-events:none}
+ body.lab #root main.uMain .vWorld .vFrame:before{height:min(13%,18vw)}
+}
+@media screen and (max-width:760px){
+ .vWorld .vGuide:before{height:9px;width:9px;border-width:1.5px}
+ .vWorld .vGuide{height:1.8px}
+ .uMain .vWorld .vLabel.basinTag{font-size:11px;gap:.16em}
+ .uMain .vWorld .vLabel.basinTag:before{width:5px;height:5px}
+ body.lab #root>main.uMain .uHead:has(h1[title]){max-width:calc(100vw - 105px)}
+}
+
+/* Smaller teaching tools share the classroom's paper, fine rules and accent.
+   Keep inherited brand styles, slide controls and all print styles intact. */
+@media screen{
+ .atlasPreview{width:2.6em;height:2.15em;flex:none;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 2px #1d426717)}
+ .mine .deckrow>.atlasPreview{width:27px;height:27px;transform:scale(1.54)}
+ .mine .favs .atlasPreview{width:20px;height:20px;transform:scale(1.16)}
+ .mine :is(.collection,.favs){border-color:var(--rim);border-radius:1em;box-shadow:var(--sheet)}
+ .mine .deckrow+.deckrow{border-color:var(--thin)}
+ .mine .desc small{color:var(--tip)}
+ .mine .desc b{color:#102849}
+ .mine .top h1,.mine h2{font-family:var(--serif);color:var(--dark)}
+ .mine .collection .empty,.mine .favs .empty{color:#496480}
+ .mine :is(.top,.rowbtns,.favs) .btn{border-radius:.7em}
+ .uMain .vTools .uBtn:focus-visible,.uSwitch button:focus-visible,.vActions button:focus-visible{outline:2px solid var(--tone);outline-offset:1px}
+ .uMain .uMore,.uSwitch{box-shadow:0 4px 10px #193b6912,0 10px 35px #193b691f;border:1px solid var(--rim);border-radius:1.06em}
+ .uMain .uMore .btn:hover,.uSwitch .uBtn:hover{background:#edf5ff}
+ body #root .uMain.toolOpen #learn,body #root .uMain.toolOpen .qxReason,body #root .uMain.readingOpen .metrics{
+  border-radius:1.17em;border-color:#d6e4f3;background:#fff;box-shadow:0 7px 22px #193c7017,0 15px 70px #14396624;scroll-padding-top:3.7em;
+ }
+ body #root .uMain.toolOpen #learn .tabs{border-color:var(--rim)}
+ #root .uMain #learn .tabs button{color:var(--tip);font-weight:540}
+ #root .uMain #learn .tabs button:is(.active,.selected,[aria-selected=true]){color:var(--accent);font-weight:650}
+ .uMain .learnClose{align-self:center;border-radius:.68em}
+ .uMain .learnClose:hover{background:#f2f6fa}
+ .uMain .qxBlock button,.uMain .qxStudent button{border-radius:.69em}
+ .uMain .qxStudent .qxChoice{border-radius:.88em;transition:box-shadow .14s,border-color .14s,background .14s}
+ .uMain .qxStudent .qxChoice:not(.qxPicked,.qxYes,.qxNo){color:#172e4c;background:linear-gradient(145deg,#ffffff,#f7faff);border-color:var(--rim)}
+ .uMain .qxStudent .qxChoice:not(.qxPicked,.qxYes,.qxNo) i{background:var(--tint);color:var(--accent)}
+ .uMain .qxStudent .qxChoice:not(:disabled):hover,.uMain .qxStudent .qxChoice.qxPicked:not(.qxNo,.qxYes){
+   border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),0 3px 12px #1139540a
+ }
+ .uMain .qxStudent .qxChoice.qxYes i{background:#118565;color:#fff}
+ .uMain .qxStudent .qxChoice.qxNo i{background:#b84521;color:#fff}
+ .uMain .qxWhy{border-radius:.65em}
+ .uMain .qxStudent .qxPrompt{color:#112d4f;line-height:1.58}
+ .uMain .qxStudent .qxProgress{font-variant-numeric:tabular-nums}
+ .uMain .metrics .value span{color:#496586}
+ .uMain .metrics .value strong{font-variant-numeric:tabular-nums}
+ #root .uMain #learn table th{background:#f4f8fd;color:#425e7d;font-weight:570}
+ #root .uMain #learn table td{border-color:var(--thin);font-variant-numeric:tabular-nums}
+ #root .uMain #learn table tbody tr:hover{background:#f9fbff}
+ .uMain dialog.uActivity[open],dialog#modal[open]{border-radius:1.18em;box-shadow:0 24px 70px #051e4a27,0 1px 4px #041b3814}
+ .uMain dialog.uActivity::backdrop,dialog#modal::backdrop{background:#0d274c6e;backdrop-filter:blur(5px)}
+ #modal .modalHead,#modal .modalFoot,.uMain .activityHead{border-color:var(--rim)}
+ #modal .aiWorkspace{background:radial-gradient(ellipse 74% 65% at 47% 34%,#fff 15%,#f1f7fe 94%)}
+ #modal .aiSetup :is(input:not([type=checkbox]),select,textarea),#modal .aiEditing :is(input,textarea){border-color:#cddcea;border-radius:.64em;background-color:#fbfdff;color:#173450}
+ #modal .aiSetup :is(input:not([type=checkbox]),select,textarea):focus,#modal .aiEditing :is(input,textarea):focus{border-color:var(--tone);background-color:white;box-shadow:0 0 0 3px #1874ee14}
+ #modal .aiIdeas .btn{border-color:#d8e6f6;background:#f4f9ff;color:#30557e}
+ #modal .aiIdeas .btn:hover{border-color:#8fb5ef;background:#ecf4ff;color:#164f99}
+ #modal #aiConnect{border-color:var(--rim)}
+ #modal #aiMake{border-radius:.67em;box-shadow:0 4px 12px #0c0d3a10}
+ #ixGrid .family h4{color:#163253;border-color:var(--rim)}
+ #ixGrid .family h4 small{color:var(--tip);font-size:.8em}
+ #ixGrid .family h5{font-weight:540;color:var(--tip)}
+ #ixGrid .family .btn.unitLabel{border-radius:.61em;text-align:left;line-height:1.42}
+ #ixGrid .family .btn.unitLabel:not(.picked):hover{background:#edf5ff;color:#124689}
+ #ixGrid .family .btn.unitLabel .atlasPreview{width:2.92em;height:2.36em}
+}
+@media screen and (max-width:740px){
+ .mine .deckrow>.atlasPreview{transform:scale(1.09)}
+}
+@media screen {
+ .atlasChart{padding:0 0 .36em}
+ .atlasChart svg{width:100%;max-height:9.35em;display:block;overflow:visible;font-weight:520;font-variant-numeric:tabular-nums}
+ .atlasLegend{display:flex;justify-content:center;align-items:center;gap:.95em;color:#3c5674;font-size:.84em;margin:.32em 0}
+ .atlasLegend span:before{display:inline-block;content:'';height:0;width:1.34em;border-top:2px solid #1675e9;margin-right:.35em;vertical-align:.3em}
+ .atlasLegend span+span:before{border-top:2px dashed #8497ab}
+ .atlasElement:not([hidden]){display:flex;align-items:stretch;gap:.88em;min-width:0}
+ .atlasElement>div{border-radius:.73em;display:grid;grid-template-rows:1em 1fr 1.47em;flex:none;width:36%;max-width:6.7em;padding:.45em .6em;line-height:1.23;background:linear-gradient(160deg,var(--tint),#f6fbff);border:1px solid color-mix(in srgb,var(--accent),white 71%);color:var(--accent)}
+ .atlasElement strong{font:650 2.18em/1 system-ui,sans-serif;align-self:center;text-align:center;padding-block:.05em}
+ .atlasElement small{align-self:center;font-size:.94em;text-align:center;font-weight:620}
+ .atlasElement sup{font-size:.87em;align-self:center;font-weight:620}
+ .atlasElement dl{display:grid;gap:2px;flex:1;min-width:0;margin:0}
+ .atlasElement dl div{display:flex;align-items:center;justify-content:space-between;font-size:.96em;line-height:1.4;color:#456180}
+ .atlasElement dl div+div{border-top:1px solid #e4eef8}
+ .atlasElement dd{margin:0;color:#142f51;font-weight:650;font-variant-numeric:tabular-nums}
+ .atlasElement dd,.atlasElement dt{padding:.2em 0}
+ .atlasValues[hidden]{display:none!important}
+ .atlasSide.tiny .atlasChart svg{max-height:6em}
+ .atlasSide.tiny .atlasElement{font-size:.92em}
+}
+@media screen and (max-width:760px){
+ .uFold .atlasSide .atlasChart{float:left;width:48%;margin-right:3%;padding:0}
+ .uFold .atlasSide .atlasChart svg{max-height:56px}
+ .uFold .atlasSide .atlasChart+.atlasValues:has(.atlasRow){display:block!important}
+ .uFold .atlasSide .atlasChart+.atlasValues .atlasRow{gap:0!important;flex-direction:row!important;flex-wrap:wrap;min-height:2.65em;align-content:center}
+ .uFold .atlasSide .atlasLegend{font-size:10px;gap:5px;margin:0}
+ .uFold .atlasSide .atlasLegend span:before{width:.73em}
+ .uFold .atlasSide .atlasElement:not([hidden]){font-size:12px;gap:15px}
+ .uFold .atlasSide .atlasElement:not([hidden])~.atlasQuestion{display:none}
+}
+@media screen and (min-width:960px){
+ .atlasSide:has(.atlasChart) .atlasChart svg{max-height:clamp(75px,calc(var(--free) - 16.3em),8.6em)}
+ .atlasSide:has(.atlasChart) .atlasLegend{flex-wrap:wrap;row-gap:0}
+ .atlasSide:not(.compact):has(.atlasChart) .atlasQuestion{font-size:.97em;line-height:1.47;margin-top:.42em;padding-top:.43em}
+ .atlasSide:not(.compact):has(.atlasChart) .atlasHeading{padding-block:.71em .52em}
+ .atlasSide.compact:has(.atlasChart) .atlasQuestion{display:none}
+ .atlasSide:has(.atlasChart) .atlasRow{padding:.32em 0}
+ .atlasSide.tiny:has(.atlasChart) .atlasValues{margin-top:.11em}
+ .atlasSide.tiny:has(.atlasChart) .atlasHeading{display:none}
+ .atlasSide.tiny .atlasChart{padding-top:7px}
+}
+@media screen and (max-width:760px){
+ .uFold .atlasSide .atlasLegend{overflow-wrap:anywhere;flex-wrap:wrap;row-gap:0}
+}
+@media screen{
+ body.lab #root>main.uMain .vWorld:not([data-lesson=lever]) .vFrame:before{bottom:var(--contact,0)}
+ .vWorld.hasPointers .vLabel{font-weight:640;font-size:clamp(13px,1.16vw,22px);padding:.31em .73em;border-radius:.62em}
+ .vWorld.hasPointers .vGuide{background:linear-gradient(90deg,white 35%,#f9fbff)}
+ .vWorld:is([data-lesson=bloodLoop],[data-lesson=heartVolume]) .vLabel{background:#fff}
+ .vWorld:is([data-lesson=mitosis],[data-lesson=meiosis]) .vLabel{font-size:clamp(14px,1.3vw,22px);font-weight:640}
+ .vWorld.hasPointers .vLabel:hover{border-color:#8eb8f6}
+}
+@media screen and (max-width:760px){
+ .vWorld.hasPointers .vLabel{font-size:12px;padding:.22em .42em}
+}
+@media screen{
+ .vWorld.hasPointers .vLabel.currentHeart{background:#fff6e6;border-color:#edbd6a}
+}
+@media screen and (max-width:760px) and (min-height:704px){
+ body.lab:not(.uFocus) #root main.uMain.uFold .atlasSide[data-face=budget] .atlasFlow,
+ body.lab:not(.uFocus) #root main.uMain.uFold .atlasSide[data-face=budget] .atlasBalance{font-size:12px;line-height:1.42;padding-block:.1em}
+}
+@media screen{
+ .atlasSide button.atlasFigure{border:0;background:transparent;padding:0;font:inherit;color:inherit;cursor:zoom-in}
+ .atlasSide button.atlasFigure:focus-visible{outline:2px solid var(--tone);outline-offset:1px;border-radius:.57em}
+ .atlasSide button.atlasFigure[aria-pressed=true]{cursor:zoom-out}
+ .atlasSide .inspectHint,.vWorld .inspectBack{background:#ffffffed;display:flex;gap:.33em;align-items:center;justify-content:center;border:1px solid #cfe1f7;white-space:nowrap;color:#23548b;box-shadow:0 2px 7px #15427215;border-radius:1.77em}
+ .atlasSide .inspectHint{position:absolute;right:-.1em;bottom:0;line-height:1.5;font-weight:580;font-size:.8em;padding:.34em .65em}
+ .atlasSide .inspectHint svg{width:1.27em;height:1.27em}
+ .atlasSide button.atlasFigure[aria-pressed=true] .inspectHint span{display:none}
+ .atlasSide button.atlasFigure[aria-pressed=true] .inspectHint:after{content:'返回整体'}
+ .atlasSide button.atlasFigure:hover .inspectHint,.vWorld .inspectBack:hover{color:#0b60d2;background:#e9f3ff;border-color:#a4c8ef}
+ .vWorld .vActions button[hidden]{display:none!important}
+ .vWorld .inspectBack{position:absolute;left:50%;transform:translateX(-50%);bottom:3.4%;z-index:8;font:inherit;font-size:clamp(13px,1.07vw,22px);font-weight:570;cursor:pointer;padding:.64em 1.18em;box-shadow:var(--glass)}
+ .vWorld .inspectBack:before{content:'←';font-size:1.14em;line-height:1.1}
+ .atlasSide.compact .inspectHint{padding:.3em;right:-.32em;bottom:-.51em}
+ .atlasSide.compact .inspectHint span,.atlasSide.compact .inspectHint:after{display:none}
+}
+@media screen and (max-width:760px){
+ .atlasSide .inspectHint{padding:.24em;right:-.26em;bottom:-.24em}
+ .atlasSide .inspectHint span,.atlasSide .inspectHint:after{display:none}
+ .vWorld .inspectBack{bottom:.15em;font-size:12px}
+}
+@media screen{
+ .uMain .vTools .partZoom[hidden],body:not(.uFocus,.playing) .uMain:not(.uFold):has(.atlasSide[data-face=part]:not([hidden])) .vTools .partZoom{display:none}
+ .uMain .vTools .partZoom{color:#115fc5}
+ body #root .uMain .vWorld:not([data-lesson=lever]) .vFrame.wideFrame:before{width:var(--floor-size);left:calc((100% - var(--floor-size))/2)}
+ .vWorld .wideFrame .vGuide:before{width:8px;height:8px;border-width:1.5px}
+ .vWorld .wideFrame .vGuide{height:1.6px}
+ .vWorld:is([data-lesson=rainSlope],[data-lesson=snowLine],[data-lesson=rainBudget],[data-lesson=waterBalance]) .wideFrame .vGuide{box-shadow:0 1px 3px #34517385}
+}
+@media screen and (min-width:960px){
+ .atlasSide.compact{padding-bottom:.73em}
+ .atlasSide.compact .atlasHeading{padding:.6em 0 .31em}
+ .atlasSide.compact .atlasQuestion,.atlasSide.compact .atlasDescription{line-height:1.52;font-size:.96em}
+ .atlasSide.compact .atlasRow{padding:.25em 0}
+ .atlasSide.compact:not(.noRead) .atlasQuestion{margin-top:.35em;padding-top:.4em}
+ .atlasSide.short:not(.noRead) .atlasValues+.atlasQuestion{display:none}
+ .atlasSide.short .atlasRow{padding:.19em 0}
+ .atlasSide.short:has(.atlasChart) .atlasHeading{display:none}
+ .atlasSide.short .atlasChart{padding-top:.67em}
+ .atlasSide.short:has(.atlasChart) .atlasChart svg{max-height:clamp(50px,calc(var(--free) - 10.5em),82px)}
+ .atlasSide.short .atlasLegend{line-height:1.28}
+ .atlasSide.short .atlasChart+.atlasValues{margin-top:.12em}
+ .atlasSide.short .atlasChart+.atlasValues .atlasRow{padding:.11em 0}
+ .atlasSide.tiny .atlasChart+.atlasValues .atlasRow:nth-child(n+3){display:none}
+ .atlasSide.tiny .atlasChart+.atlasValues .atlasRow{padding:0}
+ .atlasSide.tiny .atlasHeading:has(+.atlasContent .atlasValues:not(:empty)){display:none}
+ .atlasSide.tiny .atlasValues:first-child{padding-top:.7em}
+}
+@media screen and (max-width:959px){
+ body:not(.uFocus,.playing) #root>.uMain:not(.uFold) .vTools .partZoom:not([hidden]){display:flex}
+}
+@media screen and (max-width:959px) and (orientation:landscape) and (max-height:540px){
+ body #root main.uMain:not(.uFold,.noCtl) .vTools .partZoom:not([hidden]){display:flex}
+ body #root main.uMain .vFrame.wideFrame{top:40px;bottom:47px}
+ body #root main.uMain .vFrame.wideFrame .vLabel{font-size:12px}
+ .vWorld .inspectBack{font-size:12px;padding:.51em .83em;bottom:1%}
+ .vWorld .wideFrame .inspectBack{left:10px;transform:none}
+}
+@media screen and (max-width:355px){
+ .uMain .vTools:has(.partZoom) .uBtn{padding-inline:.51em}
+}
+@media screen and (max-width:779px) and (orientation:landscape) and (max-height:540px){
+ body.lab #root main.uMain:has(.vActions button) .vTools{left:12px;transform:none}
+ body.lab #root main.uMain .vActionWrap{bottom:7px;max-width:calc(100% - 282px);align-items:flex-end}
+ body.lab #root main.uMain .vActions{justify-content:flex-end;font-size:13px;gap:.42em}
+ body.lab #root main.uMain .vActions button{white-space:nowrap;padding:.45em .7em}
+}
+@media screen and (max-width:569px) and (orientation:landscape) and (max-height:540px){
+ body.lab #root main.uMain .vActions:has(button[data-caption]) button[data-caption] svg{display:block}
+ body.lab #root main.uMain .vActions:has(button[data-caption]) button[data-caption] span{display:none}
+}
+@media screen and (max-width:369px) and (orientation:portrait){
+ body #root main.uMain .uHead h1{font-size:clamp(17px,5.5vw,20px);letter-spacing:0}
+ body #root main.uMain .vFrame .vLabel{font-size:11.5px}
+}
+@media screen and (max-width:760px) and (min-height:704px) and (orientation:portrait){
+ body:not(.uFocus,.playing) #root>main.uMain.uFold:has(.atlasSide[data-face=part]:not([hidden])) .vTools .partZoom{display:none}
+}
+@media screen and (min-width:761px) and (max-width:873px){
+ body.lab #root main.uMain .uDock:has(.timeline){gap:.25em;padding-inline:8px}
+ body.lab #root main.uMain .uDock:has(.timeline)>.uBtn{padding-inline:.35em}
+ body.lab #root main.uMain .uDock:has(.timeline)>.timeline{max-width:44vw}
+}
+
+@media screen {
+ .atlasTally>div{display:grid;grid-template-columns:1.28fr .87fr .56fr .87fr;align-items:center;min-height:2.12em;color:#193350;text-align:center;font-variant-numeric:tabular-nums}
+ .atlasTally>div:first-child{color:#576d86;font-size:.88em;min-height:1.68em}
+ .atlasTally>div+div{border-top:1px solid #e4eef8}
+ .atlasTally>div>:first-child{display:flex;align-items:center;text-align:left;gap:.45em}
+ .atlasTally strong:before{content:'';display:inline-block;width:.83em;height:.83em;border-radius:50%;background:radial-gradient(circle at 32% 23%,white -12%,var(--atom) 43%,color-mix(in srgb,var(--atom),#0a203d 37%));box-shadow:0 .09em .19em #25446724}
+ .atlasTally i{font:700 1.04em/1.45 system-ui,sans-serif;border-radius:.37em;color:#a34811;background:#fff1e5}
+ .atlasTally [data-equal=yes] i{color:#087578;background:#e1f6f3}
+ .atlasSide.tiny .atlasTally>div{min-height:1.58em}
+}
+
+/* Large classroom displays running at native resolution. Scale the lesson
+   independently of the established identity and credit strip. */
+@media screen and (min-width:2180px) and (min-height:1220px){
+ body.lab{--room-type:clamp(19px,min(.905vw,1.62vh),34px);--shelf:calc(18.6 * var(--room-type));--wide:calc(21 * var(--room-type))}
+ /* Keep the two column widths complementary at fractional zoom. */
+ @supports (width:round(nearest, 12.5px, 1px)){
+  body.lab{--shelf:round(nearest, 18.6 * var(--room-type), 1px)}
+ }
+ body.lab #root>.rail,body.lab #root>main.uMain .controls,body.lab #root>main.uMain .atlasSide,
+ body.lab #root>main.uMain .uHead,body.lab .uMain .vTools,body.lab .uMain .vActionWrap{font-size:var(--room-type)}
+ body.lab #root>main.uMain .uHead h1{font-size:2.4em}
+ body.lab #root>main.uMain{--gutter:22px}
+ body.lab #root>main.uMain:not(.isUnit,.isReason) .vFrame{top:calc(var(--room-type) * 5.6);bottom:calc(var(--room-type) * 5.5)}
+ body.lab #root>main.uMain .vWorld .vFrame .vLabel{font-size:calc(var(--room-type) * 1.14)}
+ body.lab #root>main.uMain .vWorld:is([data-lesson=cellMap],[data-lesson=waterCell]) .vFrame .vLabel{font-size:calc(var(--room-type) * 1.34)}
+ body.lab .uMain .vWorld .vGuide{font-size:var(--room-type);height:.137em}
+ body.lab .uMain .vWorld .vGuide:before{border-width:.133em}
+ body.lab .uMain .vWorld .inspectBack{font-size:var(--room-type)}
+ body.lab .uMain .vTools{bottom:1.44em}
+ body.lab .uMain .controls .stepper{height:2.3em}
+ body.lab .uMain .controls .stepper :is(.btn, output){border-radius:.44em}
+ body.lab .uMain .controls #coach{font-size:.94em}
+}
+
+@media screen{
+ .atlasChart svg[role=slider]{cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:.6em}
+ .atlasChart svg[role=slider]:focus-visible{outline:2px solid #1683e8;outline-offset:1px}
+ .atlasChart svg[role=slider]:is(:hover,:focus-visible,.scrubbing) circle{stroke:#fff9ee;stroke-width:2.15px;r:6.45px;filter:drop-shadow(0 0 3px #f4892e91)}
+ .atlasChart svg.scrubbing{background:#edf7ff73}
+}
+
+/* Identify a structure in place, with the original data panel one tap away. */
+@media screen{
+ .vFrame .pickTip,.vFrame .pickSpot{position:absolute;left:0;top:0;pointer-events:none;z-index:5}
+ .vFrame .pickTip{padding:.42em .84em;background:#102a49ed;color:white;line-height:1.35;font-size:clamp(13px,1.04vw,20px);font-weight:580;border:1px solid #ffffff57;max-width:90%;border-radius:.7em;box-shadow:0 4px 14px #1a334f29}
+ .vFrame .pickSpot{width:1.02em;height:1.02em;border:.2em solid #fff;border-radius:50%;box-shadow:0 0 0 2px #1275cb,0 2px 6px #15376065;background:#1484e1ae}
+ .atlasSide.hasPick>.atlasContent,.atlasSide.hasPick>.atlasHeading{display:none!important}
+ .uMain .pickNote{font-size:1em;line-height:1.66;color:#223d58;padding-top:.67em;text-align:left;overflow-wrap:anywhere}
+ .uMain .pickNote>div{display:flex;align-items:center;gap:.56em;border-bottom:1px solid var(--rim,#dde7f0);padding:0 0 .46em;margin:0 0 .62em}
+ .uMain .pickNote>div:before{content:'';background:var(--primary,#1975db);border-radius:50%;width:.62em;height:.62em;flex:none}
+ .uMain .pickNote strong{font-size:1.25em;font-weight:710;line-height:1.35;color:#102a49}
+ .uMain .pickNote p{margin:0;padding:0}
+ .uMain .pickNote button{cursor:pointer;font:inherit;min-height:32px;touch-action:manipulation;background:#f0f6fe;border:1px solid #d7e7fb;color:#1161c7;line-height:1.35;border-radius:.68em;padding:.38em .79em}
+ .uMain .pickNote button:hover{color:#0653bb;background:#e3effe}
+ .uMain .pickNote>div .pickClose{margin-left:auto;background:transparent;border-color:transparent;color:#5f7890;font-size:1.37em;width:1.74em;padding:0;line-height:1.4}
+ .uMain .pickNote>div .pickClose:hover{color:#0f4f9d;background:#eaf3fd}
+ .uMain .pickNote .pickAdjust{margin-left:auto;min-height:32px;font-size:.92em;font-weight:590;padding:.31em .62em;white-space:nowrap;flex:none}
+ .uMain .pickNote>div .pickAdjust+.pickClose{margin-left:0;flex:none}
+ .uMain .vLabel.pickActive{border-color:currentColor;box-shadow:0 0 0 2px #fff,0 2px 11px #1e6ba436}
+ .uMain .vWorld>.pickNote{position:absolute;bottom:5.6em;left:1.23em;width:min(24em,67%);padding:.73em 1.1em 1em;border:1px solid #dbe7f4;box-shadow:var(--glass);border-radius:1em;background:#fffffff5;z-index:18;font-size:clamp(14px,1.04vw,20px);max-height:53%;overflow:auto}
+ .atlasSide.short.hasPick .pickNote{font-size:.94em;line-height:1.5}
+ .atlasSide.short.hasPick .pickNote>div{margin-bottom:.37em;padding-bottom:.21em}
+ .atlasSide.short.hasPick .pickNote>div{gap:.4em}
+}
+@media screen and (max-width:959px){
+ .uMain .vWorld>.pickNote{bottom:106px;left:12px;width:min(25em,calc(100% - 24px));font-size:14px}
+ .atlasSide.hasPick .pickNote{padding:0;font-size:13px;line-height:1.46}
+ .atlasSide.hasPick .pickNote>div{border:0;display:flex;margin:.12em 0;line-height:1.3;padding:0}
+ .atlasSide.hasPick .pickNote .pickAdjust{min-height:30px;padding-block:.2em}
+ body.lab:not(.uFocus) #root main.uMain.mode3.uFold .atlasSide.hasPick:not([hidden]){padding:5px 9px 6px 12px;max-height:108px!important}
+ .atlasSide.hasPick .pickNote p{padding-right:.15em;line-height:1.46}
+}
+@media screen and (max-height:540px) and (orientation:landscape){
+ .uMain .vWorld>.pickNote{bottom:55px;max-width:40%;font-size:13px;max-height:61%;padding:.46em .88em}
+}

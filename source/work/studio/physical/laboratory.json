@@ -1,0 +1,45 @@
+{
+ "analyst": {
+  "view": [
+   0.139,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "island",
+   "retortPost",
+   "ringClamp",
+   "clipArm",
+   "pedestal",
+   "warmBath",
+   "cellCaddy",
+   "leadClip",
+   "crucible",
+   "wax",
+   "meter",
+   "sampleStopper",
+   "rack",
+   "spectrometer"
+  ]
+ },
+ "industry": {
+  "view": [
+   0.139,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "wafer",
+   "chipCase",
+   "can",
+   "teacup",
+   "tote",
+   "beamI",
+   "alloyWire",
+   "valveWheel",
+   "pumpTower"
+  ]
+ }
+}

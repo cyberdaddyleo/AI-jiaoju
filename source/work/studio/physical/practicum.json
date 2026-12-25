@@ -1,0 +1,37 @@
+{
+ "metrology": {
+  "view": [
+   0.139,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "ruler",
+   "oakBox",
+   "watch",
+   "benchBalance",
+   "sliderMass",
+   "massGram",
+   "springBody",
+   "thermos",
+   "thermosCap"
+  ]
+ },
+ "traffic": {
+  "view": [
+   0.139,
+   0.267,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "express",
+   "track",
+   "marker",
+   "tug",
+   "textbooks",
+   "skis"
+  ]
+ }
+}

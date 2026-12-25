@@ -1,3 +1,4 @@
+import {instrument,benchParts} from './instruments.js'
 
 const sans='-apple-system, "PingFang SC", "Microsoft YaHei", Arial, sans-serif';
 const serif='"Songti SC", STSong, "Noto Serif CJK SC", serif';
@@ -13,7 +14,7 @@ function sheet(T,X,Y,w,h,mode='plane'){
   c.fillText(String(s),x,y,max||X)
  }
  function box(x,y,w,h,r,color){c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
- function flow(s,x,y,maxW,maxH,initial,color='#213a4c',font=sans,center=false,weight=500){
+ function flow(s,x,y,maxW,maxH,initial,color='#213a4c',font=sans,center=false,weight=500,source,english=false){
   let lines=[],size=initial;
   for(;size>16;size-=2){
    c.font=weight+' '+size+'px '+font;lines=[];let line='';
@@ -29,37 +30,6 @@ function sheet(T,X,Y,w,h,mode='plane'){
  const paint=fn=>{c.clearRect(0,0,X,Y);fn({c,box,write,flow});map.needsUpdate=true}
  return {mesh,paint}
 }
-function listenFocus(group,key,focus,a,b){
- group.traverse(x=>{if(x.isMesh&&(x.name.includes('_'+key)||x.parent?.name?.includes('_'+key)))focus(x,a,b)})
-}
-const pack=['riverSnow','tower','mountain','night','bird','library','direction','teaOrder','invite'];
-const scenes={
- riverSnow:{peaks:['千山鸟飞绝','山多而鸟影全无，用数量之多反衬环境之静。'],forest:['万径人踪灭','山路被积雪覆盖，人的踪迹也消失了。'],boat:['孤舟蓑笠翁','把视线由千山万径移到一叶小舟，留意“孤”字。'],water:['独钓寒江雪','“独”与“孤”相应，寂静中留下垂钓这一处动作。']},
- tower:{moon:['白日依山尽','低垂的夕阳贴近山脊，落日有了依靠山峦的姿态。'],pagoda:['更上一层楼','上楼是动作，从站得高写到看得远。'],water:['黄河入海流','眼前的河水不断流向远处，视线也向远处展开。']},
- mountain:{forest:['霜叶红于二月花','“红于”写出了比较，突出霜叶的鲜艳。'],peaks:['远上寒山石径斜','从倾斜向上的山径想象深秋山路的走向。']},
- night:{moon:['月落乌啼霜满天','用视觉中的月落和听觉中的乌啼写深夜的感受。'],boat:['夜半钟声到客船','顺着钟声想象远处寺院与眼前客船的距离。'],forest:['江枫渔火对愁眠','枫树和渔火是旅人失眠时眼前的景物。']},
- bird:{birds:['时鸣春涧中','山鸟偶尔鸣叫，反倒使人注意到山中的宁静。'],moon:['月出惊山鸟','由月光的变化过渡到鸟鸣，写出静夜中的细微变化。']},
- library:{books:['borrow / keep','borrow 表示借入的动作，keep 可以表示保留多长时间。'],shelves:['library','试着用 Could I …? 礼貌地询问能否借阅。']},
- direction:{sign:['Giving directions','先找一个地标，再用 turn left 或 turn right 指路。']},
- teaOrder:{drinks:['Ordering drinks','点单时可以用 I’d like …，再说明杯型或其他要求。']},
- invite:{sign:['Making plans','邀请对方后，再商量双方都方便的时间。']}
-};
-function activeLine(m,p){
- const rows=m.artRows||m.source?.lines||[],i=Math.min(p.line||0,rows.length-1),[original='',tip='',note='']=rows[i]||[];
- const talk=m.kind==='dialogue';
- const hide=!!(p.variant&&(!talk||i%2===p.variant-1)&&!(p.open&(1<<i)));
- const text=hide?(talk?'Your turn…':p.variant===2?'试着说出这一句':original.replace(/\|([^|]+)\|/g,(_,s)=>/[A-Za-z]/.test(s)?'______':'〇'.repeat(s.length))):original.replace(/\|/g,'');
- return {text,tip,note,i,hide,rows,original}
-}
-function stepActions(m,params,current){
- const step=d=>{let q=current(),n=m.artRows?.length||m.source?.lines.length||1;params({line:(q.line+n+d)%n})}
- return [{name:'上一句',run:()=>step(-1)},{name:'下一句',run:()=>step(1)},{name:'遮挡 / 揭晓',run:()=>{
-  let q=current(),line=q.line,variant=q.variant||1;
-  if(m.kind==='dialogue')variant=1+line%2;
-  params({variant,open:q.variant===variant?q.open^(1<<line):0})
- }}]
-}
-
 function daylight(group,amount=.72){
  const colors=new Set()
  group.traverse(o=>{if(o.isMesh){for(const m of [o.material].flat()){if(m&&!colors.has(m)){m.color.multiplyScalar(amount);m.roughness=.78;colors.add(m)}}}})
@@ -78,204 +48,45 @@ function cast(T,root){
   o.rotation.x=-Math.PI/2;o.position.set(x,h,z);o.userData.noFit=true;root.add(o)
  }
 }
-function floatingShadows(obj,root,T,talk,id){
- const shade=cast(T,root)
- if(talk){
-  shade(9.12,6.961,-.457,.229,-.112,.245)
-  if(id==='library'){
-   shade(1.499,.756,.084,1.088,1.48,.52)
-   shade(5.433,1.833,.054,-.3,.486,.37)
-   shade(1.342,.913,.041,2.75,-.094,.404)
-   shade(1.5,.781,1.116,.068,.478,.445)
-   shade(1.281,.682,1.116,-1.945,.482,.381)
-  }else if(id==='teaOrder'){
-   shade(1.373,.879,.041,.661,1.243,.492)
-   shade(6.204,1.983,.046,0,.124,.32)
-   shade(1.312,.765,1.126,2.35,0,.44)
-   shade(.648,.55,1.126,.055,.215,.51)
-  }else {
-   for(let j of [-1,1])shade(1.271,.728,id==='direction'?.056:.108,.624*j,.41,.456)
-   shade(5.79,1.739,.064,0,-1.18,.247)
-  }
- }else{
-  shade(9.43,8.742,-.524,.207,-.158,.344)
-  shade(6.637,4.281,.006,0,-1.555,.318)
-  shade(2.25,4.282,.009,1.948,-.05,.271)
-  shade(2.281,4.116,.009,-2.07,.02,.278)
-  if(['riverSnow','night','tower'].includes(id))shade(2.824,.817,.024,-.305,1.24,.348)
- }
-}
-
-async function theatre({T,id,m,p,load,root,params,focus,explain}){
- const obj=await load(id+'.glb');root.add(obj)
- const talk=m.kind==='dialogue';
- daylight(obj,id==='riverSnow'?.662:.688);floatingShadows(obj,root,T,talk,id)
- let q=p;
- if(talk){
-  const hostStarts=id==='teaOrder'
-  obj.traverse(item=>{
-   if(!item.isMesh)return;
-   const name=item.name+' '+item.parent?.name
-   if(!/_host|_guest/.test(name))return
-   let start=name.includes('_host')===hostStarts?0:1
-   item.userData.pick=()=>{
-    const index=q.line%2===start?(q.line+2)%m.artRows.length:Math.floor(q.line/2)*2+start
-    params({line:index})
-   }
-  })
- }
- const card=sheet(T,1380,228,talk?5.86:4.91,talk?.966:.81,'sprite')
- card.mesh.position.set(talk?(id==='library'||id==='teaOrder'?-.748:.84):.59,talk?-.13:.031,talk?2.8:3.47);
- card.mesh.material.depthTest=false;card.mesh.renderOrder=20;
- const captions={library:[.05,3.503,-1.151,2.19,.482,'LIBRARY','#304e60'],teaOrder:[1.217,2.014,-1.51,2.345,.522,'LEMON TEA','#0b4b44'],direction:[1.847,2.632,-.457,1.948,.399,'MUSEUM','#ebac48']};
- if(captions[id]){
-  let [x,y,z,w,h,title,color]=captions[id]
-  let banner=sheet(T,780,173,w,h);
-  banner.paint(({box,write})=>{box(0,0,780,173,33,color);box(15,13,750,147,26,'#ffe7a8');box(20,18,740,137,23,color);write(title,390,85,92,id==='direction'?'#183957':'#fff1c8',750,'center',sans,695)});
-  banner.mesh.position.set(x,y,z);root.add(banner.mesh)
- }
- root.add(card.mesh);
- for(let [part,[title,info]] of Object.entries(scenes[id]))listenFocus(obj,part,focus,title,info)
- const actions=stepActions(m,params,()=>q)
- const readOrNext=()=>{
-  if(activeLine(m,q).hide)params({open:q.open|(1<<q.line)})
-  else actions[1].run()
- }
- card.mesh.userData.pick=readOrNext
- const parts={riverSnow:{peaks:0,forest:1,boat:2,water:3,snow:3},tower:{moon:0,peaks:0,water:1,pagoda:3},mountain:{bridge:0,peaks:1,forest:3,moon:2},night:{moon:0,forest:1,pagoda:2,boat:3},bird:{forest:0,peaks:1,moon:2,birds:3}}
- if(!talk){
-  obj.traverse(item=>{
-   if(!item.isMesh)return
-   const name=item.name+' '+item.parent?.name
-   const part=Object.keys(parts[id]).find(k=>name.includes('_'+k))
-   if(part){
-    const line=parts[id][part]
-    item.userData.pick=()=>{
-     const next={...q,line}
-     if(q.line===line&&activeLine(m,q).hide)next.open=q.open|(1<<line)
-     const data=activeLine(m,next)
-     params({line,open:next.open})
-     if(data.hide)explain?.('第 '+(line+1)+' 句','试着说出这一句，再点一次揭晓。')
-     else explain?.(data.text,data.note)
-    }
-   }else item.userData.pick=readOrNext
-  })
- }
- let last=''
- return {view:talk?[id==='teaOrder'||id==='library'?-.29:.36,.446,1]:[.19,.371,1],hint:talk?'点按人物切换角色，逐句对话':'点按景物，逐句品读',actions,
- update(next,t,show){
-  q=next;const {text,i,rows}=activeLine(m,q),key=text+i;if(last===key)return;last=key;
-  card.paint(({box,write,flow})=>{
-   box(5,7,1370,209,60,'#233d562d');box(5,0,1370,208,60,'#fffdf6');
-   const accent=talk?(i%2?'#ab481b':'#137569'):'#be442e';
-   box(37,23,166,162,43,accent)
-   write(talk?(i%2?'B':'A'):String(i+1).padStart(2,'0'),120,102,78,'#ffffff',700,'center',sans)
-   flow(text,230,101,1114,191,talk?65:91,'#172e41',talk?sans:serif,true,700)
-  })
- }}
-}
-async function openBook({T,id,m,p,load,root,params,focus,subject,base}){
- const obj=await load('reader.glb');root.add(obj)
- daylight(obj,.722)
- const shade=cast(T,root);shade(9.576,2.765,.005,0,0,.295)
- const en=subject==='en',font=en?sans:serif,ink='#182f44',muted='#725844',red='#ad3c25',teal='#0c716f',tile=m.kind==='tiles',task=tile||m.kind==='choice';
- const [l,r]=[-1,1].map(i=>{
-  const sheet1=sheet(T,850,1080,3.319,4.229);
-  sheet1.mesh.position.set(i*1.682,2.823,.563)
-  sheet1.mesh.rotation.y=-i*.117
-  root.add(sheet1.mesh)
-  return sheet1
- });
- let q=p,last='',regions=[];
- const current=()=>q;
- const advance=()=>{if(task)params({variant:(q.variant+1)%m.presets.length,entry:0,checked:0});else if(activeLine(m,q).hide)params({open:q.open|(1<<q.line)});else params({line:(q.line+1)%m.artRows.length})}
- const undo=()=>params({entry:tile?Math.floor(q.entry/10):0,checked:0})
- const actions=task?[{name:'下一题',run:advance},{name:'撤销',run:undo},{name:'核对',run:()=>{if(q.entry)params({checked:1})}}]:stepActions(m,params,current)
- const order=q=>q.entry?String(q.entry).split('').map(v=>Number(v)-1):[]
- if(task){
-  r.mesh.userData.pick=uv=>{
-   if(!uv)return false;const y=(1-uv.y)*1080;
-   if(y>932){if(q.checked&&q.entry)return advance();if(q.entry)params({checked:1});return !!q.entry}
-   const item=regions.find(([top,bot])=>top<=y&&bot>=y)
-   if(!item||uv.x<.054||uv.x>.94)return false;const j=item[2]
-   if(tile){
-    let seq=order(q);if(seq.includes(j))seq=seq.filter(v=>v!==j);else seq.push(j)
-    params({entry:Number(seq.map(v=>v+1).join('')),checked:0})
-   }else params({entry:j+1,checked:0})
-  }
- }else r.mesh.userData.pick=advance
- l.mesh.userData.pick=uv=>{
-  if(!task&&uv&&uv.y<.164)return actions[0].run()
-  if(task&&tile&&uv&&uv.y<.382&&q.entry)return undo()
-  advance()
- }
- obj.traverse(o=>{if(o.isMesh&&[o.name,o.parent?.name].some(t=>t?.includes('_bookmark')))o.userData.pick=advance})
- return {actions,hint:task?'点选右页词条，再核对答案':'点按书页，逐句阅读',view:[.028,.064,1],
- update(next,t,show){
-  q=next;const key=JSON.stringify(q)+show;if(last===key)return;last=key;
-  const page=task?m.artTasks?.[q.variant]:null
-  const {text,tip,note,i,rows,hide}=activeLine(m,q)
-  const which=task?q.variant:i
-  const num=String(which+1).padStart(2,'0')+' / '+String(task?m.presets.length:rows.length).padStart(2,'0');
-  const opts=page?.options||[],seq=order(q)
-  const solved=tile?seq.length===opts.length&&seq.every((v,j)=>v===j):q.entry===page?.correct+1
-  const status=!q.checked?(task?(q.entry?'点此核对  ✓':'先选，再核对'):hide?'点此揭晓':'下一句  →'):solved?'回答正确 · 下一题  →':'再想一想 · 下一题  →'
-  l.paint(({write,box,flow})=>{
-   write(base?.material?.title||m.name,72,124,48,red,700,'left',sans,710)
-   box(72,185,706,4,2,'#decaa5')
-   write(page?.label||('第 '+(i+1)+' 句'),72,253,43,muted)
-   const str=page?.prompt||text
-   flow(str,72,task?498:567,706,task?329:492,71,ink,font,false,600)
-   if(tile){let answer=seq.map(j=>opts[j]).join(en?' ':'');flow(answer||'依次选择右页的词块',72,806,700,248,46,teal,sans)}
-   else if(task&&show&&q.checked)flow(page?.why||'',72,810,700,238,42,teal,sans)
-   write(task?num+'   ·   下一题 →':'← 上一句    '+num,72,994,36,muted,600)
-  })
-  r.paint(({write,box,flow})=>{
-   write(task?(tile?'排列顺序':'选择答案'):'选文批注',72,124,48,teal,700)
-   box(72,185,706,4,2,'#decaa5')
-   if(task){
-    regions=[]
-    const order=opts.map((_,j)=>j);
-    if(tile&&order.length>1)order.push(order.shift())
-    const H=713/order.length;
-    order.forEach((j,n)=>{
-     const selected=tile?seq.includes(j):q.entry===j+1;
-     let color=selected?(q.checked?(solved?teal:red):teal):muted;
-     const y=217+H*n;
-     regions.push([y,y+H-15,j])
-     box(63,y,715,H-15,26,selected?(color===red?'#fad7ca':'#c7ebdf'):'#eee4ca');
-     write(tile?(selected?String(seq.indexOf(j)+1):'·'):String.fromCharCode(65+j),122,y+H/2-9,54,color,700,'center')
-     flow(opts[j],186,y+H/2-9,551,H-29,48,selected?color:ink,sans)
-    })
-   }else{
-    write(hide?'遮挡练习':show?tip:'自主阅读',72,279,51,red,700,'left',font,701)
-    flow(hide?'先试着回忆原句，再揭晓答案。':show?note:m.question,72,608,706,476,53,ink,serif)
-   }
-   write(status,765,994,39,q.checked&&!solved?red:teal,700,'right')
-  })
- }}
-}
 export async function create(ctx){
  const {m,id,subject}=ctx;
  if(!m||m.reason||m.unit||id==='customAI')return null
  if(subject==='math')return mathScene(ctx)
  if(!['zh','en'].includes(subject))return null;
- if(pack.includes(id))return theatre(ctx)
- if(m.artRows||m.artTasks)return openBook(ctx)
+ if(m.dialog)return listenScene(ctx)
+ if(m.readingSet)return readingScene(ctx)
  return null
 }
 
 
 const maths=['quadratic','linear','inverse','exponential','sinusoid','tangent','pythagoras','triangle','similarity','inscribed','unitCircle','ellipse','numberLine','equation','squareIdentity','linearSystem','inequality','sequence','complexRotation','statistics','frequency','twoDice','binomial','vectorParallelogram','vennExplorer','vertexRoot','absSym','sectorChord','derivativeSlope','geoSum','sampleAtLeast']
-async function mathScene({T,m,id,load,root,params,focus,explain,p}){
+async function mathScene(ctx){
+ const {T,m,id,load,root,params,focus,explain,p,finish}=ctx
  if(!maths.includes(id))return null
- const station=await load('gridstand.glb');root.add(station);
- const shade=cast(T,root);for(let j of [-1,1])shade(2.44,2.12,-.007,j*2.99,-.036,.269)
- const plate=sheet(T,1664,1168,8.32,5.84);
- plate.mesh.position.set(0,3.51,.012);plate.mesh.material.transparent=false;plate.mesh.material.side=T.FrontSide
- root.add(plate.mesh);
+ const rig=await instrument(ctx)
+ if(!rig.view)return null
+ const plate=sheet(T,1664,1168,8.32,5.84)
+ plate.mesh.position.set(0,3.51,.035)
+ plate.mesh.material.transparent=true;plate.mesh.material.depthWrite=false
+ plate.mesh.material.side=T.FrontSide;plate.mesh.userData.noFit=true
+ root.add(plate.mesh)
  const display=new T.Group();root.add(display);
  let q=p,time=0,show=true,expanded=false,grid=true,alt=0,signature='',tap=null,readout=null,handles=[]
+ // Remove the parallax between a raised curve and its graduations while preserving the depth of the machined case.
+ const align=rig.paper||rig.type==='dial'||rig.type==='meter'||['ellipse','triangle','similarity','vennExplorer'].includes(id)
+ function alignMarks(){
+  if(!align)return
+  const [x,y]=rig.view;display.matrixAutoUpdate=false
+  display.matrix.makeShear(0,0,0,0,x,y).setPosition(-x*.035,-y*.035,0)
+  display.matrixWorldNeedsUpdate=true
+ }
+ function aligned(point){
+  if(!align)return point
+  const [x,y]=rig.view
+  point.x-=x*(point.z-.035);point.y-=y*(point.z-.035)
+  return point
+ }
+ alignMarks()
  // Read points in the board's coordinates. Capture the mapping on press so replacing
  // a mesh on re-render cannot change a gesture's target or reset its reference plane.
  const target=(x,y)=>{
@@ -293,7 +104,7 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
   return local.at((depth-local.origin.z)/local.direction.z,new T.Vector3())
  }
  const start=(ray,hit)=>{
-  const depth=hit?.point?root.worldToLocal(hit.point.clone()).z:plate.mesh.position.z
+  const depth=!align&&hit?.point?root.worldToLocal(hit.point.clone()).z:plate.mesh.position.z
   const begin=point(ray,depth)
   if(!begin)return null
   const fn=target(begin.x,begin.y)
@@ -304,28 +115,31 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
   }
  }
  const click=(uv,hit)=>{
-  const local=hit?.point?root.worldToLocal(hit.point.clone()):uv?{x:(uv.x-.5)*8.32,y:3.51+(uv.y-.5)*5.84}:null
+  const local=hit?.point?aligned(root.worldToLocal(hit.point.clone())):uv?{x:(uv.x-.5)*8.32,y:3.51+(uv.y-.5)*5.84}:null
   if(!local)return false
   const fn=target(local.x,local.y)
   if(!fn)return false
   return (fn.click||fn.move)(local.x,local.y,0,0)
  }
  for(const item of [plate.mesh,display]){item.userData.pick=click;item.userData.drag=start}
- const B='#2762d6',D='#194479',A='#f07821',F='#13a692',P='#7953b8',R='#dc4b38',G='#42617b',C='#90b8c8',ink='#142f4f'
+ const B='#126cec',D='#173f70',A='#ff8221',F='#05a68f',P='#8454c8',R='#dd4b32',G='#365578',C='#92b6ce',ink='#102e51'
  const {sin,cos,PI,abs,min,max,hypot}=Math,rad=PI/180,
   fmt=(n,d=2)=>String(+n.toFixed(d)).replace(/^-/, '−'),
   pair=(x,y)=>'('+fmt(x)+', '+fmt(y)+')',term=x=>x<0?' − '+fmt(-x):x>0?' + '+fmt(x):'',mul=x=>x===1?'':x===-1?'−':fmt(x)
  const colors=new Map()
- const clean=()=>{readout=null;for(let o of display.children){o.geometry.dispose();if(o.material?.map){o.material.map.dispose();o.material.dispose()}}display.clear()}
+ const clean=()=>{readout=null;for(let o of display.children){if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();if(o.material?.map){o.material.map.dispose();o.material.dispose()}}display.clear()}
  const vector=(x,y,z)=>new T.Vector3(x,y,z)
  const add=(geometry,c,z,opacity=1)=>{
   let key=c+'/'+opacity;
-  if(!colors.has(key))colors.set(key,new T.MeshStandardMaterial({color:c,roughness:.42,metalness:.08,transparent:opacity!==1,opacity,depthWrite:opacity===1}));
-  const obj=new T.Mesh(geometry,colors.get(key));obj.position.z=z;display.add(obj);return obj
+  if(!colors.has(key)){
+   const metal=['#9ebdd4','#587f9e','#eda143','#adc8de'].includes(c)
+   let mat=new T.MeshStandardMaterial({color:c,roughness:metal?.298:.372,metalness:metal?.612:.072,transparent:opacity!==1,opacity,depthWrite:opacity===1})
+   colors.set(key,finish?finish(mat):mat)
+  }
+  const obj=new T.Mesh(geometry,colors.get(key));obj.position.z=z;obj.castShadow=obj.receiveShadow=opacity===1;display.add(obj);return obj
  }
- const pin=([x,y],c=A,r=.106,z=.24)=>{
-  const o=add(new T.SphereGeometry(r,18,10),c,z);o.position.set(x,y,z);return o
- }
+ const kit=benchParts(T,add,display)
+ const pin=(pt,col=A,r=.109,z=.24)=>kit.handle(pt,col,r*(id==='vennExplorer'?.85:1.113),z,id==='vennExplorer'||id==='frequency')
  function stroke(pts,c=B,r=.038,z=.18,smooth=false){
   pts=pts.filter((v,i)=>!i||hypot(v[0]-pts[i-1][0],v[1]-pts[i-1][1])>1e-6)
   if(pts.length<2)return
@@ -339,13 +153,10 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
    obj.rotation.z=Math.atan2(v-y,u-x)-PI/2;obj.position.set((x+u)/2,(y+v)/2,z)
   }
  }
- function block(x,y,w,h,c,depth=.25,z=.034){
-  const o=add(new T.BoxGeometry(w,max(h,.008),depth),c,z+depth/2)
-  o.position.x=x;o.position.y=y;return o
- }
+ const block=kit.ingot
  function poly(pts,c,z=.061,depth=.081,opacity=1){
   let shape=new T.Shape(pts.map(([x,y])=>new T.Vector2(x,y)))
-  const o=add(new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false}),c,z,opacity)
+  const bevel=Math.min(.022,depth*.22);const o=add(new T.ExtrudeGeometry(shape,{depth:depth-.5*bevel,bevelEnabled:true,bevelSize:bevel*.66,bevelThickness:bevel*.5,bevelSegments:3}),c,z,opacity)
   return o
  }
  function ring(x,y,r,c=B,z=.18,ry=r,start=0,end=2*PI){
@@ -363,27 +174,21 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
  }
  function draw(){
   clean();tap=null;handles=[]
-  const delta=expanded?.265:.032
-  const z1=.105+delta,z2=z1+.071+delta,z3=z2+.093+delta
+  const delta=expanded?.164:.024
+  const z1=.129+delta,z2=z1+.073+delta,z3=z2+.076+delta
   plate.paint(({c,write,box,flow})=>{
    const X=x=>832+200*x,Y=y=>1286-200*y;
-   c.fillStyle='#f7fbfb';c.fillRect(0,0,1664,1168)
-   c.fillStyle='#eaf3fa';c.fillRect(0,0,1664,152)
-   box(49,47,18,63,9,B)
    const txt=(s,x,y,size=38,color=ink,align='center',w=700)=>write(s,X(x),Y(y),size,color,w,align,sans)
-   function banner(title,note){
-    write(title,103,80,58,ink,690,'left',sans,825)
-    write(note,1603,80,48,D,600,'right',sans,645)
-   }
+   const banner=rig.expression
    const line2=([x,y],[u,v],col,w=3,dash=false)=>{
     c.beginPath();c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash?[11,10]:[]);c.moveTo(X(x),Y(y));c.lineTo(X(u),Y(v));c.stroke();c.setLineDash([])
    }
    const patch=(points,col)=>{c.beginPath();for(const [i,[x,y]] of points.entries())i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y));c.closePath();c.fillStyle=col;c.fill()}
    const note=(s,x,y,col=D)=>{
     let xx=Math.max(-3.47,Math.min(3.47,x)),yy=Math.min(5.42,Math.max(.88,y))
-    c.font='600 42px '+sans;let w=min(438,c.measureText(s).width+54)
+    c.font='600 43px '+sans;let w=min(438,c.measureText(s).width+54)
     let u=max(8,min(1654-w,X(xx)-w/2))
-    box(u,Y(yy)-36,w,72,21,'#ffffff')
+    c.save();c.shadowColor='#1e477831';c.shadowBlur=18;c.shadowOffsetY=7;box(u,Y(yy)-39,w,78,22,'#ffffff');c.restore()
     write(s,u+w/2,Y(yy),42,col,660,'center',sans,w-16)
    }
    function chart(x0,x1,y0,y1,sx,sy,equal=false,xlabel='x',ylabel='y'){
@@ -394,24 +199,31 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
     let zero=fx(Math.min(x1,max(x0,0))),axis=fy(Math.min(y1,max(y0,0)))
     const xy=(x,y)=>[fx(x),fy(y)]
     if(grid){
-     for(let i=Math.ceil(x0/sx);i<=Math.floor(x1/sx);i++)line2([fx(i*sx),l],[fx(i*sx),h],'#d1e0e9',2)
-     for(let i=Math.ceil(y0/sy);i<=Math.floor(y1/sy);i++)line2([a,fy(i*sy)],[b,fy(i*sy)],'#d1e0e9',2)
+     for(let i=Math.ceil(x0/sx);i<=Math.floor(x1/sx);i++)line2([fx(i*sx),l],[fx(i*sx),h],'#b5cadf',2.6)
+     for(let i=Math.ceil(y0/sy);i<=Math.floor(y1/sy);i++)line2([a,fy(i*sy)],[b,fy(i*sy)],'#b5cadf',2.6)
     }
-    line2([a-.05,axis],[b+.113,axis],G,4)
-    line2([zero,l-.047],[zero,h+.136],G,4)
+    line2([a-.05,axis],[b+.113,axis],G,4.4)
+    line2([zero,l-.047],[zero,h+.136],G,4.4)
     patch([[b+.17,axis],[b+.05,axis-.055],[b+.05,axis+.055]],G)
     patch([[zero,h+.178],[zero-.055,h+.056],[zero+.055,h+.056]],G)
+    // The axes and graduations stay in the calibration plane.
+    if(grid){
+     for(const [x,y] of [[a,l],[b,l],[a,h],[b,h]]){
+      const sx=x===a?1:-1,sy=y===l?1:-1
+      line2([x+sx*.135,y],[x,y],G,3.5);line2([x,y],[x,y+sy*.135],G,3.5)
+     }
+    }
     let stride=Math.ceil((x1-x0)/sx/12)
     for(let i=Math.ceil(x0/sx);i<=Math.floor(x1/sx);i+=stride){
      let x=fx(i*sx);if(abs(x-zero)<.1)continue
      line2([x,axis],[x,axis-.07],G,3)
-     txt(fmt(i*sx),x,axis-.196,37,G,'center',560)
+     txt(fmt(i*sx),x,axis-.246,39,G,'center',560)
     }
     stride=Math.ceil((y1-y0)/sy/8)
     for(let i=Math.ceil(y0/sy);i<=Math.floor(y1/sy);i+=stride){
      let y=fy(i*sy);if(abs(y-axis)<.1)continue
      line2([zero,y],[zero-.061,y],G,3)
-     txt(fmt(i*sy),zero-.106,y,37,G,'right',560)
+     txt(fmt(i*sy),zero-.12,y,40,G,'right',560)
     }
     if(x0<=0&&x1>=0&&y0<=0&&y1>=0)txt('0',zero-.142,axis-.169,36,G,'right')
     txt(xlabel,b+.303,axis-.016,49,ink)
@@ -507,7 +319,7 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
       }
       const X=(d-c1)/den
       if(den)axes.dot(X,X*m1+c1,F)
-      banner('y = '+mul(m1)+'x'+term(b)+'      y = '+mul(q.c)+'x'+term(d),den?'交点 '+pair(X,X*m1+c1):b===d?'两直线重合':'两直线平行')
+      banner('y = '+mul(m1)+'x'+term(b)+'   ·   y = '+mul(q.c)+'x'+term(d),den?'交点 '+pair(X,X*m1+c1):b===d?'两直线重合':'两直线平行')
      }else{
       axes.dot(0,c1).userData.adjust='b'
       axisGrab(axes,[0,c1],(_,y)=>({b:y}))
@@ -566,14 +378,16 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
 
 
     case 'pythagoras':{
-     const scale=min(4.333/(2*b+a),4.356/(2*a+b))
+     const scale=min(4.521/(2*b+a),4.597/(2*a+b))
      const X=a/2,Y=b/2
-     const xy=(x,y)=>[(x-X)*scale,(y-Y)*scale+3.161]
+     const xy=(x,y)=>[(x-X)*scale,(y-Y)*scale+3.207]
      const O=xy(0,0),C=xy(a,0),H=xy(0,b)
-     poly([O,C,H],D,.024,.102)
-     poly([O,H,xy(-b,b),xy(-b,0)],F,.03,.132+delta)
-     poly([O,C,xy(a,-a),xy(0,-a)],B,.03,.152+delta)
-     poly([C,H,xy(b,b+a),xy(a+b,a)],A,.03,.211+2*delta)
+     poly([O,C,H],D,.024,.151)
+     kit.square([O,H,xy(-b,b),xy(-b,0)],F,b,.187+delta)
+     kit.square([O,C,xy(a,-a),xy(0,-a)],B,a,.194+delta)
+     kit.square([C,H,xy(b,b+a),xy(a+b,a)],A,hypot(a,b),.227+1.39*delta)
+     const h0=Math.min(.207,a*scale*.21,b*scale*.21)
+     stroke([[O[0]+h0,O[1]],[O[0]+h0,O[1]+h0],[O[0],O[1]+h0]],'#ffffff',.014,.203)
      grip(C,B,(_,__,dx)=>({a:a+2*dx/scale}),z3+.08)
      grip(H,F,(_,__,dx,dy)=>({b:b+2*dy/scale}),z3+.08)
      areaHandle((X,Y)=>X>=O[0]&&Y<=O[1]?.92:2,(_,__,dx,dy)=>({a:a+(dx-dy)/scale}))
@@ -589,8 +403,24 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
     }
     case 'triangle':case 'similarity':{
      const sim=id==='similarity',base=sim?w:10,s=sim?.537:.61,apex=sim?-1.03*s:(x-5)*s
-     const L=[-base*s/2,1.23],R=[base*s/2,L[1]],T=[apex,L[1]+s*h]
-     poly([L,R,T],'#75b9ed',.052,.107,.73)
+     const L=[-base*s/2,3.11-s*h/2],R=[base*s/2,L[1]],T=[apex,L[1]+s*h]
+     poly([L,R,T],'#72b4f2',.045,.086,.571)
+     if(!sim&&show){
+      const arcAt=(v,a,b,r,col)=>{
+       const l=Math.atan2(a[1]-v[1],a[0]-v[0]),h=Math.atan2(b[1]-v[1],b[0]-v[0])
+       let da=(h-l+Math.PI*3)%(2*PI)-PI
+       const wedge=[v,...Array.from({length:19},(_,i)=>[v[0]+r*cos(l+da*i/18),v[1]+r*sin(l+da*i/18)])]
+       poly(wedge,col,z1+.042,.037,.9)
+       stroke(wedge.slice(1),col,.026,z2+.021,true)
+       if(v!==T){const step=v===L?1:-1;txt(fmt(abs(da/rad),1)+'°',v[0]+step*.589,v[1]-.327,42,col==='#068c78'?'#006950':'#ac4f06')}
+      }
+      arcAt(L,R,T,.569,'#068c78');arcAt(R,T,L,.569,'#ff922b')
+      arcAt(T,L,R,.417,'#8d58c0')
+     }
+     if(show){
+      const dir=apex<0?1:-1
+      stroke([[apex+.153*dir,L[1]],[apex+.153*dir,L[1]+.154],[apex,L[1]+.154]],'#264668',.019,z2)
+     }
      stroke([L,R,T,L],B,.042,z1+.046)
      if(show)stroke([[apex,L[1]],T],D,.023,z2)
      if(sim){
@@ -608,7 +438,7 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
       banner('∠A + ∠B + ∠C = 180°','∠C = '+fmt(180-al-be,1)+'°')
       grab(T,(x,y)=>({x:x/s+5,h:(y-L[1])/s}));tap=(X,Y)=>setCoord({x:X/s+5,h:(Y-L[1])/s})
      }
-     for(const [pt,t,shift] of [[L,sim?'B':'A',-.22],[R,sim?'C':'B',-.22],[T,sim?'A':'C',.222]]){txt(t,pt[0],pt[1]+shift,45);pin(pt,A,.091,z3)}
+     for(const [pt,t,shift] of [[L,sim?'B':'A',-.279],[R,sim?'C':'B',-.279],[T,sim?'A':'C',.284]]){txt(t,pt[0],pt[1]+shift,45);pin(pt,A,.091,z3)}
      break
     }
     case 'inscribed':case 'unitCircle':case 'ellipse':case 'sectorChord':{
@@ -616,10 +446,34 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
      const pt=t=>[R*cos(t*rad),Y+S*sin(t*rad)]
      const O=[0,Y]
      ring(0,Y,R,B,z1,S)
+     if(rig.type==='dial'){
+      kit.fillet(0,Y,R,.076,'#adc8de',.067,96)
+      if(unit&&show)kit.plateMarkings(0,Y,12,[D,G],(a,x,y,s,c)=>{if(a%90!==0)txt(a+'°',x,y,s,c)})
+      if(ins&&show)ring(0,Y,R,F,z1+.015,R,(-90-a/2)*rad,(-90+a/2)*rad)
+     }
      pin(O,D,.073,z1)
+     if(ell){
+      ring(0,Y,R+.121,'#8196ad',.045,S+.121)
+      ring(0,Y,R+.208,'#d0deea',.021,S+.208)
+      if(show){
+       line2([-R-.277,Y],[R+.277,Y],G,3,true)
+       line2([0,Y-S-.28],[0,Y+S+.28],G,3,true)
+       for(let j of [-1,1]){
+        kit.post(j*R,Y,.074,.183,'#9ebdd4',.01,12)
+        kit.post(0,Y+j*S,.074,.183,'#9ebdd4',.01,12)
+       }
+       note('a = '+fmt(a),2.947,Y+1.749,D)
+       note('b = '+fmt(b),-2.947,Y+1.749,F)
+      }
+     }
      if(ins){
       let A1=pt(-90-a/2),B1=pt(-90+a/2),P1=pt(90-u)
       stroke([A1,P1,B1],A,.041,z2)
+      if(show){
+       const l=Math.atan2(A1[1]-P1[1],A1[0]-P1[0]),r=Math.atan2(B1[1]-P1[1],B1[0]-P1[0])
+       ring(P1[0],P1[1],.292,A,z2+.026,.292,l,r)
+       ring(0,Y,.361,F,z1+.014,.361,(-90-a/2)*rad,(-90+a/2)*rad)
+      }
       if(show)stroke([A1,O,B1],F,.032,z1)
       for(let [point,word] of [[P1,'P'],[A1,'A'],[B1,'B']]){
        pin(point,A,.1,z3);txt(word,point[0]*1.14,Y+(point[1]-Y)*1.13,47)
@@ -631,7 +485,7 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
       tap=(X,H)=>setCoord((H>=Y?upper:lower)(X,H))
      }else if(unit){
       const [X,H]=pt(u)
-      line2([-2.46,Y],[2.46,Y],G,4);line2([0,Y-2.31],[0,Y+2.3],G,4)
+      line2([-2.46,Y],[2.46,Y],G,4.4);line2([0,Y-2.31],[0,Y+2.3],G,4.4)
       txt('x',2.57,Y);txt('y',.23,Y+2.128)
       stroke([O,[X,H]],A,.046,z2)
       if(show){
@@ -644,7 +498,7 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
      }else if(ell){
       const c1=Math.sqrt(a*a-b*b)*R/a,P1=pt(u)
       if(show)stroke([[-c1,Y],P1,[c1,Y]],A,.035,z2)
-      for(let j of [-1,1]){pin([c1*j,Y],F,.107,z2);txt(j<0?'F₁':'F₂',c1*j,Y-.26,43)}
+      for(let j of [-1,1]){pin([c1*j,Y],F,.107,z2);txt(j<0?'F₁':'F₂',c1*j,Y+(sin(u*rad)<-.05?.281:-.281),43)}
       pin(P1,A,.1,z3)
       banner('x² / '+fmt(a*a)+' + y² / '+fmt(b*b)+' = 1','PF₁ + PF₂ = '+fmt(2*a))
       grab(P1,(x,y)=>({u:(Math.atan2((y-Y)/S,x/R)/rad+360)%360}))
@@ -652,7 +506,12 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
      }else{
       const L=pt(90-a/2),H=pt(90+a/2)
       stroke([L,O,H],F,.035,z1)
-      if(a)stroke([L,H],A,.052,z2)
+      if(a){
+       const edge=Array.from({length:35},(_,i)=>pt(90-a/2+a*i/34))
+       if(a>=5)poly([O,...edge],'#72d4cb',.029,.023,.43)
+       stroke(edge,A,.049,z1+.064,true)
+       stroke([L,H],A,.052,z2)
+      }
       for(let p of [L,H])pin(p,A,.083,z2)
       if(show)line2(O,[0,L[1]],G,3,true)
       banner('θ = '+a+'°    ·    r = '+k+' cm','弦长 '+fmt(2*k*sin(a*rad/2))+' cm')
@@ -677,7 +536,7 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
       for(let [x,y,pt,f] of [[ux,uy,U,left],[vx,vy,V,right]])areaHandle(
        (X,Y)=>{let t=max(0,min(1,((X-O[0])*x+(Y-O[1])*y)/(x*x+y*y||1)));return hypot(X-O[0]-t*x,Y-O[1]-t*y)*7+.1},
        (_,__,dx,dy)=>f(pt[0]+dx,pt[1]+dy))
-      banner('u = '+pair(a,q.c)+'    v = '+pair(u,v),'u + v = '+pair(a+u,q.c+v))
+      banner('u = '+pair(a,q.c)+'   ·   v = '+pair(u,v),'u + v = '+pair(a+u,q.c+v))
       mapped(ax,(X,Y)=>({u:X,v:Y}))
      }else{
       const [U,V]=[[x,-y],[-y,x],[-x,-y],[y,-x]][op]
@@ -692,8 +551,9 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
     }
     case 'squareIdentity':{
      const s=3.946/(a+b),L=-1.973,H=1.191
-     block(L+a*s/2,H+a*s/2,a*s,a*s,B,.117+delta)
-     block(L+(a+b/2)*s,H+(a+b/2)*s,b*s,b*s,A,.187+delta)
+     const tile=(x,y,l)=>[[x,y],[x+l,y],[x+l,y+l],[x,y+l]]
+     kit.square(tile(L,H,a*s),B,a,.164+delta)
+     kit.square(tile(L+a*s,H+a*s,b*s),A,b,.213+delta)
      block(L+(a+b/2)*s,H+a*s/2,b*s,a*s,F,.138+2*delta)
      block(L+a*s/2,H+(a+b/2)*s,a*s,b*s,F,.138+2*delta)
      const split=X=>{const t=max(.01,min(.99,(X-L)/3.946));return {a:b*t/(1-t)}}
@@ -706,18 +566,32 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
      banner('(a + b)² = a² + 2ab + b²','总面积 '+fmt((a+b)**2));break
     }
     case 'equation':{
-     const left=a*x+b,right=q.c,T=3.059,slope=Math.atan2(right-left,right+left)*.47,side=2.384*cos(slope)
+     const left=a*x+b,right=q.c,T=3.059,slope=Math.atan2(left-right,right+left)*.47,side=2.384*cos(slope)
      const X=[-side,T-2.384*sin(slope)],Y=[side,T+2.384*sin(slope)]
-     poly([[-.811,1.02],[.811,1.02],[0,T]],D,.055,.24)
-     stroke([X,Y],B,.103,z2+.216);pin([0,T],A,.188,z3+.226)
+     const bar=block(0,T,4.939,.162,'#587f9e',.366,.083,.048)
+     bar.rotation.z=slope
+     const edge=block(0,T,4.746,.054,'#eda143',.022,.458,.01);edge.rotation.z=slope
+     kit.post(0,T,.249,.246,'#173d60',.356,36)
+     kit.fillet(0,T,.216,.026,'#eda143',.606)
+     kit.post(0,T,.146,.047,'#adc8de',.589,28)
+     kit.post(0,T,.073,.061,D,.616,16)
      for(let [j,[u,v],t,c] of [[-1,X,fmt(left),B],[1,Y,fmt(right),A]]){
-      block(u,v+.172,1.795,.108,c,.381,z1)
+      kit.post(u,v,.179,.442,'#587f9e',.027)
+      kit.post(u,v,.097,.063,c,.467)
+      block(u,v+.161,1.901,.113,'#9ebdd4',.733,-.131)
+      block(u,v+.229,1.843,.053,D,.68,-.112)
       const count=j<0?a:1
-      for(let i=0;i<count;i++)block(u+(i-(count-1)/2)*1.49/count,v+.459,1.274/count,.441,c,.364,z2)
-      txt(t,u,v+1.016,57,c)
+      for(let i=0;i<count;i++){
+       let x=u+(i-(count-1)/2)*1.49/count
+       block(x,v+.469,1.274/count,.42,c,.408,.013,.047)
+       block(x,v+.696,1.138/count,.057,'#eda143',.297,.056,.015)
+       block(x,v+.773,.628/count,.115,c,.192,.111,.027)
+      }
+      note(t,u,v+1.161,c)
      }
      const slider=X=>({x:(X+3.15)*12/6.3})
-     stroke([[-3.15,.882],[3.15,.882]],C,.035,z1)
+     stroke([[-3.15,.882],[3.15,.882]],'#587f9e',.052,z1)
+     for(let j=0;j<=12;j++)kit.post(-3.15+j*.525,.882,.034,.027,'#e9f1f7',z1+.046,8)
      grip([-3.15+x*6.3/12,.882],A,X=>slider(X))
      txt(0,-3.392,.882);txt(12,3.452,.882)
      const balance=()=>setCoord({x:(right-b)/a})
@@ -731,12 +605,18 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
      let Y=3.136
      stroke([[-3.744,Y],[3.744,Y]],D,.024,z1)
      for(let i=-M;i<=M;i++){
-      line2([X(i),Y],[X(i),Y-.116],G,4);if(i%2===0)txt(fmt(i),X(i),Y-.3,43)
+      line2([X(i),Y],[X(i),Y-.116],G,4.4);if(i%2===0)txt(fmt(i),X(i),Y-.3,43)
      }
      if(plus){
       arrow([0,Y+.47],[X(a),Y+.47],B,z2);arrow([X(a),Y+.942],[X(a+b),Y+.942],A,z2)
       for(let i of [0,a,a+b])line2([X(i),Y],[X(i),Y+.987],G,3,true)
       pin([X(a+b),Y],F,.113,z2)
+      if(show){
+       const gap=X(a/2)-X(a+b/2),shift=max(0,.503-abs(gap)/2)*(gap<=0?1:-1)
+       note((a>=0?'+':'')+fmt(a),X(a/2)-shift,Y+1.548,B)
+       note((b>=0?'+':'')+fmt(b),X(a+b/2)+shift,Y+1.548, A)
+       note('合计 '+fmt(a+b),X(a+b),Y-1.062,F)
+      }
       banner('从 0 出发，分两次移动',fmt(a)+term(b)+' = '+fmt(a+b))
       grab([X(a),Y+.47],x=>({a:x*M/3.52}))
       grab([X(a+b),Y+.942],x=>({b:x*M/3.52-a}))
@@ -759,17 +639,17 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
     case 'twoDice':{
      let count=0
      for(let i=1;i<=6;i++){
-      txt(i,-2.041+(i-1)*.806,5.357,40,B)
-      txt(i,-2.84,4.822-(i-1)*.681,42,'#bb5013')
+      kit.plateMark(i,-2.041+(i-1)*.806,5.493,.022,.441,'#fcfeff',B)
+      kit.plateMark(i,-2.823,4.822-(i-1)*.681,.023,.465,'#fcfeff',A)
       for(let j=1;j<=6;j++){
        let s=i+j,pass=[s===q.sum,s>=q.sum,s<=q.sum][q.mode]
        if(pass)count++;
        let x=-2.041+(i-1)*.806,y=4.822-(j-1)*.681
-       const cube=block(x,y,.726,.605,pass?F:'#d5e3ea',pass?.397+delta:.083,.037)
+       const cube=block(x,y,.726,.605,pass?F:'#ebf5f9',pass?.216+delta*.643:.082,.032,.055)
        cube.userData.pick=()=>params({sum:s})
        let face=sheet(T,115,91,.635,.499)
        face.paint(({write})=>write(s,57,46,52,pass?'#ffffff':ink,700,'center'))
-       face.mesh.position.set(x,y,cube.position.z*2-.025)
+       face.mesh.position.set(x,y,cube.position.z*2-.026)
        display.add(face.mesh)
       }
      }
@@ -821,15 +701,14 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
      const geo=new T.BufferGeometry()
      geo.setAttribute('position',new T.Float32BufferAttribute(pts,3));geo.setIndex(idx);geo.computeVertexNormals()
      add(geo,B,z2)
-     const point=pin(series[0],F,.085,z3),caption=sheet(T,760,104,3.44,.48)
-     caption.mesh.position.set(1.961,6.012,.028);display.add(caption.mesh)
+     const point=pin(series[0],F,.085,z3)
      banner('正面概率 '+fmt(q.prob),'')
      let last=-1
      readout=t=>{
       const j=min(N,max(1,Math.round(N*t/8)))
       if(j===last)return;last=j
       geo.setDrawRange(0,(j-1)*36);point.position.set(...series[j-1],z3)
-      caption.paint(({write})=>write('频率 '+counts[j-1]+' / '+j+' ≈ '+fmt(counts[j-1]/j,4),756,49,52,D,630,'right',sans,748))
+      banner('正面概率 '+fmt(q.prob),'频率 '+counts[j-1]+' / '+j+' ≈ '+fmt(counts[j-1]/j,4))
      }
      readout(time)
      break
@@ -854,7 +733,7 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
       accent=a-1
       banner(percent?'至少一次成功   ·   n = '+a:'等比数列   ·   公比 '+fmt(k),percent?'概率 '+fmt(values[accent],3)+'%':'S'+String(a).replace(/[0-9]/g,d=>'₀₁₂₃₄₅₆₇₈₉'[+d])+' = '+fmt(values[accent],4))
      }
-     const stride=6.692/values.length,base=min(0,...values),cap=id==='statistics'?20:max(1,...values),Y=y=>1.41+(y-base)*3.47/(cap-base)
+     const stride=6.692/values.length,base=min(0,...values),cap=id==='statistics'?20:max(1,...values),Y=y=>1.41+(base<0?.544:0)+(y-base)*(base<0?2.928:3.47)/(cap-base)
      const index=x=>min(values.length-1,max(0,Math.floor((x+3.346)/stride)))
      const select=(x,y)=>{
       const j=index(x)
@@ -864,38 +743,217 @@ async function mathScene({T,m,id,load,root,params,focus,explain,p}){
       return {a:j+1}
      }
      tap=(x,y)=>setCoord(select(x,y))
-     line2([-3.537,Y(0)],[3.537,Y(0)],G,4)
+     if(base<0)stroke([[-3.537,Y(0)],[3.537,Y(0)]],G,.017,.827)
+     else line2([-3.537,Y(0)],[3.537,Y(0)],G,4.4)
      for(let [j,value] of values.entries()){
       let x=-3.346+(j+.5)*stride,y=Y(value),z=Y(0)
-      let o=block(x,(y+z)/2,min(.94,stride*.678),abs(y-z),j===accent?A:id==='sequence'&&j>accent?C:value<0?P:B,(j===accent?.337:.193)+delta)
+      const width=min(.908,stride*.682),col=j===accent?A:id==='sequence'&&j>accent?C:value<0?P:id==='statistics'?[B,F,A,P][j]:B
+      const height=abs(y-z),thickness=min(width,.533)+(j===accent?.166:.076)+delta
+      let o=block(x,(y+z)/2,width,height,col,thickness,.039,.039)
+      if(height>.087){
+       block(x,y+(value<0?.039:-.039),width+.017,.078,new T.Color(col).multiplyScalar(1.321).getHex(),thickness+.022,.035,.02)
+       block(x-width*.355,(y+z)/2,.019,height*.849,new T.Color(col).multiplyScalar(1.443).getHex(),.009,thickness+.04,.004)
+      }
       if(id==='statistics'){
        const key='abcd'[j]
-       grip([x,y],A,(_,y)=>({[key]:20*(y-1.41)/3.47}),z3+.064,.092)
+       grip([x,y],A,(_,y)=>({[key]:20*(y-1.41)/3.47}),thickness+.119,.092)
        areaHandle((X,Y)=>abs(X-x)<stride/2?.974:2,(_,__,dx,dy)=>({[key]:value+20*dy/3.47}),(X,Y)=>setCoord(select(X,Y)))
       }
       if(id==='binomial')o.userData.pick=()=>params({k:j})
       if(['sampleAtLeast','geoSum'].includes(id))o.userData.pick=()=>params({a:j+1})
-      txt(labels[j],x,.917,39,D)
-      if(show&&values.length<=9)txt(fmt(value,values.length<=4?2:1)+(percent?'%':''),x,y+(value<0?-.196:.203),values.length<=4?48:36,G)
+      const axisFace=sheet(T,128,86,Math.min(stride*.74,.528),Math.min(.277,stride*.511))
+      axisFace.paint(({write})=>write(labels[j],64,45,63,D,780,'center',sans,103))
+      axisFace.mesh.position.set(x,1.065,.708)
+      display.add(axisFace.mesh)
+      if(show&&values.length<=9){
+       const top=sheet(T,238,96,Math.min(stride*.978,1.019),.364)
+       top.paint(({write})=>write(((abs(value)<.05&&value!==0)?(percent?'<0.1':fmt(value,4)):fmt(value,values.length<=4?2:1))+(percent?'%':''),119,49,59,G,730,'center',sans,221))
+       top.mesh.position.set(x,y+(value<0?-.272:id==='statistics'?.368:.257),thickness+.069)
+       top.mesh.userData.noFit=true;display.add(top.mesh)
+      }
      }
-     if(show&&avg!==null)stroke([[-3.519,Y(avg)],[3.519,Y(avg)]],A,.03,z3+.229)
+     if(show&&avg!==null)stroke([[-3.519,Y(avg)],[3.519,Y(avg)]],'#cc4f2a',.028,.833+delta)
      break
     }
    }
   })
  }
 
- listenFocus(station,'stand',focus,m.name,m.conclusion)
- const actions=[{name:'切换示例',run:()=>{let k=m.presets.findIndex(([n,r])=>Object.entries(r).every(([key,v])=>q[key]===v));alt=((k<0?alt:k)+1)%m.presets.length;params({...m.presets[alt][1]})}},{name:'展开 / 收合',run:()=>{expanded=!expanded;draw()}}]
+ const actions=[{name:'切换示例',run:()=>{let k=m.presets.findIndex(([n,r])=>Object.entries(r).every(([key,v])=>q[key]===v));alt=((k<0?alt:k)+1)%m.presets.length;params({...m.presets[alt][1]})}},...rig.actions]
+ if(['forms','dial','drafting'].includes(rig.type))actions.push({name:rig.paper?'隐藏网格':'分层查看',run:el=>{
+  if(rig.paper){grid=!grid;if(el)el.textContent=grid?'隐藏网格':'显示网格'}
+  else{expanded=!expanded;if(el)el.textContent=expanded?'合拢':'分层查看'}
+  draw()
+ }})
+ const hint=({quadratic:'拖动橙点平移，紫点调开口',linear:'拖动橙点改截距，紫点改斜率',linearSystem:'上下拖动蓝线或橙线',vectorParallelogram:'拖动蓝色或橙色箭头',inscribed:'拖动圆周上的 A、B 或 P',equation:'拖动滑块试值，点天平调平',sequence:'点按或滑过柱形选择项数',twoDice:'点按方格，滑动改变点数和',statistics:'上下拖动柱顶改变数据',vennExplorer:'拖圆心移动，拖绿点改变半径',frequency:'上下拖动改变正面概率',pythagoras:'横拖蓝点，竖拖绿点',tangent:'拖动蓝点或橙点观察斜率'})[id]||'点按或拖动图形改变参数'
+ rig.instruction(hint)
  return {
-  view:[.025,.045,1],actions:[...actions,{name:'核心公式',run:()=>explain('核心公式',[m.formula,m.conclusion||m.question].filter(Boolean).join('　'))}],
-  hint:({quadratic:'拖动橙点平移，紫点调开口',linear:'拖动橙点改截距，紫点改斜率',linearSystem:'上下拖动蓝线或橙线',vectorParallelogram:'拖动蓝色或橙色箭头',inscribed:'拖动圆周上的 A、B 或 P',equation:'拖动滑块试值，点天平调平',sequence:'点按或滑过柱形选择项数',twoDice:'点按方格，滑动改变点数和',statistics:'上下拖动柱顶改变数据',vennExplorer:'拖圆心移动，拖绿点改变半径',frequency:'上下拖动改变正面概率',pythagoras:'横拖蓝点，竖拖绿点',tangent:'拖动蓝点或橙点观察斜率'})[id]||'点按或拖动图形改变参数',
+  get view(){alignMarks();return rig.view},beforeFit:alignMarks,center:rig.center,extent:rig.extent,fit:rig.type==='drafting'?1.002:rig.type==='beams'?1.029:.984,actions,hint,
   update(next,t=0,visible=true){
    q=next;show=visible;time=t
    const sig=JSON.stringify(q)+visible
    if(sig===signature){readout?.(t);return}signature=sig;draw()
   },
-  dispose(){for(let col of colors.values())col.dispose()}
+  dispose(){rig.dispose();for(let col of colors.values())col.dispose()}
  }
 }
 
+
+import locations from './locations.json'
+import {speak,practiceSign} from './speakers.js'
+import {scenePin,turnFor} from '../src/pins.js'
+async function listenScene({T,id,m,p,area,load,root,label,params,focus,explain,cue,refresh,quietSigns=false}){
+ const obj=await load(id+'.glb');root.add(obj);daylight(obj,.707)
+ const set=locations[id]
+ const shadow=cast(T,root)
+ shadow(9.45,6.88,-.391,.11,-.12,.34)
+ for(const row of set.shadows||[])shadow(...row)
+ let q=p
+ const n=m.artRows.length,anchors=[new T.Box3(),new T.Box3()]
+ const jump=to=>cue(turnFor(to,q.line,n))
+ obj.updateWorldMatrix(true,true)
+ const gestures=speak(T,obj,area,m),main=area.closest('main')
+ const panels=[],timed=obj.getObjectByName(id+'_cue3_timetable'),badge=obj.getObjectByName(id+'_cue3_listening')
+ let masked
+ for(const [i,[x,y,z,w,h,title,color='#236051',ink='#fff1c8',angle=0,dest=0]] of set.signs.entries()){
+  const width=1024,ht=Math.round(width*h/w),banner=sheet(T,width,ht,w,h)
+  const paint=text=>banner.paint(({box,write})=>{
+   box(0,0,width,ht,ht*.145,color);box(8,8,width-16,ht-16,ht*.121,ink);box(12,12,width-24,ht-24,ht*.102,color)
+   write(text,width/2,ht*.51,ht*.57,ink,760,'center',sans,width*.89)
+  })
+  const exercise=practiceSign(id,i)
+  if(exercise)panels.push(hide=>paint(hide?exercise:title))
+  else paint(title)
+  banner.mesh.position.set(x,y,z);banner.mesh.rotation.y=angle;banner.mesh.userData.pick=()=>cue(dest);root.add(banner.mesh)
+ }
+ obj.traverse(item=>{
+  if(!item.isMesh)return
+  const name=item.name+' '+item.parent?.name
+  if(/_host|_guest/.test(name)){
+   const role=name.includes('_host')?0:1
+   anchors[role].expandByObject(item)
+   item.userData.pick=()=>jump(role)
+   item.userData.tip='听 '+active(role)+' · '+m.dialog.roles[role]
+   return
+  }
+  const k=/_cue([0-5])/.exec(name)
+  if(k){item.userData.pick=()=>cue(+k[1]);item.userData.tip='听第 '+(+k[1]+1)+' 句'}
+  else if(!/_base|_floor|_wall|_roof/.test(name)){item.userData.pick=()=>cue((q.line+1)%n);item.userData.tip='听下一句'}
+ })
+ function active(i){return i?'B':'A'}
+ const heads=anchors.map((b,i)=>{
+  if(b.isEmpty())throw Error('英语人物缺失 '+id+'/'+i)
+  const center=b.getCenter(new T.Vector3())
+  shadow(1.68,1.06,b.min.y+.018,center.x,center.z,.42)
+  center.y=b.max.y+.368
+  const tag=label(active(i),center);scenePin(tag.element,m,i)
+  tag.userData.pick=()=>jump(i);return tag
+ })
+ return {...gestures,view:set.view||[id==='teaOrder'||id==='library'?-.29:.36,.438,1],fit:set.fit||1.03,hint:'点角色听对话',update(next){
+  const covering=quietSigns||main.classList.contains('earOpen')
+  if(masked!==covering){
+   for(const draw of panels)draw(covering)
+   if(timed)timed.visible=!covering
+   if(badge)badge.visible=covering
+   masked=covering
+  }
+  q=next;heads.forEach((tag,i)=>tag.element.classList.toggle('on',q.line%2===i))
+ }}
+}
+
+async function readingScene({T,id,m,p,load,root,label,area,params,base,cue,refresh}){
+ const set=m.readingSet,content=await load(id+'.glb'),task=!!m.artTasks
+ root.add(content);daylight(content,set.season==='snow'?.68:.728)
+ const shade=cast(T,root)
+ for(const args of set.shadows||[])shade(...args)
+ // Local warm light makes lamps and reflected fires stand out without any image backdrop.
+ const practicals={
+  night:[[-1.866,1.061,1.654,4.57,3.15],[1.95,1.57,.103,2.877,2.57]],
+  paperBoat:[[-1.36,3.031,.182,5.7,3.97],[2.102,1.231,1.297,1.817,1.51]],
+  classroom:[[-3.243,3.092,-.62,3.45,3.072],[2.033,2.407,-.569,2.361,2.622]],
+  umbrella:[[-3.37,2.691,-.303,2.736,2.539]]
+ }
+ const glows=practicals[id]||[]
+ if(glows.length){
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=128
+  const c=canvas.getContext('2d'),g=c.createRadialGradient(64,64,1,64,64,64)
+  g.addColorStop(0,'#ffffee');g.addColorStop(.176,'#ffd369bc');g.addColorStop(.412,'#ff9e3447');g.addColorStop(1,'#f8952100')
+  c.fillStyle=g;c.fillRect(0,0,128,128)
+  const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace
+  for(const [x,y,z,brightness,extent] of glows){
+   const o=new T.PointLight(0xffb84d,brightness,extent,1.604)
+   o.position.set(x,y,z+.212);root.add(o)
+   const halo=new T.Sprite(new T.SpriteMaterial({map:texture,depthWrite:false,transparent:true,opacity:.625,blending:T.AdditiveBlending}))
+   halo.scale.setScalar(extent*.575);halo.userData.noFit=true;halo.position.copy(o.position);halo.position.z+=.084;root.add(halo)
+  }
+ }
+ const owner=area.closest('.vWorld')
+ owner.dataset.poetry=set.season
+ let q=p,last=-1,ship=null
+ const choose=i=>cue(base.material?(i%m.artRows.length):i)
+ const current=()=>task?q.variant:q.line
+ content.traverse(o=>{
+  if(!o.isMesh)return
+  const key=(o.name+' '+o.parent?.name)
+  const part=/_cue([0-9]+)/.exec(key)
+  if(!part){
+   if(/_lake|_wall|_floor|_plinth|_cliffs/.test(key))o.userData.pick=()=>choose((current()+1)%(task?m.artTasks.length:m.artRows.length))
+   return
+  }
+  const i=+part[1]
+  if(/boat/.test(key)&&set.sail)ship=o
+  o.userData.pick=()=>choose(i)
+  o.userData.tip=base.material?'切换语句':(set.pins[i]?.[0]||'')+' · 第 '+(i+1)+(task?' 题':' 句')
+ })
+ const cues=base.material?[]:set.pins.map(([name,x,y,z],i)=>{
+  const o=label(name,[x,y,z]);scenePin(o.element,m,i)
+  o.userData.pick=()=>choose(i)
+  return o
+ })
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+ const snow=set.fall?.[0]==='snow',petals=set.fall?.[0]==='petal',seed=set.fall?.[0]==='seed',rain=set.fall?.[0]==='rain'
+ let flakes,cloud,wind,angle=0,still=true,elapsed=0
+ const from=new T.Vector3(),to=new T.Vector3()
+ if(set.fall){
+  const total=set.fall[1]
+  const geometry=new T.SphereGeometry(1,6,4)
+  const tint=new T.MeshStandardMaterial({color:snow?'#ffffff':petals?'#ff7190':seed?'#fff7de':rain?'#80a9c6':set.fall[0]==='maple'?'#dc5823':set.fall[0]==='osmanthus'?'#ffcc45':'#aabc4b',roughness:.52})
+  flakes=new T.InstancedMesh(geometry,tint,total);flakes.count=total;flakes.userData.noFit=true;flakes.frustumCulled=false;root.add(flakes)
+  cloud=Array.from({length:total},(_,j)=>[Math.sin(j*7.87)*3.155,Math.cos(j*3.1237)*1.832,(j*.618) %1,.52+(j*.347)%1])
+  wind=new T.Object3D()
+ }
+ function tick(time,dt){
+  if(ship&&!still){
+   elapsed+=dt;const t=Math.min(1,elapsed/1.12)
+   ship.position.lerpVectors(from,to,t*t*(3-2*t));ship.position.y=Math.sin(t*Math.PI)*.042
+   still=t===1
+  }
+  if(flakes&&area.dataset.still!=='true'){
+   angle+=dt
+   for(let j=0;j<cloud.length;j++){
+    const [x,z,phase,v]=cloud[j],a=angle*(rain?5:seed?.48:snow?.86:1.31)
+    const f=(phase+.112*v*a)%1
+    wind.position.set(seed?-3.84+7.72*f:x+(rain?.34*(1-f):Math.sin(a+j)*.334),seed?2.756-f*.846+Math.cos(phase*11.3+a)*.53:3.96*(1-f)+.089,z+Math.cos(a*.58+j)*.138)
+    wind.scale.setScalar((rain?.011:snow?.023:petals?.044:.037)*v*Math.min(1,f*9,(1-f)*9))
+    if(!snow){wind.scale.y*=rain?9:.53;wind.scale.z*=.397;wind.rotation.set(rain?0:a+j,rain?0:a*.819+j,rain?-.173:a+j*.7)}
+    wind.updateMatrix();flakes.setMatrixAt(j,wind.matrix)
+   }
+   flakes.instanceMatrix.needsUpdate=true
+  }
+ }
+ if(calm&&flakes)tick(0,0)
+ const run=()=>!calm&&((!!flakes&&area.dataset.still!=='true')||!still)
+ const exposure=v=>{area.dataset.still=String(v);refresh()}
+ return {view:set.view,fit:set.fit||1.024,hint:'',...(set.fall||set.sail?{tick,running:run}:{}),
+  update(next){
+   q=next;const index=current()
+   if(index===last)return
+   cues.forEach((el,i)=>el.element.classList.toggle('selected',index===i))
+   if(ship){
+    const [dx,dz]=set.sail[base.material?0:index]||[0,0]
+    to.set(dx,0,dz);from.copy(ship.position)
+    if(calm||last<0){ship.position.copy(to);still=true}else{elapsed=0;still=false}
+   }
+   last=index
+  },exposure}
+}

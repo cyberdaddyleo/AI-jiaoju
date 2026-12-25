@@ -1,0 +1,26 @@
+/* Directory enhancements never resize the brand block or developer credit.
+   They leave the printable text, search index and all hash links intact. */
+@media screen{
+ main section{border-color:#dbe6f3;box-shadow:0 2px 4px #1d365705,0 7px 18px #28487509}
+ main section h2{font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:.036em}
+ main section h2:before{content:"";display:inline-block;border-radius:4px;width:.2em;height:1em;background:var(--color);vertical-align:-.128em;margin-right:.56em}
+ main form{border-color:#d9e6f2;z-index:2;box-shadow:0 5px 12px -12px #0b214e47}
+ main form :is(input,select,button){border-color:#d6e2ee;background:#fff;box-shadow:0 2px 3px #24365a04}
+ main :is(.row,form select,form input,form button,summary):focus-visible{outline:2px solid #1c68cd;outline-offset:1px}
+ main details.practiceHelp{border-color:#dce6ee;background:linear-gradient(107deg,#fff,#f9fcff);box-shadow:0 4px 11px #28487507}
+ main section .row{position:relative}
+ main section .row span{position:relative;isolation:isolate;text-align:center;white-space:nowrap}
+ main section .row span:before{content:"";position:absolute;inset:.04em 0;border-radius:.56em;z-index:-1;background:color-mix(in srgb,var(--color) 9%,white)}
+ main .row[data-filter$="辨析"] span{color:#526983}
+ main .row[data-filter$="辨析"] span:before{background:#eff3f9}
+ main .row[data-filter] span:before{top:-1.78em;height:1.91em;border-radius:0;background:var(--thumb) center/contain no-repeat;filter:drop-shadow(0 2px 1px #1c3c6014)}
+ main .row[data-filter] span{transform:translateY(1.05em)}
+ main .row small{color:#465d76}
+ main .row:is(:hover,:focus-visible){background:linear-gradient(92deg,#f4f9ff,#f9fbff);border-radius:8px;box-shadow:inset 3px 0 0 var(--color)}
+ main .row:is(:hover,:focus-visible) b{color:var(--color)}
+}
+@media screen and (max-width:760px){
+ main form{box-shadow:none}
+ main .row[data-filter] span{transform:translateY(1.56em)}
+ main .row[data-filter] span:before{top:-2.26em;height:2.34em}
+}
