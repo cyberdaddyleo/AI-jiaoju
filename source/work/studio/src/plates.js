@@ -24,7 +24,7 @@ export function illustrate(k,mod){
  const el=document.createElement('dialog')
  el.className='platePopup';el.setAttribute('aria-label',a.name+'观察图解')
  el.innerHTML=`<div class="plateTop"><strong>${a.name}</strong><span>交互图解</span><button class="uBtn" id="endPlate" title="关闭图解">${ico('X',21)}</button></div><div class="plateArt"><img alt="${a.name}结构示意图">${a.pts.map(([x,y],i)=>`<button title="观察第${i+1}处" aria-pressed="false" data-pin="${i}" style="left:${x}%;top:${y}%">${i+1}</button>`).join('')}</div><div class="plateText" role="status"><p>${a.prompt}</p></div><div class="plateEnd"><small>AI 辅助绘制 · 比例有简化</small><button class="uBtn" id="plateLocate" hidden>在模型中定位</button><button class="uBtn" id="plateHints">显示名称</button></div>`
- el.querySelector('img').src='data:image/png;base64,'+image.textContent
+ el.querySelector('img').src='data:image/'+(image.dataset.format==='webp'?'webp':'png')+';base64,'+image.textContent
  document.body.append(el)
  const buttons=[...el.querySelectorAll('[data-pin]')],status=el.querySelector('.plateText')
  const highlight=zones(k,el.querySelector('.plateArt'),buttons)

@@ -3,7 +3,7 @@ import {casework} from './cabinet.js'
 // observation log are still controlled by the original lesson. All geometry
 // below is reused between stages.
 export async function division(c){
- const b=await casework(c,'histology')
+ const b=await casework(c,'v4_cytology')
  const {T,root,id,m,label,params,on,next}=c,PI=Math.PI
  const meiotic=id==='meiosis'
  const list=(n,f)=>Array.from({length:n},(_,i)=>f(i))
@@ -41,12 +41,21 @@ export async function division(c){
   const o=add(g,new T.Mesh(geo,material));o.renderOrder=outer?5:-4
   return o
  }
+ const shifted=new Map()
+ function local(name,xyz,parent,scale=1){
+   const item=b.piece(name,0,0,0,scale,0,parent)
+   if(!shifted.has(name))shifted.set(name,item.geometry.clone().translate(...xyz))
+   item.geometry=shifted.get(name);item.material.roughness=.303
+   return item
+ }
  const cells=list(4,i=>{
   const g=add(root,new T.Group())
   // A translucent cutaway reveals the structures behind it. Reserve it
   // for an empty patch; never steal a chromosome or centromere tap.
   skin(g,true).userData.pickLayer=1;skin(g,false).userData.ignorePointer=true
-  const equator=surface(g,new T.TorusGeometry(.956,.011,7,116),'#52bbb2',{transparent:true,opacity:.64,depthWrite:false})
+  const base=b.piece('p1_wax',-1.54,0,0,1,0,g),rim=b.piece('p2_resin',1.732,0,.144,1,0,g)
+  base.userData.pickLayer=2
+  c.identify(rim,'细胞膜','把细胞与周围环境隔开。这里采用剖面观察同一细胞内各组结构。')
   const granules=new T.InstancedMesh(new T.SphereGeometry(1,7,5),new T.MeshStandardMaterial({color:0x49ada6,roughness:.43}),167)
   let seed=334+i
   const random=()=>{seed=(seed*16807)%2147483647;return seed/2147483647}
@@ -63,47 +72,40 @@ export async function division(c){
   c.identify(nucleus,'细胞核','核膜包围核内的遗传物质。注意观察分裂过程中核膜的消失与重建。')
   for(let j=0;j<6;j++){
      const a=.523+1.043*j+i*.244
-     const mitochondrion=b.piece('fold',.766*Math.cos(a),.812*Math.sin(a),-.225,.344,0,g)
+     const mitochondrion=local('p8_resin',[-1.064,3.312,0],g,.632)
+     mitochondrion.position.set(.762*Math.cos(a),.815*Math.sin(a),-.081)
      mitochondrion.rotation.z=a+PI*.426
      c.identify(mitochondrion,'线粒体','有氧呼吸的主要场所。图中分散在细胞质内的橙色小体表示线粒体。')
   }
+  const halo=b.piece('p3_pearl',0,-1.821,.225,1,0,nucleus)
+  halo.userData.pickLayer=1
   return {g,nucleus}
  })
- const tube=(pts,r)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts),18,r,9,false)
- const rod=tube([v(0,-.183),v(-.016,-.074),v(.002,0),v(-.009,.111),v(.005,.183)],.044)
- const thread=tube(list(15,j=>v((j-7)*.069,Math.sin(1.25*j)*.029,.039*Math.cos(j))),.022)
- const units=list(12,()=>{
+ const filaments=list(6,k=>new T.TubeGeometry(new T.CatmullRomCurve3(list(41,j=>{
+   const t=(j-20)/20
+   const phase=k*3.92+t*6
+   return v(.574*t+.074*Math.sin(phase*1.932),.067*Math.cos(phase)+.043*Math.sin(phase*2.735),.012+.069*Math.sin(phase*2))
+ })),89,.0172,8,false))
+ const units=list(12,j=>{
   const g=add(root,new T.Group())
   const arms=list(2,i=>{
-   const o=surface(g,rod,'#3854d9')
-   for(const s of [-1,1]){
-    const cap=add(o,new T.Mesh(ball,o.material))
-    cap.position.set(s<0?0:.005,s*.183,0);cap.scale.setScalar(.043)
-   }
+   const o=b.piece('p0_pearl',0,0,0,1,0,g)
+   o.material.roughness=.304
    o.rotation.z=i?.57:-.57;return o
   })
-  const strand=surface(g,thread,'#336bab')
+  const strand=surface(g,filaments[j%6],'#336bab')
   const joint=sphere(g,.061,'#ffbe37',{emissive:'#ca6b0d',emissiveIntensity:.15})
   joint.position.z=.04
   return {g,arms,joint,strand}
  })
  const poles=list(4,()=>{const a=add(root,new T.Group())
-  const pair=b.piece('spindle',0,0,0,.474,0,a)
-  pair.rotation.x=.741
-  const star=[]
-  for(let k=0;k<12;k++){
-    const angle=k*PI/6+.083
-    star.push(0,0,-.023,.197*Math.cos(angle),.197*Math.sin(angle),-.054)
-  }
-  const glow=new T.BufferGeometry()
-  glow.setAttribute('position',new T.Float32BufferAttribute(star,3))
-  a.add(new T.LineSegments(glow,new T.LineBasicMaterial({color:0x96713a,transparent:true,opacity:.518})))
+  const pair=local('p7_gold',[0,3.312,0],a,.981)
+  pair.rotation.z=-.141
   return a
  })
  const fibres=list(24,()=>{
-   const geo=new T.BufferGeometry()
-   geo.setAttribute('position',new T.BufferAttribute(new Float32Array(61*3),3))
-   const l=add(root,new T.Line(geo,new T.LineBasicMaterial({color:'#308e8b',transparent:true,opacity:.72})))
+   const line=new T.TubeGeometry(new T.LineCurve3(v(0,0,0),v(1,0,0)),60,.009,5,false)
+   const l=add(root,new T.Mesh(line,new T.MeshStandardMaterial({color:'#158776',roughness:.364})))
    l.frustumCulled=false;l.renderOrder=-1
    return l
  })
@@ -111,13 +113,24 @@ export async function division(c){
  const connect=(pole,end,sign)=>{
   const l=fibres[nf++];l.visible=true
   const a=l.geometry.attributes.position
-  for(let j=0;j<a.count;j++){
-    const t=j/(a.count-1),bend=.18*sign*Math.sin(t*PI)
-    a.setXYZ(j,pole.x+(end.x-pole.x)*t,pole.y+(end.y-pole.y)*t+bend,pole.z+(end.z-pole.z)*t-.01)
+  for(let j=0;j<=60;j++){
+    const t=j/60,bend=.137*sign*Math.sin(t*PI),x=pole.x+(end.x-pole.x)*t,y=pole.y+(end.y-pole.y)*t+bend,z=pole.z+(end.z-pole.z)*t-.017
+    const dx=end.x-pole.x,dy=end.y-pole.y+.137*sign*PI*Math.cos(t*PI),r=.0075/Math.hypot(dx,dy)
+    for(let i=0;i<=5;i++){
+     const h=Math.cos(i*PI*.4)*r
+     a.setXYZ(j*6+i,x-dy*h,y+dx*h,z+.0075*Math.sin(i*PI*.4))
+    }
   }
-  a.needsUpdate=true;l.geometry.computeBoundingBox();l.geometry.computeBoundingSphere()
+  a.needsUpdate=true;l.geometry.computeVertexNormals();l.geometry.computeBoundingBox();l.geometry.computeBoundingSphere()
  }
- const title=label('',[0,1.576,.12],{color:'#17635f'})
+ const at=(name,color)=>label(name,[0,0,0],{color})
+ const armTag=at('染色体','#3449a3'),centerTag=at('着丝粒','#a56808'),memTag=at('细胞膜','#146c6e')
+ const spindle=at('纺锤体的一极','#956133'),nucTag=at('细胞核','#7855a3')
+ let annotations=true
+ function track(pin,cond,point,dx=0,dy=0){
+   pin.visible=annotations&&cond
+   pin.position.copy(point);pin.position.x+=dx;pin.position.y+=dy
+ }
  const equator=add(root,new T.Line(new T.BufferGeometry().setFromPoints([v(0,1.13,-.22),v(0,-1.13,-.22)]),new T.LineDashedMaterial({color:'#518e98',dashSize:.043,gapSize:.041})))
  equator.computeLineDistances()
  let now
@@ -125,8 +138,14 @@ export async function division(c){
    now=p;const phase=p.phase
    const n=meiotic?[1,1,2,2,4][phase]:phase===4?2:1
    const name=m.params[0].options[phase][1]
-   if(title.element.textContent!==name)title.element.textContent=name
-   title.visible=true
+   const sync=()=>{
+    const second=c.area.closest('.vWorld')?.querySelector('[data-ui="extra-1"]')
+    if(!second||second.textContent==='当前 · '+name)return
+    second.textContent='当前 · '+name;second.dataset.phase='true'
+    second.disabled=true;second.setAttribute('aria-live','polite')
+    second.setAttribute('aria-label','当前阶段'+name)
+   }
+   if(c.area.isConnected)queueMicrotask(sync)
    const count=meiotic?[4,4,2,4,2][phase]:p.n*(phase===3?4:2)
    const hasSpindle=meiotic?(phase===1||phase===3):show&&phase>0&&phase<4
    const split=phase===3||meiotic&&phase===1
@@ -170,19 +189,31 @@ export async function division(c){
     }
     g.scale.setScalar(size)
     const hue=['#2062cb','#e43b51','#8557c6'][idx]
+    arms[0].rotation.z=phase===3?(g.position.x>body.x?.616:-.616):-.57
     arms[0].visible=joint.visible=!relaxed;arms[1].visible=!relaxed&&phase<3
     strand.visible=relaxed;strand.material.color.set(hue)
     arms.forEach(o=>o.material.color.set(hue))
     if(hasSpindle){
      for(const side of [0,1]){
       if(split&&side!==+(g.position.x>body.x))continue
-      connect(poles[2*cell+side].position,g.position,k%2?1:-1)
+      connect(poles[2*cell+side].position,g.position,Math.max(-1,Math.min(1,1.75*(g.position.y-body.y))))
      }
     }
    })
    for(let i=nf;i<fibres.length;i++)fibres[i].visible=false
+   const a=cells[0].g,cap=cells[n-1].g
+   track(armTag,!relaxed,units[0].g.position,-.066,phase===4?-.057:-.105)
+   track(centerTag,!relaxed&&phase<4,units[count-1].g.position)
+   track(memTag,true,cap.position,cap.scale.x*.696,cap.scale.y*.686)
+   track(spindle,hasSpindle,poles[0].position)
+   track(nucTag,(relaxed||phase===4),a.position,-.539*a.scale.x,.226*a.scale.y)
  }
- on([cells.map(o=>o.g),title],()=>next('phase'))
+ on(cells.map(o=>o.g),()=>next('phase'))
+ c.identify(armTag,'染色体',()=>now.phase<3?'着丝粒把姐妹染色单体连接在一起。先数着丝粒，再判断染色体数。':'姐妹染色单体分开后，各自成为一条染色体。')
+ c.identify(centerTag,'着丝粒','黄点表示着丝粒所在的位置。染色体计数以着丝粒为依据。')
+ c.identify(memTag,'细胞膜','沿细胞周围的青绿色轮廓，判断有几个细胞。')
+ c.identify(nucTag,'细胞核','以紫色包膜为界，观察细胞核内的遗传物质。')
+ c.identify(spindle,'纺锤体的一极','纺锤体与染色体在分裂过程中的移动有关。')
  for(const {joint,arms,strand} of units){
   c.identify(joint,'着丝粒','姐妹染色单体在着丝粒处相连。用着丝粒数判断染色体数。')
   c.identify(strand,'染色质','细胞分裂间期，遗传物质以较松散的染色质形式存在。')
@@ -192,5 +223,5 @@ export async function division(c){
  c.identify(fibres,'纺锤丝','纺锤丝与染色体的定向排列和分离有关。')
  c.identify(equator,'赤道板','这是用来描述染色体排列位置的假想平面。')
 
- return {view:[.021,.086,1],fit:1.031,extent:[[-2.146,-1.542,.04],[2.146,1.715,.081]],center:[0,.059,0],hint:'点结构查看 · 点细胞空处切换阶段',actions:[{name:'上一阶段',run:()=>params({phase:(now.phase+4)%5})},{name:'下一阶段',run:()=>params({phase:(now.phase+1)%5})}],update}
+ return {view:[.021,.086,1],fit:1.031,extent:[[-2.146,-1.542,.04],[2.146,1.715,.081]],center:[0,.059,0],hint:'点结构查看 · 点细胞空处切换阶段',actions:[{name:'上一阶段',run:()=>params({phase:(now.phase+4)%5})},{name:'当前阶段',run:()=>params({phase:(now.phase+1)%5})},{name:'下一阶段',run:()=>params({phase:(now.phase+1)%5})},{name:'标注开关',run:()=>{annotations=!annotations;params({})}}],update}
 }

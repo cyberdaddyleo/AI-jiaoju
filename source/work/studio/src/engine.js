@@ -2,7 +2,6 @@ import {observer} from './observe.js'
 import {labelAt,pathFor,directPath,pinTarget,tapSlop,connectPin} from './targets.js'
 import {scenePrint} from './scene-print.js'
 import {restoreGLB} from './meshpack.js'
-import {spatialProblem} from '../__GROUP__/spatial.js'
 import {studio} from './surfaces.js'
 import {makeEditor} from './direct.js'
 import * as T from 'three'
@@ -10,29 +9,26 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js'
 import {create} from '../__GROUP__/scenes.js'
-import {folio} from './folio.js'
-import {exhibit} from '../__GROUP__/exhibits.js'
-import {board} from './study.js'
+import {outline,layoutPins} from './callouts.js'
+import {gallery} from '../edition/gallery.js'
+
+
 // Orbit only when a second perspective reveals a physical structure.
 const spatial = {
+ zh:new Set('peachStone oilSkill typeCase loomSong whaleWind bookPond'.split(' ')),
  bio:new Set('cellMap waterCell cellRatio stoma flowerFruit seedling bloodLoop heartVolume breath digestion reflex nephronRoutes scopeArea strandRatio'.split(' ')),
  geo:new Set('globe coord localTime seasons datelineFlight sunIncline contour plates rainSlope snowLine waterBalance rainBudget'.split(' ')),
  chem:new Set('electron nuclide ion molecule carbonRail'.split(' '))
 }
-export const canOrbit=(sub,mod)=>spatialProblem(mod.id,sub)||!!spatial[sub]?.has(mod.id)&&!mod.unit&&!mod.reason
+export const canOrbit=(sub,mod)=>mod.gallery?mod.gallery.orbit!==false:!!spatial[sub]?.has(mod.id)&&!mod.unit&&!mod.reason
 let current=null,renderer,envMap,assets,serial=0
-let cardCache=null
-const asset=async key=>{
- if(key==='card.glb'){
- if(!cardCache)cardCache=loadScene(key).then(o=>{o.traverse(g=>{if(g.geometry)g.userData.template=true});return o});
- return (await cardCache).clone()
- }
- return loadScene(key)
-}
+const asset=key=>loadScene(key)
 const loadScene=async key=>{
  assets??=JSON.parse(document.getElementById('library3').textContent)
- let uri=assets[key];if(!uri)throw Error('未找到模型 '+key)
- const raw=Uint8Array.fromBase64?Uint8Array.fromBase64(uri):Uint8Array.from(atob(uri),c=>c.charCodeAt(0))
+ let uri=assets.$campus?window.parent.campus.readAsset(assets.$campus,key):assets[key];if(!uri)throw Error('未找到模型 '+key)
+ let raw
+ if(Uint8Array.fromBase64)raw=Uint8Array.fromBase64(uri)
+ else{const text=atob(uri);raw=new Uint8Array(text.length);for(let i=0;i<text.length;i++)raw[i]=text.charCodeAt(i)}
  const buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
  return (await new GLTFLoader().parseAsync(restoreGLB(buf),'')).scene
 }
@@ -80,25 +76,28 @@ export async function present3(box,sub,mod,lesson,handlers,forceCard=false){
  const lever=sub==='phy'&&mod.id==='lever'
  box.dataset.orbit=String(rotatable)
  can.setAttribute('aria-label',mod.name+'。'+(rotatable?'拖动或使用方向键旋转，双指或滚轮缩放':lever?'点刻度移动钩码，拖动钩码改变力臂，点钩码调节重力':mod.unit||mod.reason?'点按模型或用回车键观察，选择答案后查看解析':'点按模型调节，双指或滚轮缩放'))
- const section=['cellMap','waterCell'].includes(mod.id)
+ const section=!!mod.gallery||['cellMap','waterCell'].includes(mod.id)
  const hasFlow=['waterBalance','rainBudget','snowLine','rainSlope'].includes(mod.id)
- const teachingPin=(mod.unit||mod.reason)&&sub==='bio'
- let lead=section||(sub==='bio'&&['stoma','flowerFruit','breath','bloodLoop','strandRatio','reflex','nephronRoutes','seedling','leafCarbon','lightBalance','scopeArea','retinalFocus','digestion'].includes(mod.id))
+ const labModel=!!mod.gallery||['mitosis','meiosis'].includes(mod.id)||(sub==='chem'&&spatial.chem.has(mod.id))
+ const reading=!!mod.readingSet&&!forceCard
+ const mask=labModel||reading?outline():null
+ let lead=labModel||section||(sub==='bio'&&['stoma','flowerFruit','breath','bloodLoop','strandRatio','reflex','nephronRoutes','seedling','leafCarbon','lightBalance','scopeArea','retinalFocus','digestion'].includes(mod.id))
  if(lead)box.classList.add('hasPointers')
  const labels=[],actions=box.querySelector('.vActions'),area=box.querySelector('.vFrame'),hint=box.querySelector('.vHint')
  let api=null,live=false,pending=0,dirty=true,paused=false,autoplay=false,stamp=0,life=0,scale=1,distance=10,down=null,drag=0,dead=false
  const hem=new T.HemisphereLight(0xfffbf8,0xd5e4ff,1.87),key=new T.DirectionalLight(0xfff8ee,1.96),rim=new T.DirectionalLight(0xe6f6ff,1.18)
  key.position.set(-4,7,4);rim.position.set(3,2,-3)
  scene.add(root,hem,key,rim);scene.environment=envMap.texture;scene.environmentIntensity=.42
- const rig=studio(T,renderer,scene,root,key,hem,rim,sub,mod.id,forceCard,mod.reason||mod.unit)
+ const rig=studio(T,renderer,scene,root,key,hem,rim,sub,mod.id,forceCard,false,!!mod.gallery)
  area.prepend(can)
  const ctl=new OrbitControls(camera,can);ctl.enableRotate=rotatable;ctl.enableDamping=false;ctl.enablePan=false;ctl.zoomSpeed=.85;ctl.minZoom=.32;ctl.maxZoom=4.2;ctl.minPolarAngle=.035;ctl.maxPolarAngle=Math.PI-.035;ctl.autoRotateSpeed=1.2
  const center=new T.Vector3(),home=new T.Vector3(),proj=new T.Vector3(),ray=new T.Raycaster(),mouse=new T.Vector2()
+ let fixedPins=null
  const visible=x=>x.visible&&(!x.parent||visible(x.parent))
  function label(text,xyz,props={}){
   let o=new T.Object3D(),el=document.createElement('span');el.className='vLabel';el.textContent=text;el.style.color=props.color||'';o.element=el
   if(xyz?.isVector3)o.position.copy(xyz);else o.position.fromArray(xyz)
-  if(lead||hasFlow||teachingPin){
+  if(lead||hasFlow||props.ink){
    const l=document.createElement('span');l.className='vGuide';l.hidden=true;o.guide=l;l.style.setProperty("--marker",props.color||"#2676e9")
    if(!dead)area.append(l)
   }
@@ -114,22 +113,36 @@ export async function present3(box,sub,mod,lesson,handlers,forceCard=false){
   const used=[],w=area.clientWidth,h=area.clientHeight
   for(const o of labels){
    const e=o.element
-   if(!visible(o)||!o.parent){
+   if(!visible(o)||!o.parent||(o.userData.faceTest&&!o.userData.faceTest(camera))){
     if(!e.hidden)e.hidden=true
     if(o.guide&&!o.guide.hidden)o.guide.hidden=true
     continue
    }
-   o.getWorldPosition(proj).project(camera)
+   if(o.userData.aim){
+    // Choose an exposed representative from a set of equivalent particles.
+    // The associated text keeps its normal activation and edit behaviour.
+    let score=-Infinity,best=null
+    for(const mesh of o.userData.aim){
+     if(!visible(mesh))continue
+     proj.setFromMatrixPosition(mesh.matrixWorld).applyMatrix4(camera.matrixWorldInverse)
+     const value=o.userData.nearest?proj.z:proj.z+(o.userData.side||1)*proj.x*1.14+proj.y*.32
+     if(value>score){best=mesh;score=value}
+    }
+    if(best)proj.setFromMatrixPosition(best.matrixWorld).project(camera)
+    else o.getWorldPosition(proj).project(camera)
+   }else o.getWorldPosition(proj).project(camera)
    const x=(proj.x+1)*w/2,y=(1-proj.y)*h/2
    const hidden=x<0||x>w||y<0||y>h||Math.abs(proj.z)>1
    if(e.hidden!==hidden)e.hidden=hidden
    if(hidden&&o.guide&&!o.guide.hidden)o.guide.hidden=true
    if(!hidden)o.screen=[x,y]
   }
+  const labelsAside=reading&&w>=316&&h>=188&&camera.zoom<=1.32
+  if(reading&&area.classList.contains('inkSpots')!==labelsAside)area.classList.toggle('inkSpots',labelsAside)
   const shown=labels.filter(o=>!o.element.hidden&&o.element.offsetWidth)
   const rects=shown.map(o=>[o.element.offsetWidth,o.element.offsetHeight])
   const landscape=w>=474&&h>=125&&w>h*2.14
-  const leader=((lead&&w>302&&h>233)||(landscape&&(lead||hasFlow)))&&camera.zoom<=1.28
+  const leader=labelsAside||((lead&&w>302&&(h>233||mod.gallery&&h>=170))||(landscape&&(lead||hasFlow)))&&camera.zoom<=1.28
   // Very short displays have ample space either side of the model. Keep the
   // labels outside its silhouette and sort each side by projected screen Y.
   const slots=new Map()
@@ -140,12 +153,36 @@ export async function present3(box,sub,mod,lesson,handlers,forceCard=false){
     side.forEach((o,i)=>slots.set(o,{left:!j,y:h*(i+.5)/side.length}))
    }
   }
+  // When only the selected swatch changes, keep exactly the same solution:
+  // re-scoring crowded labels repeatedly can move them between a pair of taps.
+  let placements=null
+  if(leader&&mask&&shown.length){
+   const memory=mod.gallery&&fixedPins
+   if(memory&&memory.w===w&&memory.h===h&&memory.shown.length===shown.length&&shown.every((o,i)=>{
+    const prev=memory.slots[i]
+    return prev&&memory.shown[i]===o&&prev.x===o.screen[0]&&prev.y===o.screen[1]&&memory.rects[i][0]===rects[i][0]&&memory.rects[i][1]===rects[i][1]
+   }))placements=memory.slots
+   else placements=layoutPins(w,h,shown,rects,mask.cost(w,h,camera))
+   if(mod.gallery)fixedPins={w,h,shown,slots:placements,rects}
+  }else fixedPins=null
   const narrow=w<601
   for(const [idx,o] of shown.entries()){
    const e=o.element,[x,y]=o.screen,[ew,eh]=rects[idx]
    let a=clamp(x-ew*.5,5,w-ew-5),b=clamp(y-eh*.56,5,h-eh-5)
+   // Pull just the active word clear of a miniature. Leave a small, exact
+   // anchor on the prop while it moves and keep the other reading spots compact.
+   const ink=!labelsAside&&e.classList.contains('inkPin')&&e.classList.contains('selected')&&w>264&&h>159
+   const placement=placements?.[idx]
    const slot=slots.get(o),left=slot?slot.left:x<w*.49
-   if(slot){
+   if(ink){
+    const side=x<w*.5?-1:1
+    const up=y<h*.58?-1:1
+    const px=clamp(w*.058,16,51),py=clamp(h*.092,18,56)
+    a=clamp(x+(side<0?-ew-px:px),6,w-ew-6)
+    b=clamp(y+(up<0?-eh-py:py),6,h-eh-6)
+    if(Math.abs(b+eh*.5-y)<eh&&Math.abs(a+ew*.5-x)<ew*.65)b=clamp(y+(up>0?-eh-py:py),5,h-eh-5)
+   }else if(placement){a=placement.a;b=placement.b}
+   else if(slot){
     const inset=Math.max(9,(w-h*1.97)/2-ew-14)
     a=left?Math.min(inset,x-ew-16):Math.max(w-inset-ew,x+16)
     a=clamp(a,5,w-ew-5)
@@ -161,14 +198,15 @@ export async function present3(box,sub,mod,lesson,handlers,forceCard=false){
    }
    // Find the closest unoccupied vertical slot, trying both directions.
    const top=b,sign=y<h*.5?1:-1
-   for(let attempt=0;attempt<12;attempt++){
+   for(let attempt=0;!placement&&attempt<12;attempt++){
     const offset=Math.ceil(attempt/2)*(eh+4)*(attempt%2===0?-1:1)*sign
     b=clamp(top+offset,4,h-eh-4)
     if(!used.some(([l,t,r,s])=>l<a+ew+3&&r>a-3&&t<b+eh+2&&s>b-2))break
    }
-   if(o.guide&&o.guide.hidden===leader)o.guide.hidden=!leader
-   if(leader){
-    const dx=(o.userData.offset&&!slot?clamp(x,a+3,a+ew-3):a+(left?ew-2:2))-x,dy=b+eh/2-y
+   const pointed=ink||leader
+   if(o.guide&&o.guide.hidden===pointed)o.guide.hidden=!pointed
+   if(pointed){
+    const dx=(ink?clamp(x,a+eh*.42,a+ew-eh*.42):placement?placement.ex:o.userData.offset&&!slot?clamp(x,a+3,a+ew-3):a+(left?ew-2:2))-x,dy=(placement?placement.ey:b+eh/2)-y
     o.arm=[dx,dy]
     let ruler=o.guide;ruler.style.width=Math.hypot(dx,dy)+'px'
     ruler.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+Math.atan2(dy,dx)+'rad)'
@@ -180,7 +218,7 @@ export async function present3(box,sub,mod,lesson,handlers,forceCard=false){
  // For flat sections and deep specimens, rotating can change the projected
  // height by a factor of two. Keep a few silhouette samples within the stage
  // without changing the user's zoom factor or the current orbit centre.
- const adaptive=rotatable||section||hasFlow||mod.id==='lens'
+ const adaptive=rotatable||reading||labModel||section||hasFlow||mod.id==='lens'
  const clamp=(x,l,h)=>Math.min(h,Math.max(l,x))
  const probe=new T.Vector3(),mm=new T.Matrix4()
  let aspect=1,half=1,dimensions=''
@@ -190,6 +228,7 @@ export async function present3(box,sub,mod,lesson,handlers,forceCard=false){
   aspect=w/h
   let hh=half
   if(adaptive){
+   mask?.reset()
    camera.updateMatrixWorld();root.updateWorldMatrix(true,true)
    root.traverseVisible(o=>{
     if(!o.isMesh||o.isInstancedMesh||o.userData.noFit)return
@@ -199,6 +238,7 @@ export async function present3(box,sub,mod,lesson,handlers,forceCard=false){
     const stride=Math.max(1,Math.floor(a.count/648))
     for(let i=0;i<a.count;i+=stride){
      probe.fromBufferAttribute(a,i).applyMatrix4(mm)
+     if(mask)mask.vertex(probe.x,probe.y)
      hh=Math.max(hh,1.043*Math.abs(probe.x)/aspect,1.043*Math.abs(probe.y))
     }
    })
@@ -227,7 +267,7 @@ export async function present3(box,sub,mod,lesson,handlers,forceCard=false){
     if(api.tick){life+=dt;api.tick(life,dt)}
     if(adaptive&&(dirty||autoplay))fitProjection()
     renderer.render(scene,camera);inspector.draw()
-    if(dirty||autoplay||!adaptive)positionLabels()
+    if(dirty||autoplay||!adaptive||api.activePins)positionLabels()
     dirty=false;stamp=now
    }catch(e){console.error('三维场景更新失败',e);paused=true;failed();return}
   }
@@ -316,7 +356,7 @@ export async function present3(box,sub,mod,lesson,handlers,forceCard=false){
     const layers=box.querySelector('[data-ui="extra-0"]')
     if(layers)layers.hidden=true
    }
-   const caption=part.name+'　·　返回完整细胞'
+   const caption=part.name+'　·　'+(part.gallery?'返回完整模型':'返回完整细胞')
    if(inspection.textContent!==caption)inspection.textContent=caption
   }else if(focusPrevious){
    rotate(false)
@@ -330,7 +370,7 @@ export async function present3(box,sub,mod,lesson,handlers,forceCard=false){
   const thumb=box.parentElement?.querySelector('.atlasFigure[data-ui=inspect]')
   if(thumb){
    thumb.setAttribute('aria-pressed',String(requested))
-   thumb.setAttribute('aria-label',requested?'返回完整细胞':'单独观察'+part.name)
+   thumb.setAttribute('aria-label',requested?'返回完整模型':'单独观察'+part.name)
    thumb.title=thumb.getAttribute('aria-label')
   }
  }
@@ -410,7 +450,7 @@ export async function present3(box,sub,mod,lesson,handlers,forceCard=false){
   edit.dismiss();inspector.hideTip();rotate(false)
   down=e;drag=0;roll=null;swipe=tapSlop(e)
   press=hits(e)
-  if(press.tag)return
+  if(press.tag&&!mod.gallery&&!press.tag.userData.drag)return
   for(const {hit,data} of press.items){
    if(!data.drag)continue
    moving=data.drag(ray.ray,hit)
@@ -425,7 +465,7 @@ export async function present3(box,sub,mod,lesson,handlers,forceCard=false){
  function act(e,fn){
   const snapshot=edit.enabled?{...read()[0]}:null
   const result=fn()
-  if(snapshot&&!section)edit.flash(snapshot,e)
+  if(snapshot&&!section&&!mod.gallery)edit.flash(snapshot,e)
   refresh();return result
  }
  function pointerMove(e){
@@ -529,19 +569,16 @@ export async function present3(box,sub,mod,lesson,handlers,forceCard=false){
   rig.dispose();api?.dispose?.();labels.forEach(x=>{x.element.remove();x.guide?.remove()});can.remove();disposeGraph(root);actions.innerHTML=''
  }
  const pause=(v)=>{paused=v;if(v){edit.dismiss();inspector.hideTip();cancel();cancelAnimationFrame(pending);pending=0}else{stamp=0;resize();refresh()}}
- current={specimen:()=>api?.specimen?.(),dispose,update,command,refresh,pause,failed,resize,dismiss:()=>edit.dismiss()||inspector.clear(),get ready(){return live},get dynamic(){return !!api?.tick},info:()=>({rotatable,polar:ctl.getPolarAngle(),azimuth:ctl.getAzimuthalAngle(),zoom:camera.zoom,geometries:renderer.info.memory.geometries,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles})}
+ current={sequence:()=>api?.entries, specimen:()=>api?.specimen?.(),dispose,update,command,refresh,pause,failed,resize,dismiss:()=>edit.dismiss()||inspector.clear(),get ready(){return live},get dynamic(){return !!api?.tick},info:()=>({rotatable,polar:ctl.getPolarAngle(),azimuth:ctl.getAzimuthalAngle(),zoom:camera.zoom,geometries:renderer.info.memory.geometries,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles})}
  function reframe(){if(!live||dead)return;findFit();camera.updateProjectionMatrix();refresh()}
  const args={T,reframe,identify:inspector.identify,closeUp:()=>command('inspect'),seek:handlers.seek,finish:rig.finish,subject:sub,id:mod.id,m:mod,p:read()[0],base:lesson,load:asset,label,root,refresh,params,focus,explain,area,cue:(i)=>{const owner=box.closest('main')?.reader;if(owner)owner.cue(i);else params({line:i})}}
  try{
-  if(!forceCard&&!mod.reason&&!mod.unit&&mod.id!=='customAI')api=await create(args)
-  if((mod.reason||mod.unit)&&!dead&&!forceCard)api=await folio(args,exhibit)
-  if(!api&&!dead){api=await board(args);box.dataset.kind='card'}
+  if(mod.gallery)api=await gallery(args)
+  else if(!forceCard&&mod.id!=='customAI')api=await create(args)
+  if(!api&&!dead)throw Error('未载入场景 '+mod.id)
   if(dead||serial!==tag){api?.dispose?.();rig.dispose();disposeGraph(root);return}
   for(const [k,e] of Object.entries(events))can.addEventListener(k,e,k==='pointerdown'||k==='pointermove')
   ctl.addEventListener('change',refresh);ctl.addEventListener('start',()=>rotate(false))
-  if(teachingPin&&labels.some(o=>o.userData.offset)){
-   lead=true;box.classList.add('hasPointers')
-  }
   live=true;update();findFit();rig.configure();ro.observe(area)
   hint.textContent=api.hint||(rotatable?'点按模型调节 · 拖动旋转':edit.enabled?'点按模型调节参数':'')
   for(const o of labels)armTag(o)

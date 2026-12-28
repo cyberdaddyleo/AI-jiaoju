@@ -1,0 +1,4 @@
+ab10809d711fb58bd2fb48cff7887b0bcefd315e70a57af13f3f512511b0f0b3  AI-jiaoju-4.0-Teacher.zip
+0a494a90c5e93fa3553e582ff1271f909a942a3468c9a31d1ab46527f595b9c1  AI-jiaoju-4.0-Subjects.zip
+ec6c3dc357034bfce617447897b38fa87839dfabdfb19bdfab291d29692b3c44  AI-jiaoju-4.0-Source-Blender.zip
+786353518f046054ef60fcae830c8297a141d720f6ca4a28c772b896f6b57182  AI-jiaoju-4.0-Illustrations.zip

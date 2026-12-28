@@ -29,7 +29,84 @@ function bindActor(T,obj,id,name){
  return pose
 }
 export function speak(T,obj,area,m){
+ if(m.id==='shadowPlay'){
+  const silk=obj.getObjectByName('shadowPlay_cue1_scrim')
+  if(silk?.isMesh){
+   const g=silk.geometry,a=g.attributes.position,uv=[]
+   for(let i=0;i<a.count;i++)uv.push((a.getX(i)+3.08)/6.16,(a.getY(i)-1.278)/2.948)
+   g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+   const el=document.createElement('canvas');el.width=936;el.height=452
+   const ctx=el.getContext('2d'),lamp=ctx.createRadialGradient(420,234,14,466,234,537)
+   for(const [s,c]of [[0,'#fff7c9'],[.64,'#ffe4a0'],[.897,'#e4a759'],[1,'#b26b33']])lamp.addColorStop(s,c)
+   ctx.fillStyle=lamp;ctx.fillRect(0,0,936,452)
+   ctx.fillStyle='rgba(115,62,12,.068)'
+   for(let k=1;k<936;k+=3)ctx.fillRect(k,0,1,452)
+   for(let k=2;k<452;k+=3)ctx.fillRect(0,k,936,1)
+   const tex=new T.CanvasTexture(el);tex.colorSpace=T.SRGBColorSpace
+   silk.material=new T.MeshBasicMaterial({map:tex,toneMapped:false})
+  }
+ }
  const actors=['host','guest'].map(name=>bindActor(T,obj,m.id,name))
+ // Props return to their rest poses when playback ends or a new line is selected.
+ const tracks=[]
+ function track(name,animate){
+   const target=obj.getObjectByName(m.id+'_'+name)
+   if(!target)return
+   const a=target.position.clone(),r=target.quaternion.clone()
+   tracks.push((i,t,u,f)=>{target.position.copy(a);target.quaternion.copy(r);if(f)animate(target,i,t,u,f)})
+ }
+ if(m.id==='harbor')for(const [no,phase] of [[1,1.3],[3,0]])track('cue'+no+'_ferry',(o,i,t,u,f)=>{
+    o.position.y+=.028*f*Math.sin(t*2.71+phase);o.rotation.z+=.012*f*Math.sin(2.816*t+phase)
+ })
+ if(m.id==='bikeShop')track('cue0_front',(o,i,t,u,f)=>{if(i<=3)o.rotation.z-=2*Math.PI*ramp(u)})
+ if(m.id==='pottery')track('cue0_throw',(o,i,t,u)=>{if(i<4)o.rotation.y+=2*Math.PI*(i===2?3:1)*ramp(u)})
+ if(m.id==='rescue')track('cue0_turtle',(o,i,t,u,f)=>{
+   o.position.x+=.287*f*Math.sin(2*Math.PI*u);o.position.y+=.053*f*Math.cos(1.918*t)
+   o.rotation.y+=.211*f*Math.cos(Math.PI*2*u)
+ })
+ if(m.id==='cableCar')track('cue2_cabin',(o,i,t,u,f)=>{
+    if(i>1){const d=.632*Math.sin(u*Math.PI)**2*(i<4?1:-1);o.position.x+=d;o.position.y+=d*.11369}
+ })
+ if(m.id==='fairWheel'){
+  // Pendulum pivots stay plumb relative to gravity, not to the wheel.
+  const cars=Array.from({length:12},(_,j)=>obj.getObjectByName('fairWheel_cue5_car'+j))
+  const rim=obj.getObjectByName('fairWheel_cue0_rim')
+  if(rim&&cars.every(Boolean)){
+   let done=0,start=0,last=-1
+   tracks.push((i,t,u,f)=>{
+    if(i<0){last=-1;return}
+    if(last!==i){last=i;start=done}
+    done=start-ramp(u)*Math.PI/6
+    rim.rotation.z=done
+    for(const q of cars)q.rotation.z=-done
+   })
+  }
+ }
+ if(m.id==='tailorShop')track('cue5_drive',(o,i,t,u)=>{if(i!==3)o.rotation.x+=Math.PI*4*ramp(u)})
+ if(m.id==='dragonCrew'){
+  const beat=(i,u)=>Math.cos(2*Math.PI*(i<3?4:2)*u)-1
+  track('cue4_mallet',(o,i,t,u,f)=>o.rotation.z-=beat(i,u)*.193*f)
+  for(let j=0;j<4;j++)track('cue3_oar'+j,(o,i,t,u,f)=>o.rotation.z+=beat(i,Math.min(1,u+(i===0&&j===3?.113:0)))*.232*f)
+ }
+ if(m.id==='filmSet')track('cue2_rocket',(o,i,t,u,f)=>{
+    if(i<=3){const count=i<2?4:10,x=Math.floor(u*count)/count;o.position.y+=.654*x*f;o.position.x-=.374*x*f;o.rotation.z+=.295*x*f}
+ })
+ if(m.id==='hillTram')track('cue0_tram',(o,i,t,u,f)=>{o.position.x-=.874*Math.sin(Math.PI*u)**2})
+ if(m.id==='balloonTrip'){
+   track('cue0_airship',(o,i,t,u,f)=>{o.position.y+=.245*Math.sin(Math.PI*u)**2;o.rotation.z=.046*Math.sin(t*2.62)*f})
+   track('cue1_wind',(o,i,t,u,f)=>{o.rotation.y=.215*Math.sin(3.81*t)*f;o.rotation.z=.115*Math.sin(t*5)*f})
+ }
+ if(m.id==='chessCafe')track('cue2_pawn',(o,i,t,u)=>{if(i===2||i===5){o.position.x+=.566*ramp(1.64*u);o.position.y+=.161*Math.sin(Math.min(1,u*1.64)*Math.PI)**2}})
+ if(m.id==='shadowPlay')track('cue2_rabbit',(o,i,t,u,f)=>{
+   const move=i===5?ramp((u-.51)/.46):ramp(u)
+   if(i>2){
+    o.position.x+=2.23*Math.sin(move*Math.PI)**2
+    o.position.y+=.568*Math.sin(move*Math.PI)**2
+    o.rotation.z+=.233*f*Math.sin(2*move*Math.PI)
+   }
+ })
+ if(m.id==='weatherClub')track('cue1_cups',(o,i,t,u)=>{o.rotation.y+=Math.PI*4*ramp(u)})
+ const effects=(i,t,u,f)=>{for(const fn of tracks)fn(i,t,u,f)}
  const meter=m.dialog.voice.map(t=>t.level?atob(t.level):'')
  const main=area.closest('main'),calm=matchMedia('(prefers-reduced-motion:reduce)')
  let waiting=false
@@ -37,6 +114,7 @@ export function speak(T,obj,area,m){
  function tick(){
   const now=clock()
   if(!now){
+   if(waiting)effects(-1,0,0,0)
    if(waiting)for(const pose of actors)pose?.(0,0,0,0,0,0,0)
    waiting=false;return
   }
@@ -47,6 +125,7 @@ export function speak(T,obj,area,m){
   const sample=j=>(sequence.charCodeAt(j)||0)/255
   const lip=sample(n)*(1-part)+sample(n+1)*part
   const fade=ramp(t/.22)*ramp((seconds-t)/.29)
+  if(tracks.length)effects(i,t,Math.min(1,t/seconds),fade)
   const peak=Math.min(a.words?.[Math.min(2,a.words.length-1)]/1000||.47,seconds*.58)
   const accent=pulse(t,peak+.055,.21),point=pulse(t,peak,.374)
   const trailing=pulse(t,seconds-.512,.26)
@@ -62,6 +141,16 @@ export function speak(T,obj,area,m){
 // Names and times can be clues to a listening question. Keep contextual
 // signs on the model while hiding the clues, including on printed handouts.
 const practiceSigns={
+ fairWheel:[null,'WAIT TIME'],
+ appleFarm:['APPLES',null],
+ hillTram:['TRAM',null,'STATION'],
+ weatherClub:[null,'RAINFALL'],
+ chessCafe:[null,'TABLE'],
+ balloonTrip:['MEET HERE'],
+ harbor:['FERRY','FERRY','FERRY','TICKETS','DOCK'],
+ bikeShop:[null,'OPEN'],
+ climb:[null,'TIMES'],
+ cableCar:[null,'OPEN'], 
  teaOrder:['DRINKS','MENU'],
  train:['DEPARTURES'],
  airport:['GATES','FLIGHT INFORMATION'],

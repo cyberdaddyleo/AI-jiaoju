@@ -1,0 +1,6467 @@
+{
+ "edition/AnatomicalAtlas.blend": {
+  "v4_eyeGlobe · 眼球剖面 · 远近调节": {
+   "objects": 12,
+   "camera": "取景",
+   "faces": 76900,
+   "vertices": 84117,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_kidneyCut · 肾脏纵剖 · 尿液的去向": {
+   "objects": 8,
+   "camera": "取景.004",
+   "faces": 76879,
+   "vertices": 87240,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_kneeHinge · 膝关节 · 屈伸运动": {
+   "objects": 9,
+   "camera": "取景.007",
+   "faces": 26552,
+   "vertices": 29762,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_longBone · 长骨切面 · 骨的结构": {
+   "objects": 6,
+   "camera": "取景.006",
+   "faces": 89565,
+   "vertices": 92171,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_molarSection · 磨牙剖面 · 从牙冠到牙根": {
+   "objects": 7,
+   "camera": "取景.001",
+   "faces": 57175,
+   "vertices": 67665,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_sarcomereSlide · 肌节 · 肌丝滑行": {
+   "objects": 10,
+   "camera": "取景.005",
+   "faces": 100694,
+   "vertices": 115272,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_skinPlate · 皮肤剖面 · 排汗与散热": {
+   "objects": 10,
+   "camera": "取景.002",
+   "faces": 79627,
+   "vertices": 88350,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_vesselWalls · 血管剖面 · 静脉瓣": {
+   "objects": 9,
+   "camera": "取景.003",
+   "faces": 97684,
+   "vertices": 104164,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/AnimalAtlas.blend": {
+  "v4_bigCats · 从种到科 · 猫科的分类": {
+   "objects": 14,
+   "camera": "取景.009",
+   "faces": 74594,
+   "vertices": 87267,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_birdBreath · 鸟的呼吸 · 气囊与肺": {
+   "objects": 11,
+   "camera": "取景.008",
+   "faces": 67162,
+   "vertices": 85903,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_iceSwimmers · 企鹅和海豹 · 鳍状前肢与分": {
+   "objects": 12,
+   "camera": "取景.006",
+   "faces": 48145,
+   "vertices": 64439,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_medusaBell · 水母 · 辐射对称与搏动": {
+   "objects": 5,
+   "camera": "取景",
+   "faces": 66200,
+   "vertices": 73006,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_monarchCycle · 蝴蝶的完全变态 · 四个阶段": {
+   "objects": 7,
+   "camera": "取景.005",
+   "faces": 52124,
+   "vertices": 56853,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_queenColony · 蜜蜂社会 · 分工与协作": {
+   "objects": 8,
+   "camera": "取景.003",
+   "faces": 58833,
+   "vertices": 80580,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_reefPartners · 种间互利 · 小丑鱼和海葵": {
+   "objects": 9,
+   "camera": "取景.002",
+   "faces": 100770,
+   "vertices": 114983,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_tidalVertebrates · 鱼、两栖动物与爬行动物": {
+   "objects": 9,
+   "camera": "取景.001",
+   "faces": 56457,
+   "vertices": 68910,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_walkPairs · 瓢虫和跳蛛 · 逐对数足": {
+   "objects": 14,
+   "camera": "取景.004",
+   "faces": 37028,
+   "vertices": 47756,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_wingOrigin · 分类观察 · 蝙蝠的翼与鸟的": {
+   "objects": 6,
+   "camera": "取景.007",
+   "faces": 50956,
+   "vertices": 63667,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/ComparativeAnatomy.blend": {
+  "v4_brainLayers · 脑 · 大脑、小脑与脑干": {
+   "objects": 6,
+   "camera": "取景",
+   "faces": 106383,
+   "vertices": 112936,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_chestCage · 呼吸运动 · 胸廓与膈肌": {
+   "objects": 7,
+   "camera": "取景.006",
+   "faces": 57100,
+   "vertices": 64396,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_elbowPair · 屈肘伸肘 · 拮抗肌": {
+   "objects": 6,
+   "camera": "取景.008",
+   "faces": 19019,
+   "vertices": 20762,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_handBones · 手的骨骼 · 从腕骨到指骨": {
+   "objects": 16,
+   "camera": "取景.007",
+   "faces": 30616,
+   "vertices": 34129,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_hearingCells · 耳蜗放大 · 振动怎样转成信": {
+   "objects": 11,
+   "camera": "取景.002",
+   "faces": 106177,
+   "vertices": 124888,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_heartRooms · 心脏剖面 · 四腔与房室瓣": {
+   "objects": 15,
+   "camera": "取景.005",
+   "faces": 55494,
+   "vertices": 63565,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_pelvicSection · 卵巢、输卵管与子宫 · 剖面": {
+   "objects": 9,
+   "camera": "取景.003",
+   "faces": 69886,
+   "vertices": 77582,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_spineColumn · 脊柱 · 生理弯曲与椎间盘": {
+   "objects": 11,
+   "camera": "取景.009",
+   "faces": 31929,
+   "vertices": 37205,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_visualRelay · 视觉通路 · 两眼怎样传信": {
+   "objects": 9,
+   "camera": "取景.001",
+   "faces": 56406,
+   "vertices": 60713,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_waterSignal · 水分平衡 · 从下丘脑到肾脏": {
+   "objects": 18,
+   "camera": "取景.004",
+   "faces": 38669,
+   "vertices": 43034,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/CytologyTools.blend": {
+  "v4_cytology · 细胞模型零件": {
+   "objects": 10,
+   "camera": "取景",
+   "faces": 59690,
+   "vertices": 70120,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/EcologicalModels.blend": {
+  "v4_conePea · 松的球果与豌豆的荚果": {
+   "objects": 6,
+   "camera": "取景.004",
+   "faces": 68460,
+   "vertices": 82688,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_earthwormBody · 蚯蚓 · 体节与肌肉层": {
+   "objects": 7,
+   "camera": "取景.001",
+   "faces": 62412,
+   "vertices": 71439,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_forestLayers · 森林群落 · 空间分层与季相": {
+   "objects": 9,
+   "camera": "取景.005",
+   "faces": 68923,
+   "vertices": 93297,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_gardenSnail · 蜗牛 · 螺旋贝壳与腹足": {
+   "objects": 8,
+   "camera": "取景",
+   "faces": 91353,
+   "vertices": 96610,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_islandStrait · 陆桥与海峡 · 地理隔离": {
+   "objects": 15,
+   "camera": "取景.007",
+   "faces": 88564,
+   "vertices": 115753,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_newShoots · 新植株 · 匍匐茎与叶缘芽": {
+   "objects": 7,
+   "camera": "取景.003",
+   "faces": 77176,
+   "vertices": 88493,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_pondRoles · 池塘里的生产者、消费者与分解": {
+   "objects": 16,
+   "camera": "取景.006",
+   "faces": 161055,
+   "vertices": 190829,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_windSeeds · 果实和种子 · 三种传播结构": {
+   "objects": 6,
+   "camera": "取景.002",
+   "faces": 58677,
+   "vertices": 75669,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/EnergyAndWaves.blend": {
+  "v4_acDynamo · 交流发电机 · 线圈与滑环": {
+   "objects": 23,
+   "camera": "取景.002",
+   "faces": 28629,
+   "vertices": 35296,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_beltBench · 皮带传动 · 转速比": {
+   "objects": 17,
+   "camera": "取景",
+   "faces": 31881,
+   "vertices": 37452,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_damSection · 水电站 · 水头与功率": {
+   "objects": 25,
+   "camera": "取景.003",
+   "faces": 27029,
+   "vertices": 39331,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_echoSounder · 回声测深 · 海底剖面": {
+   "objects": 19,
+   "camera": "取景.007",
+   "faces": 24976,
+   "vertices": 33758,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_liftDynamometer · 电梯测力 · 超重与失重": {
+   "objects": 30,
+   "camera": "取景.005",
+   "faces": 29452,
+   "vertices": 39150,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_lightMix · 三色灯 · 色光的合成": {
+   "objects": 25,
+   "camera": "取景.004",
+   "faces": 40113,
+   "vertices": 50366,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_solarBench · 太阳电池 · 入射角与功率": {
+   "objects": 19,
+   "camera": "取景.001",
+   "faces": 27168,
+   "vertices": 33922,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_thermalStrip · 双金属片 · 热膨胀": {
+   "objects": 19,
+   "camera": "取景.006",
+   "faces": 24917,
+   "vertices": 31972,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/FineChemistry.blend": {
+  "v4_acidCurve · 强酸强碱滴定曲线": {
+   "objects": 34,
+   "camera": "取景.012",
+   "faces": 25844,
+   "vertices": 33604,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_alkenePair · 顺反异构 · 2-丁烯": {
+   "objects": 15,
+   "camera": "取景.007",
+   "faces": 11848,
+   "vertices": 15312,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_atomicOrbitals · 原子轨道 · 形状与取向": {
+   "objects": 6,
+   "camera": "取景.009",
+   "faces": 5805,
+   "vertices": 6595,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_buckminster · 富勒烯 C₆₀ · 笼形碳骨": {
+   "objects": 7,
+   "camera": "取景.005",
+   "faces": 29763,
+   "vertices": 35532,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_crystalSeed · 结晶 · 晶种与晶面": {
+   "objects": 23,
+   "camera": "取景.011",
+   "faces": 24234,
+   "vertices": 42170,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_cubicCell · 立方晶胞 · 切分与均摊": {
+   "objects": 7,
+   "camera": "取景.010",
+   "faces": 9022,
+   "vertices": 10536,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_daniellCell · 锌铜原电池 · 电子与离子": {
+   "objects": 43,
+   "camera": "取景",
+   "faces": 32714,
+   "vertices": 41035,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_iceHex · 冰晶 · 水分子的氢键网络": {
+   "objects": 10,
+   "camera": "取景.008",
+   "faces": 19728,
+   "vertices": 25776,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_leftRight · 手性中心 · 镜像与重合": {
+   "objects": 33,
+   "camera": "取景.006",
+   "faces": 9523,
+   "vertices": 11100,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_lightPath · 丁达尔效应 · 光路从哪里看": {
+   "objects": 31,
+   "camera": "取景.004",
+   "faces": 40271,
+   "vertices": 48642,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_paperBands · 纸色谱 · 色带的分离": {
+   "objects": 20,
+   "camera": "取景.001",
+   "faces": 18082,
+   "vertices": 24180,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_phaseTap · 分液漏斗 · 两种液体的分层": {
+   "objects": 26,
+   "camera": "取景.003",
+   "faces": 29806,
+   "vertices": 32642,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_sandFilter · 过滤 · 滤纸与滤液": {
+   "objects": 23,
+   "camera": "取景.002",
+   "faces": 36291,
+   "vertices": 46050,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_steelDrop · 钢铁的吸氧腐蚀 · 水滴剖面": {
+   "objects": 14,
+   "camera": "取景.013",
+   "faces": 31188,
+   "vertices": 39298,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/GeoSurvey.blend": {
+  "v4_basaltDike · 岩脉穿插与相对年代": {
+   "objects": 7,
+   "camera": "取景.007",
+   "faces": 84318,
+   "vertices": 97907,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_deepEarth · 地震波与地球内部": {
+   "objects": 8,
+   "camera": "取景",
+   "faces": 98185,
+   "vertices": 101489,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_foldArch · 褶皱 · 背斜与向斜": {
+   "objects": 9,
+   "camera": "取景.001",
+   "faces": 62435,
+   "vertices": 74030,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_montaneZones · 山地垂直自然带": {
+   "objects": 10,
+   "camera": "取景.010",
+   "faces": 64986,
+   "vertices": 92885,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_portLink · 集装箱港 · 海铁联运": {
+   "objects": 20,
+   "camera": "取景.008",
+   "faces": 41816,
+   "vertices": 58300,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_qanat · 绿洲引水 · 坎儿井": {
+   "objects": 12,
+   "camera": "取景.002",
+   "faces": 44872,
+   "vertices": 54403,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_riverStair · 河流下切与阶地": {
+   "objects": 13,
+   "camera": "取景.003",
+   "faces": 71511,
+   "vertices": 86926,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_stiltHouse · 干栏式民居与湿热环境": {
+   "objects": 12,
+   "camera": "取景.004",
+   "faces": 79128,
+   "vertices": 111579,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_stoneCase · 岩石标本 · 对比三大类岩石": {
+   "objects": 16,
+   "camera": "取景.006",
+   "faces": 82120,
+   "vertices": 88977,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_waterTable · 河水与地下水的补给": {
+   "objects": 13,
+   "camera": "取景.009",
+   "faces": 43131,
+   "vertices": 55237,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_weatherDeck · 气象观测场 · 风与降水": {
+   "objects": 15,
+   "camera": "取景.005",
+   "faces": 23132,
+   "vertices": 31787,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/KineticCurves.blend": {
+  "v4_dandelinPair · 丹德林双球 · 椭圆焦点": {
+   "objects": 28,
+   "camera": "取景.001",
+   "faces": 25297,
+   "vertices": 27452,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_hyperbolaTrack · 双曲线 · 两段距离的差": {
+   "objects": 26,
+   "camera": "取景",
+   "faces": 17346,
+   "vertices": 22755,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_inductionRow · 数学归纳法 · 倒下的第六块": {
+   "objects": 55,
+   "camera": "取景.006",
+   "faces": 44196,
+   "vertices": 54388,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_mirrorFlower · 双镜花盘 · 反射与旋转": {
+   "objects": 32,
+   "camera": "取景.004",
+   "faces": 43151,
+   "vertices": 48540,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_racingCurves · 直线与摆线 · 谁先到底": {
+   "objects": 21,
+   "camera": "取景.003",
+   "faces": 25735,
+   "vertices": 30378,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_spherePath · 球面航迹 · 大圆与纬线": {
+   "objects": 22,
+   "camera": "取景.005",
+   "faces": 52626,
+   "vertices": 57464,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_tangentWheels · 两圆的位置与公切线": {
+   "objects": 24,
+   "camera": "取景.002",
+   "faces": 16711,
+   "vertices": 22875,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/Landforms.blend": {
+  "v4_alluvialFan · 冲积扇 · 从扇顶到扇缘": {
+   "objects": 12,
+   "camera": "取景.004",
+   "faces": 44258,
+   "vertices": 55967,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_crescentDune · 新月形沙丘与盛行风": {
+   "objects": 8,
+   "camera": "取景.006",
+   "faces": 23539,
+   "vertices": 28777,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_deltaMouth · 入海口 · 三角洲与分汊": {
+   "objects": 11,
+   "camera": "取景.003",
+   "faces": 44449,
+   "vertices": 57023,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_glacierValley · 冰川侵蚀与 U 形谷": {
+   "objects": 9,
+   "camera": "取景",
+   "faces": 36065,
+   "vertices": 44992,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_karstCave · 喀斯特 · 从峰林到地下河": {
+   "objects": 11,
+   "camera": "取景.001",
+   "faces": 61989,
+   "vertices": 76086,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_riftValley · 地堑 · 拉张与断层位移": {
+   "objects": 12,
+   "camera": "取景.007",
+   "faces": 25784,
+   "vertices": 37175,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_seaArch · 海蚀拱桥与海蚀柱": {
+   "objects": 20,
+   "camera": "取景.005",
+   "faces": 45673,
+   "vertices": 54926,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_volcanoCut · 复合火山内部结构": {
+   "objects": 9,
+   "camera": "取景.002",
+   "faces": 28413,
+   "vertices": 37710,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/LivingSections.blend": {
+  "v4_alveoli · 肺泡与毛细血管网": {
+   "objects": 6,
+   "camera": "取景.004",
+   "faces": 44889,
+   "vertices": 49153,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_chloroplastCut · 叶绿体 · 类囊体与基粒": {
+   "objects": 7,
+   "camera": "取景.001",
+   "faces": 39288,
+   "vertices": 45084,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_innerEar · 耳的结构 · 从振动到听觉": {
+   "objects": 7,
+   "camera": "取景.007",
+   "faces": 15617,
+   "vertices": 16797,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_leafSection · 叶片横切 · 组织与气孔": {
+   "objects": 6,
+   "camera": "取景.002",
+   "faces": 59816,
+   "vertices": 69088,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_mitoCut · 线粒体 · 膜与嵴": {
+   "objects": 6,
+   "camera": "取景",
+   "faces": 39356,
+   "vertices": 44180,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_stemBundle · 木质茎 · 年轮与运输": {
+   "objects": 5,
+   "camera": "取景.003",
+   "faces": 40314,
+   "vertices": 52156,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_synapticGap · 突触 · 信息传递": {
+   "objects": 5,
+   "camera": "取景.005",
+   "faces": 22916,
+   "vertices": 25727,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_villus · 小肠绒毛 · 两条吸收通路": {
+   "objects": 5,
+   "camera": "取景.006",
+   "faces": 49638,
+   "vertices": 65415,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/MaterialsLab.blend": {
+  "v4_alloyCell · 合金的微观结构 · 置换与间": {
+   "objects": 10,
+   "camera": "取景.015",
+   "faces": 18192,
+   "vertices": 19536,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_alloyRack · 金属与合金 · 齿轮、钢梁和": {
+   "objects": 14,
+   "camera": "取景.003",
+   "faces": 31903,
+   "vertices": 39144,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_bondGallery · 离子键与共价键": {
+   "objects": 10,
+   "camera": "取景",
+   "faces": 17376,
+   "vertices": 19854,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_buretteScale · 滴定管 · 初读数和终读数": {
+   "objects": 30,
+   "camera": "取景.012",
+   "faces": 20353,
+   "vertices": 27547,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_cyclicHexoses · 单糖 · 葡萄糖与果糖的环": {
+   "objects": 7,
+   "camera": "取景.008",
+   "faces": 6084,
+   "vertices": 6828,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_cylinderEye · 量筒 · 凹液面与视差": {
+   "objects": 20,
+   "camera": "取景.011",
+   "faces": 13146,
+   "vertices": 16897,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_dispersionPair · 氩原子 · 瞬时偶极与色散力": {
+   "objects": 7,
+   "camera": "取景.002",
+   "faces": 20666,
+   "vertices": 24684,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_emberPair · 空气与氧气中的燃烧": {
+   "objects": 29,
+   "camera": "取景.010",
+   "faces": 36822,
+   "vertices": 41394,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_fiberCable · 石英光纤 · 纤芯与包层": {
+   "objects": 14,
+   "camera": "取景.005",
+   "faces": 20370,
+   "vertices": 23749,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_glassCloth · 玻璃钢 · 纤维与树脂": {
+   "objects": 9,
+   "camera": "取景.006",
+   "faces": 67216,
+   "vertices": 74444,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_hexoseBridge · 二糖 · 氧桥与环的大小": {
+   "objects": 7,
+   "camera": "取景.007",
+   "faces": 11692,
+   "vertices": 13152,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_isotopeArc · 同位素分离 · 质谱仪的偏转": {
+   "objects": 21,
+   "camera": "取景.019",
+   "faces": 31074,
+   "vertices": 36050,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_micelleCut · 胶束剖面 · 亲水端与疏水端": {
+   "objects": 6,
+   "camera": "取景.016",
+   "faces": 55392,
+   "vertices": 63200,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_poreAdsorb · 活性炭 · 孔隙与吸附": {
+   "objects": 42,
+   "camera": "取景.018",
+   "faces": 25004,
+   "vertices": 30142,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_rubberNetwork · 橡胶 · 交联与拉伸": {
+   "objects": 12,
+   "camera": "取景.017",
+   "faces": 33508,
+   "vertices": 37997,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_saltLamp · 溶液导电性 · 自由移动的离": {
+   "objects": 23,
+   "camera": "取景.013",
+   "faces": 26061,
+   "vertices": 30483,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_silicaCorner · 二氧化硅 · 共用顶点的四面": {
+   "objects": 26,
+   "camera": "取景.014",
+   "faces": 12168,
+   "vertices": 15540,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_sulfurValence · 含硫物质 · 结构与化合价": {
+   "objects": 13,
+   "camera": "取景.009",
+   "faces": 9730,
+   "vertices": 12931,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_waferDie · 硅晶圆 · 从裸片到封装": {
+   "objects": 14,
+   "camera": "取景.004",
+   "faces": 51294,
+   "vertices": 66288,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_waterBridge · 氢键 · 两个水分子": {
+   "objects": 8,
+   "camera": "取景.001",
+   "faces": 6353,
+   "vertices": 7196,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/MathematicalMachines.blend": {
+  "v4_cavalieri · 祖暅原理 · 等高截面与体积": {
+   "objects": 10,
+   "camera": "取景.005",
+   "faces": 31194,
+   "vertices": 34734,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_circleComb · 圆的面积 · 扇形割补": {
+   "objects": 23,
+   "camera": "取景.001",
+   "faces": 18259,
+   "vertices": 24052,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_cubeNets · 正方体的 11 种展开图": {
+   "objects": 18,
+   "camera": "取景.007",
+   "faces": 17508,
+   "vertices": 21888,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_mobiusWalk · 莫比乌斯带 · 一只蚂蚁的两": {
+   "objects": 5,
+   "camera": "取景.006",
+   "faces": 18672,
+   "vertices": 23026,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_parabolaMirror · 抛物面反射 · 焦点与平行线": {
+   "objects": 10,
+   "camera": "取景.010",
+   "faces": 24161,
+   "vertices": 27370,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_pascalPlate · 杨辉三角 · 系数的递推": {
+   "objects": 97,
+   "camera": "取景.008",
+   "faces": 41779,
+   "vertices": 50452,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_rollingWheel · 圆滚一周 · 轮缘点的摆线": {
+   "objects": 15,
+   "camera": "取景.003",
+   "faces": 20363,
+   "vertices": 25716,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_ruledTower · 直线织出的双曲面": {
+   "objects": 9,
+   "camera": "取景.004",
+   "faces": 38838,
+   "vertices": 47734,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_sierpinskiSolid · 四面体分形 · 相似与体积": {
+   "objects": 8,
+   "camera": "取景.009",
+   "faces": 928,
+   "vertices": 2880,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_squareProof · 勾股定理 · 四块三角形的拼": {
+   "objects": 11,
+   "camera": "取景.002",
+   "faces": 12114,
+   "vertices": 17940,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_trammel · 椭圆规 · 两个滑块的轨迹": {
+   "objects": 21,
+   "camera": "取景",
+   "faces": 15240,
+   "vertices": 20581,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_triangleCenters · 三角形四心 · 动态作图仪": {
+   "objects": 24,
+   "camera": "取景.011",
+   "faces": 10178,
+   "vertices": 13696,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/Mechanisms.blend": {
+  "v4_fourStroke · 四冲程汽油机 · 透明剖面": {
+   "objects": 25,
+   "camera": "取景.002",
+   "faces": 35906,
+   "vertices": 42217,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_gearTrain · 齿轮传动 · 转向与转速比": {
+   "objects": 18,
+   "camera": "取景",
+   "faces": 31534,
+   "vertices": 36994,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_hydraulicPress · 液压举升 · 力和距离": {
+   "objects": 18,
+   "camera": "取景.001",
+   "faces": 27664,
+   "vertices": 33379,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_periscopeRay · 潜望镜 · 两次反射": {
+   "objects": 25,
+   "camera": "取景.004",
+   "faces": 18653,
+   "vertices": 23722,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_relayCut · 电磁继电器 · 小电流控灯": {
+   "objects": 29,
+   "camera": "取景.003",
+   "faces": 26270,
+   "vertices": 29838,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_speakerMotion · 动圈扬声器 · 从电到声": {
+   "objects": 13,
+   "camera": "取景.005",
+   "faces": 25157,
+   "vertices": 27619,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_vernierGauge · 游标卡尺 · 读数与对齐": {
+   "objects": 12,
+   "camera": "取景.006",
+   "faces": 17367,
+   "vertices": 24604,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_windRotor · 风力发电 · 扫风面积与功率": {
+   "objects": 16,
+   "camera": "取景.007",
+   "faces": 49069,
+   "vertices": 53421,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/MicroscopicLife.blend": {
+  "v4_airwayCilia · 气管内壁 · 纤毛协作": {
+   "objects": 8,
+   "camera": "取景.007",
+   "faces": 77835,
+   "vertices": 90677,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_bloodFilm · 血液成分 · 形态对照": {
+   "objects": 6,
+   "camera": "取景.006",
+   "faces": 42067,
+   "vertices": 48172,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_cellFamilies · 酵母菌与细菌 · 细胞核辨认": {
+   "objects": 11,
+   "camera": "取景.004",
+   "faces": 44425,
+   "vertices": 48019,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_ciliateBody · 草履虫 · 纤毛与伸缩泡": {
+   "objects": 22,
+   "camera": "取景",
+   "faces": 64536,
+   "vertices": 76030,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_forestFungi · 蘑菇 · 子实体与菌丝体": {
+   "objects": 10,
+   "camera": "取景.008",
+   "faces": 118400,
+   "vertices": 137816,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_membraneRoute · 细胞膜 · 三种运输方式": {
+   "objects": 23,
+   "camera": "取景.001",
+   "faces": 85125,
+   "vertices": 98581,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_neuronTree · 神经元 · 树突、轴突和髓鞘": {
+   "objects": 11,
+   "camera": "取景.005",
+   "faces": 54243,
+   "vertices": 65642,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_nuclearWindow · 细胞核 · 双膜、核孔与核仁": {
+   "objects": 59,
+   "camera": "取景.002",
+   "faces": 130388,
+   "vertices": 146512,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_shoreDuo · 大型褐藻与睡莲 · 水中形态": {
+   "objects": 8,
+   "camera": "取景.009",
+   "faces": 91086,
+   "vertices": 107918,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_vesicleTraffic · 分泌蛋白 · 囊泡的旅程": {
+   "objects": 18,
+   "camera": "取景.003",
+   "faces": 110201,
+   "vertices": 126744,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/MolecularStudies.blend": {
+  "v4_benzeneRing · 苯环 · 共平面与离域 π ": {
+   "objects": 6,
+   "camera": "取景.005",
+   "faces": 11160,
+   "vertices": 12672,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_diamondWeb · 金刚石 · 四面体碳骨架": {
+   "objects": 7,
+   "camera": "取景.001",
+   "faces": 11955,
+   "vertices": 14378,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_distillation · 蒸馏 · 从盐水中分离水": {
+   "objects": 31,
+   "camera": "取景.007",
+   "faces": 31225,
+   "vertices": 34784,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_graphiteStack · 石墨 · 层内连接与层间滑动": {
+   "objects": 8,
+   "camera": "取景.002",
+   "faces": 25554,
+   "vertices": 37132,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_hydrationShell · 离子水合 · 水分子取向": {
+   "objects": 5,
+   "camera": "取景.006",
+   "faces": 9636,
+   "vertices": 12276,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_isomerPair · 乙醇与二甲醚 · 同分异构": {
+   "objects": 14,
+   "camera": "取景.004",
+   "faces": 14825,
+   "vertices": 18341,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_molecularShape · 分子空间构型与键角": {
+   "objects": 8,
+   "camera": "取景.003",
+   "faces": 6083,
+   "vertices": 6878,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_saltCell · 氯化钠晶胞 · 配位数与均摊": {
+   "objects": 6,
+   "camera": "取景",
+   "faces": 16500,
+   "vertices": 18990,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/NumberAndChance.blend": {
+  "v4_chanceDrum · 两次取球 · 条件概率": {
+   "objects": 24,
+   "camera": "取景.006",
+   "faces": 46602,
+   "vertices": 53042,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_countingFrame · 六档算盘 · 进位与退位": {
+   "objects": 74,
+   "camera": "取景",
+   "faces": 41554,
+   "vertices": 45864,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_euclidTile · 辗转相除 · 铺满矩形": {
+   "objects": 21,
+   "camera": "取景.001",
+   "faces": 7345,
+   "vertices": 12356,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_fibonacciTrace · 斐波那契数列 · 弧线接力": {
+   "objects": 53,
+   "camera": "取景.003",
+   "faces": 22069,
+   "vertices": 29275,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_fractionDial · 异分母相加 · 分数拼盘": {
+   "objects": 18,
+   "camera": "取景.002",
+   "faces": 17522,
+   "vertices": 22540,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_hanoiBench · 汉诺塔 · 四层递归": {
+   "objects": 39,
+   "camera": "取景.007",
+   "faces": 21662,
+   "vertices": 23915,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_logRule · 对数计算尺 · 加法怎样变乘": {
+   "objects": 20,
+   "camera": "取景.004",
+   "faces": 26749,
+   "vertices": 37898,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_scatterBalls · 投点估算圆周率": {
+   "objects": 18,
+   "camera": "取景.005",
+   "faces": 64146,
+   "vertices": 57260,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/OrganicCases.blend": {
+  "v4_alcohols · 一元醇与多元醇 · 数羟基": {
+   "objects": 5,
+   "camera": "取景.009",
+   "faces": 5504,
+   "vertices": 6070,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_carbonBranches · 碳链与支链 · 寻找主链": {
+   "objects": 5,
+   "camera": "取景.002",
+   "faces": 8432,
+   "vertices": 9330,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_carbonyl · 醛与酮 · 羰基的两端": {
+   "objects": 5,
+   "camera": "取景.004",
+   "faces": 6592,
+   "vertices": 7270,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_chainBonds · 碳碳键 · 单键、双键与三键": {
+   "objects": 5,
+   "camera": "取景",
+   "faces": 4624,
+   "vertices": 5118,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_esterCount · 甘油与三酯 · 追踪连接点": {
+   "objects": 5,
+   "camera": "取景.006",
+   "faces": 9168,
+   "vertices": 10080,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_esterSeries · 醇、酸和酯 · 含氧官能团": {
+   "objects": 5,
+   "camera": "取景.001",
+   "faces": 5504,
+   "vertices": 6070,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_glycineForms · 甘氨酸 · 得失质子": {
+   "objects": 5,
+   "camera": "取景.005",
+   "faces": 6960,
+   "vertices": 7645,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_monomerChoice · 从单体到链段 · 识别支链": {
+   "objects": 5,
+   "camera": "取景.007",
+   "faces": 5712,
+   "vertices": 6318,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_phenolChoice · 酚与醇 · 羟基连在哪里": {
+   "objects": 5,
+   "camera": "取景.003",
+   "faces": 9772,
+   "vertices": 10666,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_sixRing · 六个碳 · 开链、环与平面": {
+   "objects": 5,
+   "camera": "取景.008",
+   "faces": 12240,
+   "vertices": 13542,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/PlantAtlas.blend": {
+  "v4_butterflyBody · 蝶的外形 · 头、胸、腹与翅": {
+   "objects": 10,
+   "camera": "取景.007",
+   "faces": 90932,
+   "vertices": 108956,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_drupeLayers · 桃的果实 · 果皮与种子": {
+   "objects": 6,
+   "camera": "取景.002",
+   "faces": 60758,
+   "vertices": 68063,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_fernStudy · 蕨类植物 · 翻看叶背": {
+   "objects": 7,
+   "camera": "取景.003",
+   "faces": 67198,
+   "vertices": 79350,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_leafMimics · 叶的变态 · 刺、卷须与捕虫": {
+   "objects": 7,
+   "camera": "取景.005",
+   "faces": 97352,
+   "vertices": 120577,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_mossBed · 苔藓 · 孢蒴与假根": {
+   "objects": 7,
+   "camera": "取景.004",
+   "faces": 68761,
+   "vertices": 81276,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_rootApex · 根尖纵剖 · 生长与吸收": {
+   "objects": 6,
+   "camera": "取景",
+   "faces": 62061,
+   "vertices": 70508,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_seedDuo · 菜豆与玉米 · 贮藏营养": {
+   "objects": 8,
+   "camera": "取景.001",
+   "faces": 30073,
+   "vertices": 34361,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_stemDuo · 草本茎 · 维管束的两种排列": {
+   "objects": 6,
+   "camera": "取景.006",
+   "faces": 74124,
+   "vertices": 90591,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/PrecisionInstruments.blend": {
+  "v4_alpinePressure · 雪板 · 压力与压强": {
+   "objects": 22,
+   "camera": "取景.004",
+   "faces": 26160,
+   "vertices": 34150,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_crystalHeat · 云母与玻璃 · 导热方向": {
+   "objects": 30,
+   "camera": "取景.009",
+   "faces": 34829,
+   "vertices": 40446,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_noiseGate · 交通噪声 · 隔声屏障": {
+   "objects": 20,
+   "camera": "取景.005",
+   "faces": 35732,
+   "vertices": 45788,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_perceivedColor · 色光下的物体": {
+   "objects": 23,
+   "camera": "取景.006",
+   "faces": 32988,
+   "vertices": 37165,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_riderScale · 托盘天平 · 砝码与游码": {
+   "objects": 35,
+   "camera": "取景.002",
+   "faces": 33284,
+   "vertices": 43180,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_scaleReader · 刻度尺 · 两端估读": {
+   "objects": 22,
+   "camera": "取景",
+   "faces": 18486,
+   "vertices": 26130,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_spectrograph · 星系光谱 · 红移与蓝移": {
+   "objects": 21,
+   "camera": "取景.010",
+   "faces": 48371,
+   "vertices": 62231,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_stopwatchBench · 秒表与累积计时": {
+   "objects": 22,
+   "camera": "取景.001",
+   "faces": 36176,
+   "vertices": 51707,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_trainPair · 两车相遇 · 参照物": {
+   "objects": 24,
+   "camera": "取景.003",
+   "faces": 59974,
+   "vertices": 79612,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_wattHour · 电能表 · 功率与用电量": {
+   "objects": 30,
+   "camera": "取景.007",
+   "faces": 27039,
+   "vertices": 32423,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_waveTank · 水波槽 · 单缝衍射": {
+   "objects": 21,
+   "camera": "取景.008",
+   "faces": 33550,
+   "vertices": 42579,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/PrecisionPhysics.blend": {
+  "v4_bellVacuum · 真空罩 · 声音的传播": {
+   "objects": 31,
+   "camera": "取景.004",
+   "faces": 40083,
+   "vertices": 47221,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_cargoShip · 货轮吃水 · 载重与浮力": {
+   "objects": 23,
+   "camera": "取景.003",
+   "faces": 26074,
+   "vertices": 37606,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_compoundScope · 显微镜 · 倍率与视野": {
+   "objects": 37,
+   "camera": "取景",
+   "faces": 43636,
+   "vertices": 55330,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_forkSympathy · 音叉共振 · 隔空传振": {
+   "objects": 18,
+   "camera": "取景.006",
+   "faces": 21644,
+   "vertices": 26828,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_lunarScope · 天文望远镜 · 会聚与放大": {
+   "objects": 25,
+   "camera": "取景.001",
+   "faces": 25207,
+   "vertices": 31869,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_newtonCradle · 牛顿摆 · 动量与能量": {
+   "objects": 24,
+   "camera": "取景.005",
+   "faces": 46043,
+   "vertices": 51035,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_pressureJar · U 形压强计 · 液柱差": {
+   "objects": 26,
+   "camera": "取景.002",
+   "faces": 26696,
+   "vertices": 31913,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_screwGauge · 螺旋测微器 · 两尺合读": {
+   "objects": 24,
+   "camera": "取景.007",
+   "faces": 29058,
+   "vertices": 37970,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/RegionalGallery.blend": {
+  "v4_atoll · 海岛演化 · 岸礁、堡礁和环": {
+   "objects": 15,
+   "camera": "取景.003",
+   "faces": 93827,
+   "vertices": 114463,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_loessGully · 黄土高原 · 沟壑与淤地坝": {
+   "objects": 10,
+   "camera": "取景",
+   "faces": 46806,
+   "vertices": 60983,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_lunarClock · 月相仪 · 地球上看到的月亮": {
+   "objects": 12,
+   "camera": "取景.004",
+   "faces": 56556,
+   "vertices": 64647,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_mangroveTide · 红树林海岸 · 潮滩与支柱根": {
+   "objects": 8,
+   "camera": "取景.005",
+   "faces": 93572,
+   "vertices": 114506,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_mountainRail · 峡谷铁路 · 架桥与穿隧": {
+   "objects": 11,
+   "camera": "取景.006",
+   "faces": 105435,
+   "vertices": 146807,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_oceanFloor · 海底地形 · 从大陆架到海沟": {
+   "objects": 15,
+   "camera": "取景.007",
+   "faces": 51574,
+   "vertices": 72781,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_raisedBed · 黄河下游 · 地上河的形成": {
+   "objects": 9,
+   "camera": "取景.001",
+   "faces": 68310,
+   "vertices": 97640,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_riceSteps · 山地梯田 · 森林、村寨与水": {
+   "objects": 12,
+   "camera": "取景.002",
+   "faces": 92067,
+   "vertices": 142695,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/SpatialInstruments.blend": {
+  "v4_beamPlane · 直线与平面 · 寻找公共点": {
+   "objects": 19,
+   "camera": "取景.003",
+   "faces": 12055,
+   "vertices": 16155,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_boxSphere · 长方体外接球 · 直径在哪里": {
+   "objects": 12,
+   "camera": "取景.011",
+   "faces": 12634,
+   "vertices": 14368,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_coneRatio · 平行截锥 · 长度、面积和体": {
+   "objects": 21,
+   "camera": "取景.013",
+   "faces": 15124,
+   "vertices": 18172,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_coneSheet · 圆锥表面积 · 弧线怎样合拢": {
+   "objects": 15,
+   "camera": "取景.001",
+   "faces": 13628,
+   "vertices": 16758,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_cylinderRoute · 圆柱上的最短路线 · 剪开验": {
+   "objects": 14,
+   "camera": "取景",
+   "faces": 15159,
+   "vertices": 17725,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_dihedralDial · 二面角 · 铰链与平面角": {
+   "objects": 21,
+   "camera": "取景.007",
+   "faces": 19783,
+   "vertices": 25124,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_footVector · 点到平面距离 · 法向投影": {
+   "objects": 16,
+   "camera": "取景.004",
+   "faces": 5772,
+   "vertices": 7353,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_normalCompass · 线面垂直 · 两条直线够吗": {
+   "objects": 18,
+   "camera": "取景.006",
+   "faces": 12113,
+   "vertices": 14872,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_parallelLift · 面面平行 · 升降检验台": {
+   "objects": 26,
+   "camera": "取景.008",
+   "faces": 12120,
+   "vertices": 15912,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_prismMorph · 从棱柱到棱锥 · 让上底收缩": {
+   "objects": 16,
+   "camera": "取景.012",
+   "faces": 9793,
+   "vertices": 13052,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_projectionAngle · 线面角 · 正射影量角器": {
+   "objects": 21,
+   "camera": "取景.005",
+   "faces": 18199,
+   "vertices": 23542,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_projectionBox · 三视图 · 搭一搭再投影": {
+   "objects": 91,
+   "camera": "取景.002",
+   "faces": 19640,
+   "vertices": 24856,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_skewStick · 异面直线 · 平移求角": {
+   "objects": 16,
+   "camera": "取景.009",
+   "faces": 13947,
+   "vertices": 18122,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_tetraBase · 三棱锥 · 换个底面再求高": {
+   "objects": 23,
+   "camera": "取景.010",
+   "faces": 8000,
+   "vertices": 9840,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/SpatialReasoning.blend": {
+  "v4_archimedesSet · 等径等高 · 锥、球、柱的容": {
+   "objects": 22,
+   "camera": "取景.004",
+   "faces": 24073,
+   "vertices": 26752,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_conicBench · 双圆锥切片 · 圆锥曲线": {
+   "objects": 12,
+   "camera": "取景.005",
+   "faces": 10005,
+   "vertices": 11894,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_cubeSlice · 正方体截面 · 从三角形到六": {
+   "objects": 11,
+   "camera": "取景",
+   "faces": 8758,
+   "vertices": 11060,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_cylinderNet · 圆柱展开 · 从曲面到矩形": {
+   "objects": 14,
+   "camera": "取景.002",
+   "faces": 18993,
+   "vertices": 24176,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_galtonBoard · 高尔顿板 · 小球与二项分布": {
+   "objects": 60,
+   "camera": "取景.007",
+   "faces": 38914,
+   "vertices": 47206,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_platonicDual · 五种正多面体与对偶": {
+   "objects": 7,
+   "camera": "取景.006",
+   "faces": 14108,
+   "vertices": 18312,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_pyramidDivide · 正方体三等分 · 棱锥体积": {
+   "objects": 6,
+   "camera": "取景.003",
+   "faces": 5034,
+   "vertices": 8916,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_sphereSection · 球的截面 · 半径与距离": {
+   "objects": 12,
+   "camera": "取景.001",
+   "faces": 12898,
+   "vertices": 18098,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "edition/TerrestrialAtlas.blend": {
+  "v4_backRadiation · 地面辐射与大气保温": {
+   "objects": 10,
+   "camera": "取景.003",
+   "faces": 21629,
+   "vertices": 30714,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_coldPool · 山谷逆温 · 冷空气与扩散": {
+   "objects": 16,
+   "camera": "取景.004",
+   "faces": 38551,
+   "vertices": 51276,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_dryCoast · 干旱海岸 · 能源与淡水": {
+   "objects": 18,
+   "camera": "取景.015",
+   "faces": 56699,
+   "vertices": 76543,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_floodExposure · 洪水风险 · 水位与居民点": {
+   "objects": 34,
+   "camera": "取景.007",
+   "faces": 48772,
+   "vertices": 65692,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_freightModes · 空运、公路与水运 · 到达时": {
+   "objects": 22,
+   "camera": "取景.018",
+   "faces": 38704,
+   "vertices": 52514,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_gardenGate · 旱区果园 · 引水灌溉": {
+   "objects": 35,
+   "camera": "取景.017",
+   "faces": 61358,
+   "vertices": 81130,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_greatRiver · 长江 · 峡谷、湖群与航运": {
+   "objects": 18,
+   "camera": "取景.010",
+   "faces": 57890,
+   "vertices": 77052,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_habitatBands · 植被分异 · 热量、水分和海": {
+   "objects": 15,
+   "camera": "取景.008",
+   "faces": 50374,
+   "vertices": 71342,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_lakeBalance · 湖泊调蓄 · 入流与出流": {
+   "objects": 19,
+   "camera": "取景.006",
+   "faces": 58027,
+   "vertices": 74774,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_landCover · 耕地、林地与草地 · 因地制": {
+   "objects": 17,
+   "camera": "取景.012",
+   "faces": 56034,
+   "vertices": 76724,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_loessCourt · 靠崖窑洞 · 走进黄土院落": {
+   "objects": 22,
+   "camera": "取景.011",
+   "faces": 59536,
+   "vertices": 77667,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_northFarms · 西欧牧场与北亚林区 · 同季": {
+   "objects": 13,
+   "camera": "取景.014",
+   "faces": 44548,
+   "vertices": 58972,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_plateauYaks · 青藏高原 · 从雪山到河谷": {
+   "objects": 8,
+   "camera": "取景.013",
+   "faces": 41204,
+   "vertices": 53604,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_polarBench · 自转方向 · 两个半球的水平": {
+   "objects": 26,
+   "camera": "取景.001",
+   "faces": 41168,
+   "vertices": 45951,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_riverSources · 河流补给 · 雨水、季节融雪": {
+   "objects": 19,
+   "camera": "取景.005",
+   "faces": 38640,
+   "vertices": 48706,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_routeCost · 公路选线 · 架桥还是绕行": {
+   "objects": 24,
+   "camera": "取景.021",
+   "faces": 48478,
+   "vertices": 63363,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_savannaRains · 雨林与草原 · 干湿季": {
+   "objects": 15,
+   "camera": "取景.016",
+   "faces": 74979,
+   "vertices": 97499,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_shoalMesh · 渔网选择性 · 哪些鱼能通过": {
+   "objects": 29,
+   "camera": "取景.020",
+   "faces": 43695,
+   "vertices": 55548,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_solarWeather · 太阳活动 · 从日珥到极光": {
+   "objects": 10,
+   "camera": "取景",
+   "faces": 73434,
+   "vertices": 80131,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_supplyLinks · 跨区域调配 · 水、气与电": {
+   "objects": 19,
+   "camera": "取景.019",
+   "faces": 52836,
+   "vertices": 75685,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_surveyOrbit · 遥感、卫星定位与空间分析": {
+   "objects": 24,
+   "camera": "取景.002",
+   "faces": 35372,
+   "vertices": 48490,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "v4_yellowRiver · 黄河 · 水沙从哪里来": {
+   "objects": 14,
+   "camera": "取景.009",
+   "faces": 38399,
+   "vertices": 52879,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "art/ClassroomGallery.blend": {
+  "化学": {
+   "objects": 5,
+   "camera": "正交机位 · 化学",
+   "faces": 21536,
+   "vertices": 22038,
+   "size": [
+    924,
+    788
+   ]
+  },
+  "地理": {
+   "objects": 6,
+   "camera": "正交机位 · 地理",
+   "faces": 309622,
+   "vertices": 311612,
+   "size": [
+    924,
+    899
+   ]
+  },
+  "数学": {
+   "objects": 7,
+   "camera": "正交机位 · 数学",
+   "faces": 14643,
+   "vertices": 15727,
+   "size": [
+    924,
+    624
+   ]
+  },
+  "物理": {
+   "objects": 10,
+   "camera": "正交机位 · 物理",
+   "faces": 28700,
+   "vertices": 30406,
+   "size": [
+    924,
+    665
+   ]
+  },
+  "生物": {
+   "objects": 5,
+   "camera": "正交机位 · 生物",
+   "faces": 53732,
+   "vertices": 52776,
+   "size": [
+    870,
+    924
+   ]
+  },
+  "英语": {
+   "objects": 5,
+   "camera": "正交机位 · 英语",
+   "faces": 54138,
+   "vertices": 54914,
+   "size": [
+    873,
+    924
+   ]
+  },
+  "语文": {
+   "objects": 5,
+   "camera": "正交机位 · 语文",
+   "faces": 35343,
+   "vertices": 44318,
+   "size": [
+    924,
+    912
+   ]
+  }
+ },
+ "human/ReadingWorlds.blend": {
+  "01 · 江雪": {
+   "objects": 7,
+   "camera": "机位 · 江雪",
+   "faces": 30547,
+   "vertices": 40960,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "02 · 登鹳雀楼": {
+   "objects": 11,
+   "camera": "机位 · 登鹳雀楼",
+   "faces": 47729,
+   "vertices": 67055,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "03 · 山行": {
+   "objects": 6,
+   "camera": "机位 · 山行",
+   "faces": 97455,
+   "vertices": 127697,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "04 · 枫桥夜泊": {
+   "objects": 9,
+   "camera": "机位 · 枫桥夜泊",
+   "faces": 71613,
+   "vertices": 98362,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "05 · 鸟鸣涧": {
+   "objects": 6,
+   "camera": "机位 · 鸟鸣涧",
+   "faces": 36577,
+   "vertices": 47823,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "06 · 陋室铭": {
+   "objects": 6,
+   "camera": "机位 · 陋室铭",
+   "faces": 34960,
+   "vertices": 49300,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "07 · 桃花源记": {
+   "objects": 7,
+   "camera": "机位 · 桃花源记",
+   "faces": 136071,
+   "vertices": 178155,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "08 · 岳阳楼记": {
+   "objects": 6,
+   "camera": "机位 · 岳阳楼记",
+   "faces": 47332,
+   "vertices": 65917,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "09 · 劝学": {
+   "objects": 4,
+   "camera": "机位 · 劝学",
+   "faces": 7815,
+   "vertices": 12026,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "10 · 师说": {
+   "objects": 6,
+   "camera": "机位 · 师说",
+   "faces": 12424,
+   "vertices": 17470,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "11 · 小石潭记": {
+   "objects": 5,
+   "camera": "机位 · 小石潭记",
+   "faces": 37847,
+   "vertices": 53714,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "12 · 兰亭集序": {
+   "objects": 8,
+   "camera": "机位 · 兰亭集序",
+   "faces": 44339,
+   "vertices": 63156,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "13 · 一盏灯": {
+   "objects": 11,
+   "camera": "机位 · 一盏灯",
+   "faces": 17572,
+   "vertices": 20876,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "14 · 一粒种子的旅行": {
+   "objects": 6,
+   "camera": "机位 · 一粒种子的旅行",
+   "faces": 23698,
+   "vertices": 31169,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "15 · 论据的力量": {
+   "objects": 5,
+   "camera": "机位 · 论据的力量",
+   "faces": 36851,
+   "vertices": 45988,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "16 · 窗边的座位": {
+   "objects": 11,
+   "camera": "机位 · 窗边的座位",
+   "faces": 24369,
+   "vertices": 28730,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "17 · 藏起来的伞": {
+   "objects": 7,
+   "camera": "机位 · 藏起来的伞",
+   "faces": 25705,
+   "vertices": 31988,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "18 · 风过校园": {
+   "objects": 5,
+   "camera": "机位 · 风过校园",
+   "faces": 37541,
+   "vertices": 49206,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "19 · 码头上的船长": {
+   "objects": 7,
+   "camera": "机位 · 码头上的船长",
+   "faces": 22535,
+   "vertices": 28636,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "20 · 课间十分钟": {
+   "objects": 7,
+   "camera": "机位 · 课间十分钟",
+   "faces": 20052,
+   "vertices": 23937,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "21 · 落日之后": {
+   "objects": 12,
+   "camera": "机位 · 落日之后",
+   "faces": 11673,
+   "vertices": 15443,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "22 · 把春天寄出去": {
+   "objects": 9,
+   "camera": "机位 · 把春天寄出去",
+   "faces": 17910,
+   "vertices": 24515,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "23 · 上台之前": {
+   "objects": 9,
+   "camera": "机位 · 上台之前",
+   "faces": 10445,
+   "vertices": 12993,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "24 · 一场讨论": {
+   "objects": 8,
+   "camera": "机位 · 一场讨论",
+   "faces": 25362,
+   "vertices": 29712,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "25 · 再走一次": {
+   "objects": 8,
+   "camera": "机位 · 再走一次",
+   "faces": 39841,
+   "vertices": 51044,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "26 · 早发白帝城": {
+   "objects": 6,
+   "camera": "机位 · 早发白帝城",
+   "faces": 71289,
+   "vertices": 97072,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "27 · 使至塞上": {
+   "objects": 6,
+   "camera": "机位 · 使至塞上",
+   "faces": 23241,
+   "vertices": 29700,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "28 · 天净沙·秋思": {
+   "objects": 5,
+   "camera": "机位 · 天净沙·秋思",
+   "faces": 53036,
+   "vertices": 73042,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "29 · 春夜喜雨": {
+   "objects": 7,
+   "camera": "机位 · 春夜喜雨",
+   "faces": 63170,
+   "vertices": 86317,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "30 · 望庐山瀑布": {
+   "objects": 7,
+   "camera": "机位 · 望庐山瀑布",
+   "faces": 48452,
+   "vertices": 62536,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "31 · 钱塘湖春行": {
+   "objects": 6,
+   "camera": "机位 · 钱塘湖春行",
+   "faces": 64120,
+   "vertices": 92430,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "32 · 竹石": {
+   "objects": 5,
+   "camera": "机位 · 竹石",
+   "faces": 25868,
+   "vertices": 46952,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "33 · 湖心亭看雪（节选）": {
+   "objects": 6,
+   "camera": "机位 · 湖心亭看雪（节选）",
+   "faces": 38091,
+   "vertices": 49702,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "34 · 记承天寺夜游（节选）": {
+   "objects": 5,
+   "camera": "机位 · 记承天寺夜游（节选）",
+   "faces": 31130,
+   "vertices": 47152,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "35 · 爱莲说（节选）": {
+   "objects": 6,
+   "camera": "机位 · 爱莲说（节选）",
+   "faces": 45415,
+   "vertices": 61723,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "36 · 木兰诗（节选）": {
+   "objects": 9,
+   "camera": "机位 · 木兰诗（节选）",
+   "faces": 26371,
+   "vertices": 36923,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "37 · 饮酒（其五）": {
+   "objects": 10,
+   "camera": "机位 · 饮酒（其五）",
+   "faces": 40535,
+   "vertices": 60863,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "38 · 次北固山下": {
+   "objects": 8,
+   "camera": "机位 · 次北固山下",
+   "faces": 85919,
+   "vertices": 114020,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "39 · 闻王昌龄左迁龙标遥有此寄": {
+   "objects": 11,
+   "camera": "机位 · 闻王昌龄左迁龙标遥有此寄",
+   "faces": 26074,
+   "vertices": 35700,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "40 · 游山西村": {
+   "objects": 11,
+   "camera": "机位 · 游山西村",
+   "faces": 84773,
+   "vertices": 115210,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "41 · 西江月·夜行黄沙道中": {
+   "objects": 22,
+   "camera": "机位 · 西江月·夜行黄沙道中",
+   "faces": 87759,
+   "vertices": 113068,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "42 · 观书有感（其一）": {
+   "objects": 12,
+   "camera": "机位 · 观书有感（其一）",
+   "faces": 68543,
+   "vertices": 92162,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "43 · 赤壁": {
+   "objects": 11,
+   "camera": "机位 · 赤壁",
+   "faces": 65450,
+   "vertices": 87754,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "44 · 观沧海（节选）": {
+   "objects": 16,
+   "camera": "机位 · 观沧海（节选）",
+   "faces": 74782,
+   "vertices": 96027,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "45 · 北冥有鱼（节选）": {
+   "objects": 13,
+   "camera": "机位 · 北冥有鱼（节选）",
+   "faces": 73222,
+   "vertices": 101353,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "46 · 核舟记（节选）": {
+   "objects": 14,
+   "camera": "机位 · 核舟记（节选）",
+   "faces": 32556,
+   "vertices": 43350,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "47 · 卖油翁（节选）": {
+   "objects": 8,
+   "camera": "机位 · 卖油翁（节选）",
+   "faces": 21613,
+   "vertices": 29292,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "48 · 三峡（节选）": {
+   "objects": 13,
+   "camera": "机位 · 三峡（节选）",
+   "faces": 84308,
+   "vertices": 130140,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "49 · 醉翁亭记（节选）": {
+   "objects": 26,
+   "camera": "机位 · 醉翁亭记（节选）",
+   "faces": 72838,
+   "vertices": 96808,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "50 · 活板（节选）": {
+   "objects": 21,
+   "camera": "机位 · 活板（节选）",
+   "faces": 20992,
+   "vertices": 26711,
+   "size": [
+    1600,
+    1110
+   ]
+  }
+ },
+ "human/SceneEnglish.blend": {
+  "01 · 图书馆借书": {
+   "objects": 23,
+   "camera": "机位 · 图书馆借书",
+   "faces": 22642,
+   "vertices": 27616,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "02 · 街角问路": {
+   "objects": 23,
+   "camera": "机位 · 街角问路",
+   "faces": 19184,
+   "vertices": 22401,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "03 · 茶饮店点单": {
+   "objects": 23,
+   "camera": "机位 · 茶饮店点单",
+   "faces": 20752,
+   "vertices": 25182,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "04 · 公园约朋友": {
+   "objects": 18,
+   "camera": "机位 · 公园约朋友",
+   "faces": 24439,
+   "vertices": 29844,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "05 · 车站购票": {
+   "objects": 20,
+   "camera": "机位 · 车站购票",
+   "faces": 16638,
+   "vertices": 19397,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "06 · 画室借画笔": {
+   "objects": 21,
+   "camera": "机位 · 画室借画笔",
+   "faces": 17144,
+   "vertices": 20378,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "07 · 机场找登机口": {
+   "objects": 21,
+   "camera": "机位 · 机场找登机口",
+   "faces": 17033,
+   "vertices": 19966,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "08 · 果蔬摊购物": {
+   "objects": 22,
+   "camera": "机位 · 果蔬摊购物",
+   "faces": 24913,
+   "vertices": 29822,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "09 · 球场组队": {
+   "objects": 17,
+   "camera": "机位 · 球场组队",
+   "faces": 21842,
+   "vertices": 27331,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "10 · 营地选址": {
+   "objects": 17,
+   "camera": "机位 · 营地选址",
+   "faces": 19952,
+   "vertices": 25175,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "11 · 酒店问询": {
+   "objects": 21,
+   "camera": "机位 · 酒店问询",
+   "faces": 16536,
+   "vertices": 19613,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "12 · 机器人社团": {
+   "objects": 21,
+   "camera": "机位 · 机器人社团",
+   "faces": 16483,
+   "vertices": 19512,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "13 · 乐队排练": {
+   "objects": 18,
+   "camera": "机位 · 乐队排练",
+   "faces": 17776,
+   "vertices": 21160,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "14 · 失物招领": {
+   "objects": 20,
+   "camera": "机位 · 失物招领",
+   "faces": 19276,
+   "vertices": 23275,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "15 · 食堂找座位": {
+   "objects": 20,
+   "camera": "机位 · 食堂找座位",
+   "faces": 17832,
+   "vertices": 20888,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "16 · 公交换乘": {
+   "objects": 18,
+   "camera": "机位 · 公交换乘",
+   "faces": 16125,
+   "vertices": 18879,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "17 · 鞋店试穿": {
+   "objects": 19,
+   "camera": "机位 · 鞋店试穿",
+   "faces": 20055,
+   "vertices": 23618,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "18 · 面包店预订": {
+   "objects": 21,
+   "camera": "机位 · 面包店预订",
+   "faces": 21762,
+   "vertices": 25994,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "19 · 邮局寄件": {
+   "objects": 21,
+   "camera": "机位 · 邮局寄件",
+   "faces": 17772,
+   "vertices": 20970,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "20 · 影院选座": {
+   "objects": 19,
+   "camera": "机位 · 影院选座",
+   "faces": 16747,
+   "vertices": 20262,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "21 · 展厅参观": {
+   "objects": 20,
+   "camera": "机位 · 展厅参观",
+   "faces": 16862,
+   "vertices": 20104,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "22 · 冰场租鞋": {
+   "objects": 21,
+   "camera": "机位 · 冰场租鞋",
+   "faces": 17913,
+   "vertices": 20987,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "23 · 水族馆探访": {
+   "objects": 17,
+   "camera": "机位 · 水族馆探访",
+   "faces": 19010,
+   "vertices": 22346,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "24 · 海滩清洁行动": {
+   "objects": 18,
+   "camera": "机位 · 海滩清洁行动",
+   "faces": 17909,
+   "vertices": 20943,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "25 · 花园分工": {
+   "objects": 17,
+   "camera": "机位 · 花园分工",
+   "faces": 27404,
+   "vertices": 33409,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "26 · 天台观星": {
+   "objects": 19,
+   "camera": "机位 · 天台观星",
+   "faces": 15861,
+   "vertices": 19173,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "27 · 电台采访": {
+   "objects": 21,
+   "camera": "机位 · 电台采访",
+   "faces": 20532,
+   "vertices": 24350,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "28 · 校刊选照片": {
+   "objects": 18,
+   "camera": "机位 · 校刊选照片",
+   "faces": 16285,
+   "vertices": 19314,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "29 · 旧物交换会": {
+   "objects": 21,
+   "camera": "机位 · 旧物交换会",
+   "faces": 22091,
+   "vertices": 27870,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "30 · 舞台走位": {
+   "objects": 20,
+   "camera": "机位 · 舞台走位",
+   "faces": 18927,
+   "vertices": 22268,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "31 · 码头换船": {
+   "objects": 26,
+   "camera": "机位 · 码头换船",
+   "faces": 25963,
+   "vertices": 32651,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "32 · 自行车维修": {
+   "objects": 25,
+   "camera": "机位 · 自行车维修",
+   "faces": 24543,
+   "vertices": 31538,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "33 · 花店选花": {
+   "objects": 24,
+   "camera": "机位 · 花店选花",
+   "faces": 33166,
+   "vertices": 46091,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "34 · 陶艺工坊": {
+   "objects": 23,
+   "camera": "机位 · 陶艺工坊",
+   "faces": 28755,
+   "vertices": 34562,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "35 · 山顶缆车": {
+   "objects": 23,
+   "camera": "机位 · 山顶缆车",
+   "faces": 25414,
+   "vertices": 31001,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "36 · 海龟救助站": {
+   "objects": 23,
+   "camera": "机位 · 海龟救助站",
+   "faces": 22264,
+   "vertices": 26762,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "37 · 温室观察": {
+   "objects": 22,
+   "camera": "机位 · 温室观察",
+   "faces": 22804,
+   "vertices": 28191,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "38 · 攀岩馆预约": {
+   "objects": 24,
+   "camera": "机位 · 攀岩馆预约",
+   "faces": 21963,
+   "vertices": 26578,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "39 · 摩天轮排队": {
+   "objects": 34,
+   "camera": "机位 · 摩天轮排队",
+   "faces": 32609,
+   "vertices": 41469,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "40 · 裁缝店改衣": {
+   "objects": 23,
+   "camera": "机位 · 裁缝店改衣",
+   "faces": 24433,
+   "vertices": 32219,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "41 · 龙舟队配合": {
+   "objects": 25,
+   "camera": "机位 · 龙舟队配合",
+   "faces": 36145,
+   "vertices": 42480,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "42 · 定格动画拍摄": {
+   "objects": 22,
+   "camera": "机位 · 定格动画拍摄",
+   "faces": 22302,
+   "vertices": 26439,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "43 · 山城电车问站": {
+   "objects": 23,
+   "camera": "机位 · 山城电车问站",
+   "faces": 21810,
+   "vertices": 26285,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "44 · 果园采摘": {
+   "objects": 21,
+   "camera": "机位 · 果园采摘",
+   "faces": 47911,
+   "vertices": 57710,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "45 · 热气球改签": {
+   "objects": 22,
+   "camera": "机位 · 热气球改签",
+   "faces": 24726,
+   "vertices": 32770,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "46 · 包饺子体验": {
+   "objects": 21,
+   "camera": "机位 · 包饺子体验",
+   "faces": 42632,
+   "vertices": 53390,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "47 · 观鸟屋辨认": {
+   "objects": 20,
+   "camera": "机位 · 观鸟屋辨认",
+   "faces": 31583,
+   "vertices": 37709,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "48 · 棋社找对手": {
+   "objects": 23,
+   "camera": "机位 · 棋社找对手",
+   "faces": 26424,
+   "vertices": 31574,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "49 · 皮影戏排练": {
+   "objects": 20,
+   "camera": "机位 · 皮影戏排练",
+   "faces": 22369,
+   "vertices": 27081,
+   "size": [
+    1600,
+    1110
+   ]
+  },
+  "50 · 校园气象站值班": {
+   "objects": 22,
+   "camera": "机位 · 校园气象站值班",
+   "faces": 21811,
+   "vertices": 27330,
+   "size": [
+    1600,
+    1110
+   ]
+  }
+ },
+ "human/DraftingInstruments.blend": {
+  "01 · 函数 · 轨迹与测量机构": {
+   "objects": 34,
+   "camera": "机位 · 函数 · 轨迹与测量机构",
+   "faces": 44785,
+   "vertices": 63126,
+   "size": [
+    1296,
+    1800
+   ]
+  }
+ },
+ "human/Mathematics.blend": {
+  "01 · 解析几何 · 坐标工作台": {
+   "objects": 7,
+   "camera": "机位 · 解析几何 · 坐标工作台",
+   "faces": 11024,
+   "vertices": 15120,
+   "size": [
+    1800,
+    1245
+   ]
+  },
+  "02 · 角与弦 · 分度仪": {
+   "objects": 4,
+   "camera": "机位 · 角与弦 · 分度仪",
+   "faces": 36131,
+   "vertices": 52240,
+   "size": [
+    1800,
+    1774
+   ]
+  },
+  "03 · 数轴 · 直线滑轨": {
+   "objects": 4,
+   "camera": "机位 · 数轴 · 直线滑轨",
+   "faces": 10376,
+   "vertices": 14896,
+   "size": [
+    1800,
+    1077
+   ]
+  },
+  "04 · 概率 · 计数矩阵": {
+   "objects": 7,
+   "camera": "机位 · 概率 · 计数矩阵",
+   "faces": 9820,
+   "vertices": 13536,
+   "size": [
+    1800,
+    1497
+   ]
+  },
+  "05 · 统计 · 数据柱底座": {
+   "objects": 2,
+   "camera": "机位 · 统计 · 数据柱底座",
+   "faces": 6400,
+   "vertices": 8568,
+   "size": [
+    1800,
+    1077
+   ]
+  },
+  "06 · 等式 · 平衡仪": {
+   "objects": 3,
+   "camera": "机位 · 等式 · 平衡仪",
+   "faces": 7244,
+   "vertices": 10512,
+   "size": [
+    1800,
+    1791
+   ]
+  },
+  "07 · 绘图仪零件 · 圆心、夹座与滑块": {
+   "objects": 9,
+   "camera": "机位 · 绘图仪零件 · 圆心、夹座与滑块",
+   "faces": 8750,
+   "vertices": 12072,
+   "size": [
+    1800,
+    1468
+   ]
+  }
+ },
+ "life/Biometry.blend": {
+  "01 · 测量 · 机械记录仪": {
+   "objects": 5,
+   "camera": "机位 · 测量 · 机械记录仪",
+   "faces": 3515,
+   "vertices": 4720,
+   "size": [
+    1800,
+    1077
+   ]
+  },
+  "02 · 豌豆 · 子叶颜色和种子形态": {
+   "objects": 4,
+   "camera": "机位 · 豌豆 · 子叶颜色和种子形态",
+   "faces": 8900,
+   "vertices": 10532,
+   "size": [
+    1800,
+    1077
+   ]
+  }
+ },
+ "life/Cardiac.blend": {
+  "heart": {
+   "objects": 125,
+   "camera": "课堂机位",
+   "faces": 36988,
+   "vertices": 38442,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "life/CellSections.blend": {
+  "animal": {
+   "objects": 7,
+   "camera": "课堂机位",
+   "faces": 71167,
+   "vertices": 79879,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "plant": {
+   "objects": 10,
+   "camera": "课堂机位.001",
+   "faces": 102223,
+   "vertices": 114650,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "life/LifeAtlas.blend": {
+  "airway": {
+   "objects": 298,
+   "camera": "课堂机位",
+   "faces": 26774,
+   "vertices": 28643,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "bloom": {
+   "objects": 431,
+   "camera": "课堂机位.001",
+   "faces": 32938,
+   "vertices": 36004,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "crust": {
+   "objects": 203,
+   "camera": "课堂机位.002",
+   "faces": 7101,
+   "vertices": 9495,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "dna": {
+   "objects": 142,
+   "camera": "课堂机位.003",
+   "faces": 7844,
+   "vertices": 9060,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "earth": {
+   "objects": 1,
+   "camera": "课堂机位.004",
+   "faces": 2304,
+   "vertices": 2405,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "highland": {
+   "objects": 107,
+   "camera": "课堂机位.005",
+   "faces": 9050,
+   "vertices": 13244,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "nerve": {
+   "objects": 88,
+   "camera": "课堂机位.006",
+   "faces": 15100,
+   "vertices": 16811,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "pore": {
+   "objects": 37,
+   "camera": "课堂机位.007",
+   "faces": 18206,
+   "vertices": 20368,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "renal": {
+   "objects": 50,
+   "camera": "课堂机位.008",
+   "faces": 17082,
+   "vertices": 17502,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "scope": {
+   "objects": 149,
+   "camera": "课堂机位.009",
+   "faces": 10368,
+   "vertices": 12398,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "seed": {
+   "objects": 92,
+   "camera": "课堂机位.010",
+   "faces": 5624,
+   "vertices": 6093,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "town": {
+   "objects": 307,
+   "camera": "课堂机位.011",
+   "faces": 27836,
+   "vertices": 34212,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "tract": {
+   "objects": 43,
+   "camera": "课堂机位.012",
+   "faces": 19714,
+   "vertices": 20245,
+   "size": [
+    1600,
+    1250
+   ]
+  },
+  "watershed": {
+   "objects": 432,
+   "camera": "课堂机位.013",
+   "faces": 18467,
+   "vertices": 25462,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "life/Meadow.blend": {
+  "Meadow · 食物网": {
+   "objects": 6,
+   "camera": "课堂机位",
+   "faces": 28218,
+   "vertices": 30968,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "life/NaturalHistory.blend": {
+  "01 · 林地 · 种群与生态系统": {
+   "objects": 15,
+   "camera": "机位 · 林地 · 种群与生态系统",
+   "faces": 107116,
+   "vertices": 125479,
+   "size": [
+    1800,
+    1552
+   ]
+  },
+  "02 · 种子、遗传与调节": {
+   "objects": 16,
+   "camera": "机位 · 种子、遗传与调节",
+   "faces": 37885,
+   "vertices": 44932,
+   "size": [
+    1800,
+    1597
+   ]
+  },
+  "03 · 眼球剖面与屈光": {
+   "objects": 9,
+   "camera": "机位 · 眼球剖面与屈光",
+   "faces": 32629,
+   "vertices": 35203,
+   "size": [
+    1800,
+    1224
+   ]
+  },
+  "04 · 脊髓反射与传导": {
+   "objects": 6,
+   "camera": "机位 · 脊髓反射与传导",
+   "faces": 17554,
+   "vertices": 20196,
+   "size": [
+    1800,
+    1077
+   ]
+  },
+  "05 · 循环、气体交换与内脏": {
+   "objects": 6,
+   "camera": "机位 · 循环、气体交换与内脏",
+   "faces": 41580,
+   "vertices": 46222,
+   "size": [
+    1800,
+    1077
+   ]
+  },
+  "06 · 细胞膜、遗传与微观结构": {
+   "objects": 7,
+   "camera": "机位 · 细胞膜、遗传与微观结构",
+   "faces": 10270,
+   "vertices": 13999,
+   "size": [
+    1800,
+    1077
+   ]
+  },
+  "07 · 种子切面、生活环境与观察": {
+   "objects": 5,
+   "camera": "机位 · 种子切面、生活环境与观察",
+   "faces": 9308,
+   "vertices": 11551,
+   "size": [
+    1800,
+    1077
+   ]
+  }
+ },
+ "life/RegionalAtlas.blend": {
+  "01 · 气象站、索道与水文仪器": {
+   "objects": 8,
+   "camera": "机位 · 气象站、索道与水文仪器",
+   "faces": 6494,
+   "vertices": 8352,
+   "size": [
+    1800,
+    1077
+   ]
+  },
+  "02 · 三地物候与气压场": {
+   "objects": 5,
+   "camera": "机位 · 三地物候与气压场",
+   "faces": 155197,
+   "vertices": 192702,
+   "size": [
+    1800,
+    1077
+   ]
+  },
+  "03 · 板块边界与火山地形": {
+   "objects": 5,
+   "camera": "机位 · 板块边界与火山地形",
+   "faces": 6309,
+   "vertices": 7697,
+   "size": [
+    1800,
+    1077
+   ]
+  },
+  "04 · 地形调查与河道观察": {
+   "objects": 14,
+   "camera": "机位 · 地形调查与河道观察",
+   "faces": 54224,
+   "vertices": 67998,
+   "size": [
+    1800,
+    1627
+   ]
+  },
+  "05 · 地球仪、日晷与飞行器": {
+   "objects": 11,
+   "camera": "机位 · 地球仪、日晷与飞行器",
+   "faces": 37240,
+   "vertices": 47242,
+   "size": [
+    1800,
+    1173
+   ]
+  },
+  "06 · 山城与海岛测绘": {
+   "objects": 5,
+   "camera": "机位 · 山城与海岛测绘",
+   "faces": 148555,
+   "vertices": 179508,
+   "size": [
+    1800,
+    1077
+   ]
+  },
+  "07 · 作物、灌溉与运输": {
+   "objects": 8,
+   "camera": "机位 · 作物、灌溉与运输",
+   "faces": 104517,
+   "vertices": 118367,
+   "size": [
+    1800,
+    1077
+   ]
+  },
+  "08 · 聚落、人口与城市": {
+   "objects": 17,
+   "camera": "机位 · 聚落、人口与城市",
+   "faces": 205689,
+   "vertices": 242002,
+   "size": [
+    1737,
+    1800
+   ]
+  }
+ },
+ "physical/ChemistryApparatus.blend": {
+  "01 · 化学 · 组成与计量": {
+   "objects": 18,
+   "camera": "机位 · 化学 · 组成与计量",
+   "faces": 72718,
+   "vertices": 100999,
+   "size": [
+    1643,
+    1800
+   ]
+  },
+  "02 · 化学 · 溶液与计量": {
+   "objects": 29,
+   "camera": "机位 · 化学 · 溶液与计量",
+   "faces": 102791,
+   "vertices": 152362,
+   "size": [
+    1296,
+    1800
+   ]
+  }
+ },
+ "physical/ClassroomInstruments.blend": {
+  "01 · 共用 · 实验记录仪": {
+   "objects": 2,
+   "camera": "机位 · 共用 · 实验记录仪",
+   "faces": 6826,
+   "vertices": 10240,
+   "size": [
+    1800,
+    1077
+   ]
+  },
+  "02 · 物理 · 运动与受力": {
+   "objects": 23,
+   "camera": "机位 · 物理 · 运动与受力",
+   "faces": 87275,
+   "vertices": 121764,
+   "size": [
+    1404,
+    1800
+   ]
+  },
+  "03 · 物理 · 测量与分解": {
+   "objects": 17,
+   "camera": "机位 · 物理 · 测量与分解",
+   "faces": 39365,
+   "vertices": 58298,
+   "size": [
+    1687,
+    1800
+   ]
+  },
+  "04 · 物理 · 物性与测量": {
+   "objects": 18,
+   "camera": "机位 · 物理 · 物性与测量",
+   "faces": 45785,
+   "vertices": 67782,
+   "size": [
+    1611,
+    1800
+   ]
+  },
+  "05 · 物理 · 电磁与波": {
+   "objects": 13,
+   "camera": "机位 · 物理 · 电磁与波",
+   "faces": 53903,
+   "vertices": 74774,
+   "size": [
+    1800,
+    1457
+   ]
+  }
+ },
+ "physical/ScienceApparatus.blend": {
+  "01 · 实验台 · 精密支架": {
+   "objects": 12,
+   "camera": "机位 · 实验台 · 精密支架",
+   "faces": 11846,
+   "vertices": 18008,
+   "size": [
+    1800,
+    1205
+   ]
+  },
+  "02 · 分析化学 · 玻璃仪器配件": {
+   "objects": 13,
+   "camera": "机位 · 分析化学 · 玻璃仪器配件",
+   "faces": 23967,
+   "vertices": 34815,
+   "size": [
+    1800,
+    1619
+   ]
+  },
+  "03 · 物质结构 · 计数器具": {
+   "objects": 10,
+   "camera": "机位 · 物质结构 · 计数器具",
+   "faces": 11148,
+   "vertices": 14404,
+   "size": [
+    1800,
+    1232
+   ]
+  },
+  "04 · 机械 · 运动": {
+   "objects": 16,
+   "camera": "机位 · 机械 · 运动",
+   "faces": 24257,
+   "vertices": 33908,
+   "size": [
+    1800,
+    1675
+   ]
+  },
+  "05 · 电学 · 磁学": {
+   "objects": 23,
+   "camera": "机位 · 电学 · 磁学",
+   "faces": 40436,
+   "vertices": 60044,
+   "size": [
+    1313,
+    1800
+   ]
+  },
+  "06 · 光学实验": {
+   "objects": 9,
+   "camera": "机位 · 光学实验",
+   "faces": 26728,
+   "vertices": 34970,
+   "size": [
+    1800,
+    1577
+   ]
+  },
+  "07 · 声学 · 波动": {
+   "objects": 5,
+   "camera": "机位 · 声学 · 波动",
+   "faces": 19353,
+   "vertices": 27438,
+   "size": [
+    1800,
+    1257
+   ]
+  },
+  "08 · 热学实验": {
+   "objects": 11,
+   "camera": "机位 · 热学实验",
+   "faces": 30833,
+   "vertices": 46858,
+   "size": [
+    1800,
+    1258
+   ]
+  }
+ },
+ "physical/balance.blend": {
+  "Scene": {
+   "objects": 9,
+   "camera": "课堂机位",
+   "faces": 48604,
+   "vertices": 52060,
+   "size": [
+    1600,
+    1250
+   ]
+  }
+ },
+ "sets/Coordinates.blend": {
+  "01 · quadratic · 二次函数与抛物线": {
+   "objects": 23,
+   "camera": "课堂 · quadratic",
+   "faces": 59594,
+   "vertices": 76377,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "quadratic"
+  },
+  "02 · vectorParallelogram · 向量加法与平行四边形": {
+   "objects": 26,
+   "camera": "课堂 · vectorParallelogram",
+   "faces": 52724,
+   "vertices": 74434,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "vectorParallelogram"
+  },
+  "03 · ellipse · 椭圆与焦点": {
+   "objects": 29,
+   "camera": "课堂 · ellipse",
+   "faces": 56790,
+   "vertices": 61835,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "ellipse"
+  },
+  "04 · linear · 一次函数与斜率": {
+   "objects": 21,
+   "camera": "课堂 · linear",
+   "faces": 58818,
+   "vertices": 75929,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "linear"
+  },
+  "05 · inverse · 反比例函数与面积": {
+   "objects": 20,
+   "camera": "课堂 · inverse",
+   "faces": 64734,
+   "vertices": 77230,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "inverse"
+  },
+  "06 · exponential · 指数与对数的互逆": {
+   "objects": 22,
+   "camera": "课堂 · exponential",
+   "faces": 65370,
+   "vertices": 79158,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "exponential"
+  },
+  "07 · sinusoid · 正弦函数的振幅与周期": {
+   "objects": 12,
+   "camera": "课堂 · sinusoid",
+   "faces": 39586,
+   "vertices": 46733,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "sinusoid"
+  },
+  "08 · tangent · 从割线到导数": {
+   "objects": 19,
+   "camera": "课堂 · tangent",
+   "faces": 50346,
+   "vertices": 57295,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "tangent"
+  },
+  "09 · pythagoras · 勾股定理与面积拼图": {
+   "objects": 63,
+   "camera": "课堂 · pythagoras",
+   "faces": 38058,
+   "vertices": 99472,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "pythagoras"
+  },
+  "10 · triangle · 三角形内角和": {
+   "objects": 28,
+   "camera": "课堂 · triangle",
+   "faces": 47310,
+   "vertices": 64871,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "triangle"
+  },
+  "11 · similarity · 相似三角形与面积比": {
+   "objects": 31,
+   "camera": "课堂 · similarity",
+   "faces": 58830,
+   "vertices": 78494,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "similarity"
+  },
+  "12 · inscribed · 圆周角与圆心角": {
+   "objects": 27,
+   "camera": "课堂 · inscribed",
+   "faces": 132584,
+   "vertices": 144172,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "inscribed"
+  },
+  "13 · unitCircle · 单位圆与三角函数": {
+   "objects": 17,
+   "camera": "课堂 · unitCircle",
+   "faces": 111364,
+   "vertices": 125793,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "unitCircle"
+  },
+  "14 · numberLine · 数轴与有理数加法": {
+   "objects": 17,
+   "camera": "课堂 · numberLine",
+   "faces": 44202,
+   "vertices": 56554,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "numberLine"
+  },
+  "15 · equation · 一元一次方程与天平": {
+   "objects": 42,
+   "camera": "课堂 · equation",
+   "faces": 50468,
+   "vertices": 52962,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "equation"
+  },
+  "16 · squareIdentity · 完全平方公式": {
+   "objects": 42,
+   "camera": "课堂 · squareIdentity",
+   "faces": 24986,
+   "vertices": 67698,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "squareIdentity"
+  },
+  "17 · linearSystem · 二元一次方程组": {
+   "objects": 23,
+   "camera": "课堂 · linearSystem",
+   "faces": 65578,
+   "vertices": 78358,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "linearSystem"
+  },
+  "18 · inequality · 一元一次不等式": {
+   "objects": 15,
+   "camera": "课堂 · inequality",
+   "faces": 41994,
+   "vertices": 50813,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "inequality"
+  },
+  "19 · sequence · 等差与等比数列": {
+   "objects": 61,
+   "camera": "课堂 · sequence",
+   "faces": 54394,
+   "vertices": 93596,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "sequence"
+  },
+  "20 · complexRotation · 复平面上的旋转与共轭": {
+   "objects": 27,
+   "camera": "课堂 · complexRotation",
+   "faces": 46174,
+   "vertices": 62246,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "complexRotation"
+  },
+  "21 · statistics · 平均数、中位数与方差": {
+   "objects": 48,
+   "camera": "课堂 · statistics",
+   "faces": 61362,
+   "vertices": 91376,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "statistics"
+  },
+  "22 · frequency · 频率与概率": {
+   "objects": 16,
+   "camera": "课堂 · frequency",
+   "faces": 57274,
+   "vertices": 71806,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "frequency"
+  },
+  "23 · twoDice · 两枚骰子的点数和": {
+   "objects": 116,
+   "camera": "课堂 · twoDice",
+   "faces": 56226,
+   "vertices": 82340,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "twoDice"
+  },
+  "24 · binomial · 二项分布": {
+   "objects": 62,
+   "camera": "课堂 · binomial",
+   "faces": 53586,
+   "vertices": 91952,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "binomial"
+  },
+  "25 · vennExplorer · 韦恩图与集合运算": {
+   "objects": 38,
+   "camera": "课堂 · vennExplorer",
+   "faces": 36756,
+   "vertices": 50053,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "vennExplorer"
+  },
+  "26 · vertexRoot · 平移抛物线与零点个数": {
+   "objects": 16,
+   "camera": "课堂 · vertexRoot",
+   "faces": 42314,
+   "vertices": 51215,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "vertexRoot"
+  },
+  "27 · absSym · 数轴距离与绝对值最小和": {
+   "objects": 28,
+   "camera": "课堂 · absSym",
+   "faces": 40814,
+   "vertices": 58470,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "absSym"
+  },
+  "28 · sectorChord · 圆心角与弦长": {
+   "objects": 22,
+   "camera": "课堂 · sectorChord",
+   "faces": 121512,
+   "vertices": 140078,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "sectorChord"
+  },
+  "29 · derivativeSlope · 三次函数的导数与单调区间": {
+   "objects": 16,
+   "camera": "课堂 · derivativeSlope",
+   "faces": 65054,
+   "vertices": 60248,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "derivativeSlope"
+  },
+  "30 · geoSum · 等比数列前 n 项和": {
+   "objects": 73,
+   "camera": "课堂 · geoSum",
+   "faces": 61384,
+   "vertices": 108980,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "geoSum"
+  },
+  "31 · sampleAtLeast · 独立重复试验与至少一次": {
+   "objects": 103,
+   "camera": "课堂 · sampleAtLeast",
+   "faces": 73054,
+   "vertices": 134660,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "sampleAtLeast"
+  }
+ },
+ "sets/PhysicalLab.blend": {
+  "01 · lever · 杠杆平衡": {
+   "objects": 76,
+   "camera": "课堂 · lever",
+   "faces": 100984,
+   "vertices": 135422,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "lever"
+  },
+  "02 · prism · 光的色散": {
+   "objects": 37,
+   "camera": "课堂 · prism",
+   "faces": 22796,
+   "vertices": 19627,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "prism"
+  },
+  "03 · pulley · 滑轮组": {
+   "objects": 41,
+   "camera": "课堂 · pulley",
+   "faces": 49908,
+   "vertices": 41493,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "pulley"
+  },
+  "04 · efficiency · 功与机械效率": {
+   "objects": 25,
+   "camera": "课堂 · efficiency",
+   "faces": 66122,
+   "vertices": 55055,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "efficiency"
+  },
+  "05 · buoy · 浮力与沉浮": {
+   "objects": 16,
+   "camera": "课堂 · buoy",
+   "faces": 32200,
+   "vertices": 27942,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "buoy"
+  },
+  "06 · density · 密度与排水法": {
+   "objects": 106,
+   "camera": "课堂 · density",
+   "faces": 74300,
+   "vertices": 56440,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "density"
+  },
+  "07 · pressure · 压强与受力面积": {
+   "objects": 29,
+   "camera": "课堂 · pressure",
+   "faces": 46622,
+   "vertices": 39976,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "pressure"
+  },
+  "08 · hydro · 液体压强": {
+   "objects": 58,
+   "camera": "课堂 · hydro",
+   "faces": 41832,
+   "vertices": 34250,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "hydro"
+  },
+  "09 · spring · 弹簧测力计与胡克定律": {
+   "objects": 26,
+   "camera": "课堂 · spring",
+   "faces": 37944,
+   "vertices": 35440,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "spring"
+  },
+  "10 · resultant · 二力平衡与合力": {
+   "objects": 19,
+   "camera": "课堂 · resultant",
+   "faces": 32008,
+   "vertices": 40310,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "resultant"
+  },
+  "11 · uniform · 匀速直线运动": {
+   "objects": 42,
+   "camera": "课堂 · uniform",
+   "faces": 77810,
+   "vertices": 105836,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "uniform"
+  },
+  "12 · pendulum · 单摆运动": {
+   "objects": 74,
+   "camera": "课堂 · pendulum",
+   "faces": 60946,
+   "vertices": 50540,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "pendulum"
+  },
+  "13 · incline · 斜面与摩擦": {
+   "objects": 39,
+   "camera": "课堂 · incline",
+   "faces": 32044,
+   "vertices": 30451,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "incline"
+  },
+  "14 · newton · 牛顿第二定律": {
+   "objects": 17,
+   "camera": "课堂 · newton",
+   "faces": 53564,
+   "vertices": 63331,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "newton"
+  },
+  "15 · fall · 匀变速与自由落体": {
+   "objects": 26,
+   "camera": "课堂 · fall",
+   "faces": 47610,
+   "vertices": 38259,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "fall"
+  },
+  "16 · projectile · 平抛运动": {
+   "objects": 52,
+   "camera": "课堂 · projectile",
+   "faces": 40254,
+   "vertices": 34607,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "projectile"
+  },
+  "17 · energy · 机械能守恒": {
+   "objects": 42,
+   "camera": "课堂 · energy",
+   "faces": 47974,
+   "vertices": 43514,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "energy"
+  },
+  "18 · circular · 匀速圆周运动": {
+   "objects": 21,
+   "camera": "课堂 · circular",
+   "faces": 47510,
+   "vertices": 34594,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "circular"
+  },
+  "19 · gravity · 万有引力与卫星": {
+   "objects": 5,
+   "camera": "课堂 · gravity",
+   "faces": 9712,
+   "vertices": 7599,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "gravity"
+  },
+  "20 · collision · 动量守恒与碰撞": {
+   "objects": 23,
+   "camera": "课堂 · collision",
+   "faces": 72974,
+   "vertices": 90164,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "collision"
+  },
+  "21 · sound · 声音的特性": {
+   "objects": 21,
+   "camera": "课堂 · sound",
+   "faces": 24900,
+   "vertices": 21810,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "sound"
+  },
+  "22 · medium · 声音的传播与介质": {
+   "objects": 156,
+   "camera": "课堂 · medium",
+   "faces": 76194,
+   "vertices": 50600,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "medium"
+  },
+  "23 · echo · 回声测距": {
+   "objects": 5,
+   "camera": "课堂 · echo",
+   "faces": 17516,
+   "vertices": 18075,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "echo"
+  },
+  "24 · noise · 噪声与距离衰减": {
+   "objects": 20,
+   "camera": "课堂 · noise",
+   "faces": 46676,
+   "vertices": 40376,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "noise"
+  },
+  "25 · waveSpeed · 波长、频率与波速": {
+   "objects": 35,
+   "camera": "课堂 · waveSpeed",
+   "faces": 17558,
+   "vertices": 18962,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "waveSpeed"
+  },
+  "26 · standing · 弦振动与驻波": {
+   "objects": 8,
+   "camera": "课堂 · standing",
+   "faces": 23468,
+   "vertices": 16004,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "standing"
+  },
+  "27 · superpose · 波的叠加与干涉": {
+   "objects": 16,
+   "camera": "课堂 · superpose",
+   "faces": 22050,
+   "vertices": 20156,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "superpose"
+  },
+  "28 · doppler · 多普勒效应": {
+   "objects": 32,
+   "camera": "课堂 · doppler",
+   "faces": 56670,
+   "vertices": 59152,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "doppler"
+  },
+  "29 · shadow · 光的直线传播与影子": {
+   "objects": 22,
+   "camera": "课堂 · shadow",
+   "faces": 25652,
+   "vertices": 23189,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "shadow"
+  },
+  "30 · pinhole · 小孔成像": {
+   "objects": 27,
+   "camera": "课堂 · pinhole",
+   "faces": 20240,
+   "vertices": 19500,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "pinhole"
+  },
+  "31 · reflection · 光的反射定律": {
+   "objects": 51,
+   "camera": "课堂 · reflection",
+   "faces": 20538,
+   "vertices": 22573,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "reflection"
+  },
+  "32 · mirror · 平面镜成像": {
+   "objects": 73,
+   "camera": "课堂 · mirror",
+   "faces": 21760,
+   "vertices": 18344,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "mirror"
+  },
+  "33 · refraction · 光的折射": {
+   "objects": 65,
+   "camera": "课堂 · refraction",
+   "faces": 24772,
+   "vertices": 23173,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "refraction"
+  },
+  "34 · lens · 凸透镜成像": {
+   "objects": 24,
+   "camera": "课堂 · lens",
+   "faces": 28148,
+   "vertices": 29423,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "lens"
+  },
+  "35 · vision · 近视、远视与矫正": {
+   "objects": 31,
+   "camera": "课堂 · vision",
+   "faces": 19176,
+   "vertices": 12149,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "vision"
+  },
+  "36 · doubleSlit · 双缝干涉": {
+   "objects": 60,
+   "camera": "课堂 · doubleSlit",
+   "faces": 37620,
+   "vertices": 33025,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "doubleSlit"
+  },
+  "37 · thermometer · 温度计与读数": {
+   "objects": 163,
+   "camera": "课堂 · thermometer",
+   "faces": 15610,
+   "vertices": 12849,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "thermometer"
+  },
+  "38 · melting · 晶体的熔化": {
+   "objects": 86,
+   "camera": "课堂 · melting",
+   "faces": 43978,
+   "vertices": 32874,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "melting"
+  },
+  "39 · boiling · 水的沸腾": {
+   "objects": 66,
+   "camera": "课堂 · boiling",
+   "faces": 43990,
+   "vertices": 32728,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "boiling"
+  },
+  "40 · thermalMix · 冷热水混合与热平衡": {
+   "objects": 110,
+   "camera": "课堂 · thermalMix",
+   "faces": 77876,
+   "vertices": 49792,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "thermalMix"
+  },
+  "41 · heat · 热量与比热容": {
+   "objects": 76,
+   "camera": "课堂 · heat",
+   "faces": 73548,
+   "vertices": 54132,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "heat"
+  },
+  "42 · conduction · 金属棒的热传导": {
+   "objects": 47,
+   "camera": "课堂 · conduction",
+   "faces": 29618,
+   "vertices": 28312,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "conduction"
+  },
+  "43 · molecule · 分子热运动与温度": {
+   "objects": 52,
+   "camera": "课堂 · molecule",
+   "faces": 17328,
+   "vertices": 14036,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "molecule"
+  },
+  "44 · fuel · 燃料热值与热机效率": {
+   "objects": 7,
+   "camera": "课堂 · fuel",
+   "faces": 18440,
+   "vertices": 16556,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "fuel"
+  },
+  "45 · gasLaw · 理想气体状态方程": {
+   "objects": 104,
+   "camera": "课堂 · gasLaw",
+   "faces": 47470,
+   "vertices": 36448,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "gasLaw"
+  },
+  "46 · firstLaw · 热力学第一定律": {
+   "objects": 45,
+   "camera": "课堂 · firstLaw",
+   "faces": 39112,
+   "vertices": 30312,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "firstLaw"
+  },
+  "47 · ohm · 欧姆定律": {
+   "objects": 35,
+   "camera": "课堂 · ohm",
+   "faces": 36502,
+   "vertices": 27995,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "ohm"
+  },
+  "48 · circuit · 串并联电路": {
+   "objects": 33,
+   "camera": "课堂 · circuit",
+   "faces": 34922,
+   "vertices": 27239,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "circuit"
+  },
+  "49 · rheostat · 滑动变阻器": {
+   "objects": 37,
+   "camera": "课堂 · rheostat",
+   "faces": 39356,
+   "vertices": 29207,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "rheostat"
+  },
+  "50 · voltammetry · 伏安法测电阻": {
+   "objects": 46,
+   "camera": "课堂 · voltammetry",
+   "faces": 45050,
+   "vertices": 33491,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "voltammetry"
+  },
+  "51 · lamp · 电功率与额定功率": {
+   "objects": 40,
+   "camera": "课堂 · lamp",
+   "faces": 39996,
+   "vertices": 26562,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "lamp"
+  },
+  "52 · joule · 焦耳定律": {
+   "objects": 83,
+   "camera": "课堂 · joule",
+   "faces": 77188,
+   "vertices": 60744,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "joule"
+  },
+  "53 · compass · 磁场与小磁针": {
+   "objects": 43,
+   "camera": "课堂 · compass",
+   "faces": 65824,
+   "vertices": 44182,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "compass"
+  },
+  "54 · solenoid · 螺线管与电磁铁": {
+   "objects": 21,
+   "camera": "课堂 · solenoid",
+   "faces": 23220,
+   "vertices": 15941,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "solenoid"
+  },
+  "55 · motor · 安培力与电动机": {
+   "objects": 31,
+   "camera": "课堂 · motor",
+   "faces": 24892,
+   "vertices": 25130,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "motor"
+  },
+  "56 · induction · 电磁感应与磁通量": {
+   "objects": 37,
+   "camera": "课堂 · induction",
+   "faces": 20066,
+   "vertices": 16613,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "induction"
+  },
+  "57 · internal · 闭合电路欧姆定律": {
+   "objects": 38,
+   "camera": "课堂 · internal",
+   "faces": 37408,
+   "vertices": 28691,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "internal"
+  },
+  "58 · coulomb · 库仑定律与电场": {
+   "objects": 14,
+   "camera": "课堂 · coulomb",
+   "faces": 17952,
+   "vertices": 12367,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "coulomb"
+  },
+  "59 · capacitor · 电容器与电荷": {
+   "objects": 60,
+   "camera": "课堂 · capacitor",
+   "faces": 22424,
+   "vertices": 16689,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "capacitor"
+  },
+  "60 · transformer · 理想变压器": {
+   "objects": 7,
+   "camera": "课堂 · transformer",
+   "faces": 19496,
+   "vertices": 15456,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "transformer"
+  },
+  "61 · vTime · 速度图像与反向运动": {
+   "objects": 98,
+   "camera": "课堂 · vTime",
+   "faces": 33550,
+   "vertices": 44700,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "vTime"
+  },
+  "62 · resistance · 滑动摩擦与压力": {
+   "objects": 27,
+   "camera": "课堂 · resistance",
+   "faces": 35474,
+   "vertices": 30989,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "resistance"
+  },
+  "63 · impulsePlot · 冲量与缓冲时间": {
+   "objects": 11,
+   "camera": "课堂 · impulsePlot",
+   "faces": 39306,
+   "vertices": 35025,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "impulsePlot"
+  },
+  "64 · elasticWave · 弹簧振子与回复力": {
+   "objects": 41,
+   "camera": "课堂 · elasticWave",
+   "faces": 49688,
+   "vertices": 43443,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "elasticWave"
+  },
+  "65 · beatsAir · 声音与空气温度": {
+   "objects": 10,
+   "camera": "课堂 · beatsAir",
+   "faces": 36562,
+   "vertices": 24406,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "beatsAir"
+  },
+  "66 · fiberLimit · 临界角与光纤全反射": {
+   "objects": 44,
+   "camera": "课堂 · fiberLimit",
+   "faces": 11004,
+   "vertices": 12088,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "fiberLimit"
+  },
+  "67 · malusLaw · 偏振片与透射光强": {
+   "objects": 53,
+   "camera": "课堂 · malusLaw",
+   "faces": 77156,
+   "vertices": 80409,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "malusLaw"
+  },
+  "68 · gasIso · 等温变化与玻意耳定律": {
+   "objects": 120,
+   "camera": "课堂 · gasIso",
+   "faces": 50558,
+   "vertices": 38752,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "gasIso"
+  },
+  "69 · powerLines · 远距离输电与线损": {
+   "objects": 23,
+   "camera": "课堂 · powerLines",
+   "faces": 64692,
+   "vertices": 58834,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "powerLines"
+  },
+  "70 · bendingB · 带电粒子在磁场中偏转": {
+   "objects": 16,
+   "camera": "课堂 · bendingB",
+   "faces": 42972,
+   "vertices": 53304,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "bendingB"
+  },
+  "71 · acSin · 交流电的瞬时值与周期": {
+   "objects": 18,
+   "camera": "课堂 · acSin",
+   "faces": 16930,
+   "vertices": 17582,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "acSin"
+  },
+  "72 · emTravel · 电磁波与无线通信": {
+   "objects": 18,
+   "camera": "课堂 · emTravel",
+   "faces": 24664,
+   "vertices": 16087,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "emTravel"
+  },
+  "73 · quantum · 光电效应与最大初动能": {
+   "objects": 30,
+   "camera": "课堂 · quantum",
+   "faces": 51546,
+   "vertices": 40134,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "quantum"
+  },
+  "74 · decayRate · 半衰期与统计规律": {
+   "objects": 143,
+   "camera": "课堂 · decayRate",
+   "faces": 46724,
+   "vertices": 30418,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "decayRate"
+  },
+  "75 · atomicLines · 氢原子跃迁与线状光谱": {
+   "objects": 35,
+   "camera": "课堂 · atomicLines",
+   "faces": 18486,
+   "vertices": 12123,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "atomicLines"
+  }
+ },
+ "sets/ChemicalLab.blend": {
+  "01 · ion · 离子的形成与电荷": {
+   "objects": 41,
+   "camera": "课堂 · ion",
+   "faces": 96956,
+   "vertices": 57564,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "ion"
+  },
+  "02 · electron · 原子结构与电子排布": {
+   "objects": 32,
+   "camera": "课堂 · electron",
+   "faces": 73056,
+   "vertices": 43812,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "electron"
+  },
+  "03 · nuclide · 同位素与质量数": {
+   "objects": 12,
+   "camera": "课堂 · nuclide",
+   "faces": 32544,
+   "vertices": 18912,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "nuclide"
+  },
+  "04 · molecule · 分子的空间构型": {
+   "objects": 12,
+   "camera": "课堂 · molecule",
+   "faces": 8992,
+   "vertices": 5987,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "molecule"
+  },
+  "05 · balance · 化学方程式配平": {
+   "objects": 80,
+   "camera": "课堂 · balance",
+   "faces": 59488,
+   "vertices": 50443,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "balance"
+  },
+  "06 · conserve · 质量守恒与系统边界": {
+   "objects": 102,
+   "camera": "课堂 · conserve",
+   "faces": 84436,
+   "vertices": 53623,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "conserve"
+  },
+  "07 · ppt · 沉淀反应与过量离子": {
+   "objects": 83,
+   "camera": "课堂 · ppt",
+   "faces": 82720,
+   "vertices": 56360,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "ppt"
+  },
+  "08 · valence · 化合价推断": {
+   "objects": 17,
+   "camera": "课堂 · valence",
+   "faces": 33520,
+   "vertices": 26276,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "valence"
+  },
+  "09 · saltFraction · 溶质的质量分数": {
+   "objects": 54,
+   "camera": "课堂 · saltFraction",
+   "faces": 56498,
+   "vertices": 50162,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "saltFraction"
+  },
+  "10 · dilution · 加水稀释": {
+   "objects": 117,
+   "camera": "课堂 · dilution",
+   "faces": 83030,
+   "vertices": 63347,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "dilution"
+  },
+  "11 · crystals · 溶解度与结晶": {
+   "objects": 36,
+   "camera": "课堂 · crystals",
+   "faces": 48536,
+   "vertices": 39104,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "crystals"
+  },
+  "12 · phColor · pH 与指示剂": {
+   "objects": 68,
+   "camera": "课堂 · phColor",
+   "faces": 45394,
+   "vertices": 35058,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "phColor"
+  },
+  "13 · relativeMass · 化学式与相对分子质量": {
+   "objects": 20,
+   "camera": "课堂 · relativeMass",
+   "faces": 43228,
+   "vertices": 42465,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "relativeMass"
+  },
+  "14 · elementFraction · 元素的质量分数": {
+   "objects": 21,
+   "camera": "课堂 · elementFraction",
+   "faces": 48646,
+   "vertices": 65822,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "elementFraction"
+  },
+  "15 · moleCount · 物质的量与粒子数": {
+   "objects": 29,
+   "camera": "课堂 · moleCount",
+   "faces": 65074,
+   "vertices": 62803,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "moleCount"
+  },
+  "16 · molarity · 物质的量浓度": {
+   "objects": 13,
+   "camera": "课堂 · molarity",
+   "faces": 38424,
+   "vertices": 28904,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "molarity"
+  },
+  "17 · purityBar · 样品质量的图解与换算": {
+   "objects": 62,
+   "camera": "课堂 · purityBar",
+   "faces": 137474,
+   "vertices": 184244,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "purityBar"
+  },
+  "18 · reactionHeat · 反应热与活化能": {
+   "objects": 67,
+   "camera": "课堂 · reactionHeat",
+   "faces": 36190,
+   "vertices": 30878,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "reactionHeat"
+  },
+  "19 · catalysis · 催化剂与反应速率": {
+   "objects": 140,
+   "camera": "课堂 · catalysis",
+   "faces": 152114,
+   "vertices": 110532,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "catalysis"
+  },
+  "20 · dynamicEquilibrium · 可逆反应的动态平衡": {
+   "objects": 67,
+   "camera": "课堂 · dynamicEquilibrium",
+   "faces": 82900,
+   "vertices": 60900,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "dynamicEquilibrium"
+  },
+  "21 · equilibriumShift · 浓度改变与平衡移动": {
+   "objects": 86,
+   "camera": "课堂 · equilibriumShift",
+   "faces": 86548,
+   "vertices": 63370,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "equilibriumShift"
+  },
+  "22 · carbonRail · 碳链与不饱和键": {
+   "objects": 29,
+   "camera": "课堂 · carbonRail",
+   "faces": 23424,
+   "vertices": 15252,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "carbonRail"
+  },
+  "23 · solutionDrop · 溶液蒸发至刚好饱和": {
+   "objects": 44,
+   "camera": "课堂 · solutionDrop",
+   "faces": 50174,
+   "vertices": 39838,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "solutionDrop"
+  },
+  "24 · yieldLimit · 限量反应物与产物平台": {
+   "objects": 99,
+   "camera": "课堂 · yieldLimit",
+   "faces": 75994,
+   "vertices": 70365,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "yieldLimit"
+  },
+  "25 · weakPh · 稀释与强酸溶液的 pH": {
+   "objects": 74,
+   "camera": "课堂 · weakPh",
+   "faces": 74684,
+   "vertices": 49547,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "weakPh"
+  },
+  "26 · rateCurve · 反应进程与平均速率": {
+   "objects": 67,
+   "camera": "课堂 · rateCurve",
+   "faces": 81100,
+   "vertices": 59840,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "rateCurve"
+  },
+  "27 · freeEnergy · 焓变与熵变的共同影响": {
+   "objects": 71,
+   "camera": "课堂 · freeEnergy",
+   "faces": 56676,
+   "vertices": 51405,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "freeEnergy"
+  },
+  "28 · periodAtom · 同位素丰度与相对原子质量": {
+   "objects": 101,
+   "camera": "课堂 · periodAtom",
+   "faces": 124468,
+   "vertices": 72260,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "periodAtom"
+  }
+ },
+ "sets/Atlas.blend": {
+  "01 · waterBalance · 流域水循环与水量平衡": {
+   "objects": 124,
+   "camera": "课堂 · waterBalance",
+   "faces": 169178,
+   "vertices": 253598,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "waterBalance"
+  },
+  "02 · globe · 地球自转与昼夜更替": {
+   "objects": 27,
+   "camera": "课堂 · globe",
+   "faces": 54406,
+   "vertices": 45010,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "globe"
+  },
+  "03 · seaBreeze · 海陆风与热力环流": {
+   "objects": 46,
+   "camera": "课堂 · seaBreeze",
+   "faces": 37638,
+   "vertices": 76648,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "seaBreeze"
+  },
+  "04 · population · 人口增长与迁移": {
+   "objects": 12,
+   "camera": "课堂 · population",
+   "faces": 116504,
+   "vertices": 141851,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "population"
+  },
+  "05 · localTime · 经度与地方时": {
+   "objects": 23,
+   "camera": "课堂 · localTime",
+   "faces": 67932,
+   "vertices": 62064,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "localTime"
+  },
+  "06 · plates · 板块边界与地形": {
+   "objects": 147,
+   "camera": "课堂 · plates",
+   "faces": 185316,
+   "vertices": 124070,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "plates"
+  },
+  "07 · datelineFlight · 跨越日界线的航班": {
+   "objects": 16,
+   "camera": "课堂 · datelineFlight",
+   "faces": 43890,
+   "vertices": 35478,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "datelineFlight"
+  },
+  "08 · coord · 经纬网定位": {
+   "objects": 11,
+   "camera": "课堂 · coord",
+   "faces": 32800,
+   "vertices": 22209,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "coord"
+  },
+  "09 · sunHeight · 正午太阳高度与影长": {
+   "objects": 9,
+   "camera": "课堂 · sunHeight",
+   "faces": 29590,
+   "vertices": 20714,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "sunHeight"
+  },
+  "10 · seasons · 太阳直射点的回归运动": {
+   "objects": 22,
+   "camera": "课堂 · seasons",
+   "faces": 63156,
+   "vertices": 43249,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "seasons"
+  },
+  "11 · scaleMap · 地图比例尺与距离": {
+   "objects": 19,
+   "camera": "课堂 · scaleMap",
+   "faces": 278122,
+   "vertices": 255322,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "scaleMap"
+  },
+  "12 · contour · 等高线与坡度判读": {
+   "objects": 133,
+   "camera": "课堂 · contour",
+   "faces": 314136,
+   "vertices": 238979,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "contour"
+  },
+  "13 · profile · 地形剖面与相对高度": {
+   "objects": 183,
+   "camera": "课堂 · profile",
+   "faces": 318096,
+   "vertices": 273766,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "profile"
+  },
+  "14 · rainSlope · 地形雨与雨影": {
+   "objects": 51,
+   "camera": "课堂 · rainSlope",
+   "faces": 144308,
+   "vertices": 179077,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "rainSlope"
+  },
+  "15 · cyclone · 气旋与反气旋": {
+   "objects": 24,
+   "camera": "课堂 · cyclone",
+   "faces": 57366,
+   "vertices": 58109,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "cyclone"
+  },
+  "16 · front · 冷锋与暖锋过境": {
+   "objects": 68,
+   "camera": "课堂 · front",
+   "faces": 55290,
+   "vertices": 120608,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "front"
+  },
+  "17 · climate · 气温曲线与降水量柱状图": {
+   "objects": 67,
+   "camera": "课堂 · climate",
+   "faces": 113518,
+   "vertices": 113062,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "climate"
+  },
+  "18 · flood · 暴雨径流与洪峰": {
+   "objects": 321,
+   "camera": "课堂 · flood",
+   "faces": 704046,
+   "vertices": 479524,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "flood"
+  },
+  "19 · discharge · 河流断面与流量": {
+   "objects": 36,
+   "camera": "课堂 · discharge",
+   "faces": 23140,
+   "vertices": 42771,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "discharge"
+  },
+  "20 · meander · 曲流的侵蚀与堆积": {
+   "objects": 292,
+   "camera": "课堂 · meander",
+   "faces": 680636,
+   "vertices": 457142,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "meander"
+  },
+  "21 · age · 人口年龄结构与抚养比": {
+   "objects": 120,
+   "camera": "课堂 · age",
+   "faces": 242910,
+   "vertices": 182330,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "age"
+  },
+  "22 · urbanization · 城镇化率与人口流动": {
+   "objects": 7,
+   "camera": "课堂 · urbanization",
+   "faces": 210536,
+   "vertices": 184943,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "urbanization"
+  },
+  "23 · rent · 城市地租与功能分区": {
+   "objects": 21,
+   "camera": "课堂 · rent",
+   "faces": 209616,
+   "vertices": 198806,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "rent"
+  },
+  "24 · chinaSteps · 沿剖面穿越中国三级阶梯": {
+   "objects": 169,
+   "camera": "课堂 · chinaSteps",
+   "faces": 502720,
+   "vertices": 412358,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "chinaSteps"
+  },
+  "25 · farmChoice · 农场选种与市场距离": {
+   "objects": 9,
+   "camera": "课堂 · farmChoice",
+   "faces": 194280,
+   "vertices": 141553,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "farmChoice"
+  },
+  "26 · sunIncline · 纬度与正午太阳高度": {
+   "objects": 18,
+   "camera": "课堂 · sunIncline",
+   "faces": 37896,
+   "vertices": 25295,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "sunIncline"
+  },
+  "27 · rainBudget · 降水与流域年径流深": {
+   "objects": 140,
+   "camera": "课堂 · rainBudget",
+   "faces": 179340,
+   "vertices": 261211,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "rainBudget"
+  },
+  "28 · snowLine · 海拔与气温估算": {
+   "objects": 24,
+   "camera": "课堂 · snowLine",
+   "faces": 130206,
+   "vertices": 142377,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "snowLine"
+  },
+  "29 · depRatio · 年龄结构与老年抚养比": {
+   "objects": 10,
+   "camera": "课堂 · depRatio",
+   "faces": 14594,
+   "vertices": 16403,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "depRatio"
+  },
+  "30 · farmProfit · 市场距离与农业收益": {
+   "objects": 11,
+   "camera": "课堂 · farmProfit",
+   "faces": 74084,
+   "vertices": 88236,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "farmProfit"
+  },
+  "31 · mapTravel · 图上长度与实际距离": {
+   "objects": 19,
+   "camera": "课堂 · mapTravel",
+   "faces": 68498,
+   "vertices": 57690,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "mapTravel"
+  }
+ },
+ "sets/LivingSystems.blend": {
+  "01 · cellMap · 动植物细胞结构": {
+   "objects": 10,
+   "camera": "课堂 · cellMap",
+   "faces": 204446,
+   "vertices": 114650,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "cellMap"
+  },
+  "02 · mitosis · 有丝分裂": {
+   "objects": 200,
+   "camera": "课堂 · mitosis",
+   "faces": 183798,
+   "vertices": 103368,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "mitosis"
+  },
+  "03 · bloodLoop · 心脏与血液循环": {
+   "objects": 162,
+   "camera": "课堂 · bloodLoop",
+   "faces": 117970,
+   "vertices": 61423,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "bloodLoop"
+  },
+  "04 · independent · 两对性状自由组合": {
+   "objects": 26,
+   "camera": "课堂 · independent",
+   "faces": 133230,
+   "vertices": 75506,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "independent"
+  },
+  "05 · waterCell · 水分进出植物细胞": {
+   "objects": 18,
+   "camera": "课堂 · waterCell",
+   "faces": 208270,
+   "vertices": 117160,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "waterCell"
+  },
+  "06 · cellRatio · 细胞大小与表面积": {
+   "objects": 45,
+   "camera": "课堂 · cellRatio",
+   "faces": 42804,
+   "vertices": 29136,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "cellRatio"
+  },
+  "07 · leafCarbon · 光合作用与呼吸作用": {
+   "objects": 61,
+   "camera": "课堂 · leafCarbon",
+   "faces": 28136,
+   "vertices": 28450,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "leafCarbon"
+  },
+  "08 · stoma · 气孔与蒸腾作用": {
+   "objects": 54,
+   "camera": "课堂 · stoma",
+   "faces": 42988,
+   "vertices": 28615,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "stoma"
+  },
+  "09 · flowerFruit · 从花到果实": {
+   "objects": 418,
+   "camera": "课堂 · flowerFruit",
+   "faces": 65160,
+   "vertices": 35224,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "flowerFruit"
+  },
+  "10 · seedling · 种子的萌发": {
+   "objects": 46,
+   "camera": "课堂 · seedling",
+   "faces": 24360,
+   "vertices": 28561,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "seedling"
+  },
+  "11 · breath · 呼吸与膈肌运动": {
+   "objects": 302,
+   "camera": "课堂 · breath",
+   "faces": 93706,
+   "vertices": 48919,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "breath"
+  },
+  "12 · digestion · 食物的消化与吸收": {
+   "objects": 56,
+   "camera": "课堂 · digestion",
+   "faces": 52916,
+   "vertices": 28914,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "digestion"
+  },
+  "13 · reflex · 反射弧的组成": {
+   "objects": 32,
+   "camera": "课堂 · reflex",
+   "faces": 58148,
+   "vertices": 34189,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "reflex"
+  },
+  "14 · retinalFocus · 眼球成像与远处物体的焦点": {
+   "objects": 16,
+   "camera": "课堂 · retinalFocus",
+   "faces": 40312,
+   "vertices": 22243,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "retinalFocus"
+  },
+  "15 · nephronRoutes · 肾单位中的物质去向": {
+   "objects": 59,
+   "camera": "课堂 · nephronRoutes",
+   "faces": 46112,
+   "vertices": 23808,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "nephronRoutes"
+  },
+  "16 · meiosis · 减数分裂": {
+   "objects": 195,
+   "camera": "课堂 · meiosis",
+   "faces": 181384,
+   "vertices": 101890,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "meiosis"
+  },
+  "17 · pea · 一对相对性状": {
+   "objects": 15,
+   "camera": "课堂 · pea",
+   "faces": 66196,
+   "vertices": 42264,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "pea"
+  },
+  "18 · alleles · 种群中的基因频率": {
+   "objects": 44,
+   "camera": "课堂 · alleles",
+   "faces": 71974,
+   "vertices": 118164,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "alleles"
+  },
+  "19 · web · 草地食物网": {
+   "objects": 27,
+   "camera": "课堂 · web",
+   "faces": 94370,
+   "vertices": 60761,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "web"
+  },
+  "20 · pyramid · 能量金字塔": {
+   "objects": 27,
+   "camera": "课堂 · pyramid",
+   "faces": 93682,
+   "vertices": 59388,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "pyramid"
+  },
+  "21 · deer · 种群的 S 形增长": {
+   "objects": 9,
+   "camera": "课堂 · deer",
+   "faces": 73884,
+   "vertices": 65142,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "deer"
+  },
+  "22 · carbon · 生态系统的碳循环": {
+   "objects": 23,
+   "camera": "课堂 · carbon",
+   "faces": 57256,
+   "vertices": 51548,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "carbon"
+  },
+  "23 · predatorCycle · 捕食者与猎物的数量波动": {
+   "objects": 13,
+   "camera": "课堂 · predatorCycle",
+   "faces": 81082,
+   "vertices": 68156,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "predatorCycle"
+  },
+  "24 · scopeArea · 显微镜与视野直径": {
+   "objects": 244,
+   "camera": "课堂 · scopeArea",
+   "faces": 43390,
+   "vertices": 30444,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "scopeArea"
+  },
+  "25 · diffusionFlux · 自由扩散与浓度差": {
+   "objects": 166,
+   "camera": "课堂 · diffusionFlux",
+   "faces": 128208,
+   "vertices": 76890,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "diffusionFlux"
+  },
+  "26 · carrierSat · 载体运输的饱和现象": {
+   "objects": 109,
+   "camera": "课堂 · carrierSat",
+   "faces": 102840,
+   "vertices": 62113,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "carrierSat"
+  },
+  "27 · enzymeLoad · 酶促反应与底物饱和": {
+   "objects": 11,
+   "camera": "课堂 · enzymeLoad",
+   "faces": 34260,
+   "vertices": 25832,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "enzymeLoad"
+  },
+  "28 · lightBalance · 光补偿点与净光合速率": {
+   "objects": 61,
+   "camera": "课堂 · lightBalance",
+   "faces": 28136,
+   "vertices": 28450,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "lightBalance"
+  },
+  "29 · seedRate · 种子发芽率与取样": {
+   "objects": 147,
+   "camera": "课堂 · seedRate",
+   "faces": 102600,
+   "vertices": 62872,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "seedRate"
+  },
+  "30 · heartVolume · 心率与每分钟泵血量": {
+   "objects": 157,
+   "camera": "课堂 · heartVolume",
+   "faces": 83652,
+   "vertices": 51646,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "heartVolume"
+  },
+  "31 · ventilation · 呼吸频率与每分通气量": {
+   "objects": 316,
+   "camera": "课堂 · ventilation",
+   "faces": 107136,
+   "vertices": 64638,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "ventilation"
+  },
+  "32 · strandRatio · 双链 DNA 的碱基组成": {
+   "objects": 206,
+   "camera": "课堂 · strandRatio",
+   "faces": 76912,
+   "vertices": 51072,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "strandRatio"
+  },
+  "33 · heterozygote · 随机交配与杂合子比例": {
+   "objects": 15,
+   "camera": "课堂 · heterozygote",
+   "faces": 14230,
+   "vertices": 21540,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "heterozygote"
+  },
+  "34 · feedbackLoop · 负反馈与稳态恢复": {
+   "objects": 9,
+   "camera": "课堂 · feedbackLoop",
+   "faces": 12926,
+   "vertices": 17100,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "feedbackLoop"
+  },
+  "35 · stimulus · 神经传导时间与距离": {
+   "objects": 99,
+   "camera": "课堂 · stimulus",
+   "faces": 41892,
+   "vertices": 30499,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "stimulus"
+  },
+  "36 · growthRate · 种群增长速率与 K 值": {
+   "objects": 10,
+   "camera": "课堂 · growthRate",
+   "faces": 83954,
+   "vertices": 69564,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "growthRate"
+  },
+  "37 · trophicLoss · 营养级与能量传递效率": {
+   "objects": 22,
+   "camera": "课堂 · trophicLoss",
+   "faces": 27978,
+   "vertices": 49631,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "trophicLoss"
+  },
+  "38 · speciesCurve · 物种丰富度与调查面积": {
+   "objects": 15,
+   "camera": "课堂 · speciesCurve",
+   "faces": 72616,
+   "vertices": 67244,
+   "size": [
+    1600,
+    1250
+   ],
+   "lesson": "speciesCurve"
+  }
+ }
+}

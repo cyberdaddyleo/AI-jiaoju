@@ -28,3 +28,23 @@ radio|A 询问采访中最意外的发现。B 举一个具体例子。|What surp
 newsroom|A 想用横版照片。B 说明版面限制，并提出一个裁剪建议。|Could we use this wide shot of the team?|The space is narrow. Can we crop out the empty seats?
 recycle|A 收到一批旧玩具。B 提出一个分类标准，并说明放置地点。|Where should we put these toys?|Put the puzzles on the shelf and the other games in this box.
 stage|A 没听清进场信号。B 用一句话重新说明看到什么动作后进场。|Sorry, when do I walk onstage again?|Come in as soon as I raise my hand.
+harbor|旅客又想知道末班船的时间。工作人员要把出发时间和登船时间说清楚。|When is the last ferry back?|It leaves at six. Please be on board by five fifty.
+bikeShop|骑行者希望早点取车，修理师需要确认取车时间。|Could I come at one instead?|Let me check. I can have it ready by ten to one.
+flowerShop|花店只剩下两枝向日葵。顾客和店员讨论另一种搭配。|Could you add a white flower instead?|Yes. How about this white rose?
+pottery|体验者想把碗送给别人，向陶艺师确认什么时候能带走。|Could I take it home next weekend?|Not yet. We still need to fire it in the kiln.
+cableCar|游客希望拍完日落才下山。售票员解释限制，并建议一个替代去处。|Could we stay until sunset?|The last car leaves earlier. Try the lake near the station.
+rescue|参观者想加入志愿活动，询问集合时间和地点。|Where should we meet on Sunday?|At the main gate at eight in the morning.
+glasshouse|同伴不能来拍照，请另一个人代为记录。|Could you take the photos this Friday?|Sure. I'll stand in the same spot as last time.
+climb|体验者想和朋友一起来，向前台确认人数和预约办法。|Can my friend join the class too?|Yes, there's one place left. May I have a name?
+fairWheel|朋友还要五分钟才到。向工作人员确认是否应该等朋友到齐再排队。|Can we wait here for our friends?|Please join the line when everyone is here.
+tailorShop|顾客又发现掉了一颗纽扣，和裁缝商量挑一颗合适的。|Could you replace this button too?|Sure. Would you like a dark blue one?
+dragonCrew|新队员想换位置，以便看清前面的动作。和鼓手确认换到哪里。|Could I sit a little closer to the front?|Try the seat behind me on the left.
+filmSet|导演想让结尾的火箭在月球旁停一会儿，请摄影师想办法。|How can we make the rocket pause here?|Let's take a few pictures without moving it.
+hillTram|乘客还想知道返程的上车地点。司机告诉他去马路对面。|Where can I catch the tram back?|Use the stop across the street from the market.
+appleFarm|同行的人只想摘半篮。商量能否和朋友共用一只篮子。|Could my friend and I share a basket?|Of course. Just bring it back here when you're done.
+balloonTrip|同行者怕赶不上集合。接待员介绍酒店班车的发车时间。|Is there an early bus from the hotel?|Yes, the first one leaves at five thirty.
+dumpling|托盘放满了，请厨师安排下一批饺子放在哪里。|This tray is full. What should I do?|There's another one on the shelf behind you.
+birdHide|换成另一只鸟，向同伴说清它的位置和动作。|Do you see the bird on the left?|Yes, the one with its wings spread out.
+chessCafe|新成员不知道如何分配黑白棋子，请组织者说明。|How do we decide who plays white?|Pick a hand. There's a pawn in each one.
+shadowPlay|第二声铃之后，让操偶师改变兔子跳跃的方向。|Which way should the rabbit go this time?|Start on the right and jump to the left.
+weatherClub|下一次值班一人负责读数，一人负责核对，请明确两人的分工。|Can you read the number out loud tomorrow?|Sure. Please check it against the photo before we leave.

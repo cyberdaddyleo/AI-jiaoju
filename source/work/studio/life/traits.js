@@ -37,26 +37,20 @@ export async function crosses(c){
   if(j>=0&&j<n&&i<0)return c.next('b')
   return false
  })
- const seed=new T.SphereGeometry(1,38,27),pos=seed.attributes.position
- for(let j=0;j<pos.count;j++){
-  const x=pos.getX(j),y=pos.getY(j),z=pos.getZ(j)
-  const d=1+.019*Math.cos(3*x+y)*Math.sin(6*z-2*y)-.072*Math.exp(-14*y*y-37*(x-.41)**2)*Math.max(0,z)
-  pos.setXYZ(j,x*d*1.037,y*d*.981,z*d)
+ const tools=await casework(c,'histology fieldMeter peaTray'),{piece,pin,group,imageSurface}=tools
+ const bean=(hub,fold=false)=>{
+    const o=piece(fold?'foldedPea':'roundPea',0,0,0,1,0,hub)
+    o.material.roughness=.347;o.material.userData.kind='wax'
+    return o
  }
- seed.computeVertexNormals()
- const scar=new T.SphereGeometry(1,16,12)
  const seeds=Array.from({length:n*n},(_,i)=>{
-  const hub=new T.Group();root.add(hub)
-  const orb=add(seed,solid(0xeba62c,.37),hub)
-  if(!small){
-   const eye=add(scar,solid(0xeece81),hub)
-   eye.scale.set(.108,.233,.054);eye.position.set(.39,.046,.851)
-   eye.rotation.y=.447;eye.rotation.z=-.214
-  }
+  const hub=group()
+  const orb=bean(hub)
+  const folded=small?bean(hub,true):null
   c.on(hub,()=>pick(i))
-  return {hub,orb}
+  return {hub,orb,folded}
  })
- const tools=await casework(c,'histology'),{piece,pin,group,imageSurface}=tools
+ for(const i of [-1,1])piece('boardClip',i*2.312,-2.143,.026,.925)
  const board=new T.Group()
  board.add(...root.children.slice());root.add(board)
  const pod=small?null:piece('pod',-3.241,.257,-.046,1.226,-.163)
@@ -64,13 +58,27 @@ export async function crosses(c){
    pod.material.side=T.DoubleSide
    c.on(pod,()=>c.next('b'))
  }
- const ratio=small?imageSurface(5.977,.741,0,-2.618,.057,board,1336):imageSurface(2.013,.791,-3.197,-1.775,.19,root,721)
- const desc=small?['双显性','A 显 B 隐','A 隐 B 显','双隐性']:['绿色','黄色']
+ let specimen,stand,dock,display,explain,turn=0
+ if(small){
+   board.position.x=1.163
+   const sample=group(-3.133,.112,.008);sample.rotation.x=.214
+   specimen=[bean(sample),bean(sample,true)]
+   for(const o of specimen)o.scale.setScalar(.817)
+   stand=piece('sampleStand',0,-.313,0,1,0,sample)
+   dock=piece('genotypeDock',-3.133,-1.647,.135,1,0,root)
+   display=imageSurface(1.682,.436,-3.133,-1.647,.216,root,560)
+   explain=pin('黄色圆粒',[-3.133,1.486,.01],root,sea)
+   const roll=()=>{turn+=.788;specimen.forEach(o=>o.rotation.y=turn);c.refresh()}
+   c.on(specimen,roll)
+   c.on([dock,display.face,stand,explain],()=>nextChoice())
+ }
+ const ratio=small?imageSurface(5.977,.741,0,-2.616,.057,board,1336):imageSurface(2.013,.791,-3.197,-1.775,.19,root,721)
+ const desc=small?['黄色圆粒','黄色皱粒','绿色圆粒','绿色皱粒']:['绿色','黄色']
  const peaSet=[]
  if(!small){
     board.position.x=1.143
     for(let j=0;j<4;j++){
-      const q=add(seed,solid(0xeabc36,.417))
+      const q=bean(root)
       q.position.set(-2.796+.035*Math.cos(1.517*j),1.065-j*.568,.389)
       q.scale.setScalar(.277)
       c.on(q,()=>pick(j));peaSet.push(q)
@@ -97,7 +105,7 @@ export async function crosses(c){
    axis(b[j],21,y0+j*dy,x0-21,dy,row(p.focus)===j)
   }
   const counts=desc.map(()=>0)
-  seeds.forEach(({hub,orb},i)=>{
+  seeds.forEach(({hub,orb,folded},i)=>{
    const first=a[col(i)],second=b[row(i)]
    const genotype=Array.from(first,(s,k)=>[s,second[k]].sort().join('')).join('')
    const kind=small?(genotype.includes('A')?0:2)+(genotype.includes('B')?0:1):genotype==='aa'?0:1
@@ -121,34 +129,60 @@ export async function crosses(c){
      peaSet[i].material.emissive.set(selected?0x654517:0)
      peaSet[i].material.color.setHex(kind?0xffb51c:0x56ac2e)
    }
-   orb.material.color.setHex([0x5aab34,0xf1b52c,0x9b60d1,0x12a7bb][kind])
+   const warm=small?kind<2:kind===1
+   const color=warm?0xffc427:0x73c22f
+   orb.material.color.setHex(color)
+   if(small){
+     orb.visible=kind%2===0
+     folded.visible=!orb.visible;folded.material.color.setHex(color)
+     if(selected){
+       specimen.forEach((o,j)=>{
+         o.visible=j===kind%2
+         o.material.color.setHex(color)
+         o.rotation.z=-.491;o.rotation.y=turn
+       })
+       tools.change(explain,desc[kind])
+       display.paint(({text})=>text(show?genotype:'第 '+(i+1)+' 格',0,0,.29,ink,'center',650))
+     }
+   }
   })
   ratio.paint(({text,rect})=>{
      rect(0,0,small?5.969:2.012,small?.725:.787,.108,'#1b4054')
      counts.forEach((value,i)=>{
        const x=(i-(small?1.5:.5))*(small?1.451:.933)
-       text(desc[i],x,.151,small?.179:.191,['#a3ef7b','#ffd063','#ddadff','#66efff'][i])
+       text(desc[i],x,.151,small?.179:.191,(small?['#ffeb97','#ffd063','#a3ef7b','#baf1c5']:['#a3ef7b','#ffd063'])[i])
        text(small?(value+' / 16'):(value+' / 4'),x,-.154,.223,'#fff')
      })
   })
   texture.needsUpdate=true
  }
- return {view:[.015,.044,1],fit:1.012,hint:small?'点方格读配子组合，点表头换亲本，下方统计表型份数':'点豆荚里的种子核对四种等可能组合，点表头换亲本',
+ return {view:[.015,.044,1],fit:1.012,hint:small?'A 表示黄色，B 表示圆粒。点格子换样本，点种子转动，点表头换亲本':'点豆荚里的种子核对四种等可能组合，点表头换亲本',
   actions:[{name:'下一组合',run:()=>pick((now.focus+1)%(n*n))}],update}
 }
 
 
 export async function cellSize(c){
- const {PI}=Math,{T,root}=c,b=await casework(c)
+ const {PI}=Math,{T,root}=c,b=await casework(c,'v4_cytology')
  const {pin,change,ball,box,mesh,add,rod,segment,group,imageSurface}=b
  const whole=group()
+ const single=b.piece('p5_resin',0,0,0,1,0,whole)
+ single.geometry=single.geometry.clone().translate(-3.616,0,0)
+ single.material.color.set(0x35caa2);single.material.roughness=.26
+ const stage=b.piece('p4_enamel')
+ stage.geometry=stage.geometry.clone().translate(0,1.849,0)
  const geo=new RoundedBoxGeometry(1,1,1,4,.044)
  const tint=new T.MeshStandardMaterial({color:0xffffff,roughness:.302,metalness:.04})
  const cubes=add(new T.InstancedMesh(geo,tint,64),whole)
- const faces=add(new T.InstancedMesh(new T.PlaneGeometry(.884,.884),new T.MeshStandardMaterial({color:0xffab43,roughness:.39}),288),whole)
+ const bracket=b.piece('p9_enamel',0,0,0,1,0,whole)
+ bracket.geometry=bracket.geometry.clone().translate(.861,3.312,0)
+ bracket.rotation.y=Math.PI
+ const section=b.piece('p6_pearl')
+ section.geometry=section.geometry.clone().translate(3.604,0,0)
+ root.remove(section)
+ const faces=add(new T.InstancedMesh(section.geometry,section.material,288),whole)
  const q=group(),ruler=rod([0,0,0],[1,0,0],.014,0x194567,q)
  const ends=[-1,1].map(k=>rod([0,0,0],[0,1,0],.012,0x194567,q))
- const tag=pin('',[0,.297,0],q,blue)
+ const tag=pin('',[0,.287,0],q,blue)
  const status=pin('',[0,-1.884,.071],root,sea)
  const dims=pin('原边长',[0,1.762,-.527],root,ink)
  const handle=pin('',[-1.917,.348,-.377],root,orange)
@@ -156,7 +190,7 @@ export async function cellSize(c){
  const rulers=[0,1,2].map(k=>{
    const axis=group(0,0,0,frame)
    if(k===1)axis.rotation.z=PI/2
-   if(k===2)axis.rotation.y=-PI/2
+   if(k===2)axis.rotation.y=PI/2
    const bar=rod([0,0,0],[1,0,0],.008,0x245980,axis)
    const ticks=Array.from({length:25},(_,i)=>rod([0,0,0],[0,1,0],.008,0x245980,axis))
    return {axis,bar,ticks}
@@ -168,7 +202,10 @@ export async function cellSize(c){
  const gap=()=>{
    const {n,a}=now,L=2.251+a*.021,l=L/n
    const pitch=l*(1+.313*amount),last=pitch*(n-1)/2,edge=last+l*.5
-   cubes.count=n*n*n;faces.count=0
+   cubes.count=n===1?0:n*n*n;faces.count=0
+   single.visible=n===1;single.scale.setScalar(l)
+   bracket.visible=n===1; bracket.position.set(edge,edge,edge);bracket.scale.setScalar(edge*1.723)
+   stage.scale.setScalar(edge*1.013);stage.position.y=-edge-.105
    for(let i=0;i<cubes.count;i++){
      const j=[i%n,Math.floor(i/n)%n,Math.floor(i/n/n)]
      const x=j.map(f=>f*pitch-last)
@@ -179,7 +216,7 @@ export async function cellSize(c){
      if(n===1||amount<.024)continue
      normals.forEach((dir,k)=>{
        if(j[k>>1]===(k%2?0:n-1))return
-       dummy.position.set(...x).addScaledVector(dir,l*.497)
+       dummy.position.set(...x).addScaledVector(dir,l*.498)
        dummy.scale.setScalar(l);dummy.quaternion.setFromUnitVectors(forward,dir)
        dummy.updateMatrix();faces.setMatrixAt(faces.count++,dummy.matrix)
      })
@@ -188,14 +225,14 @@ export async function cellSize(c){
       o.instanceMatrix.needsUpdate=true;o.boundingBox=o.boundingSphere=null
       o.visible=o.count>0
    }
-   cubes.instanceColor.needsUpdate=true
+   if(cubes.instanceColor)cubes.instanceColor.needsUpdate=true
    q.position.set(last,edge+.157,edge)
    segment(ruler,[-l/2,0,0],[l/2,0,0])
    ends.forEach((o,i)=>segment(o,[(i-.5)*l,-.061,0],[(i-.5)*l,.069,0]))
    change(tag,fmt(a/n)+' μm',labels)
    q.visible=labels&&n>1
    const low=-edge-.086
-   frame.position.set(low,low,low)
+   frame.position.set(low,-edge+.061,edge+.007)
    rulers.forEach(({bar,ticks},k)=>{
       segment(bar,[0,0,0],[edge-low+.073,0,0])
       ticks.forEach((o,i)=>{
@@ -204,14 +241,14 @@ export async function cellSize(c){
         segment(o,[x,0,0],[x,k===1?d:-d,0])
       })
    })
-   frame.visible=n===1&&labels
+   frame.visible=labels&&n===1
    change(dims,(n===1?'边长  ':'原边长  ')+a+' μm',labels,[-edge+.175,edge+.29,-edge*.526])
-   change(status,n**3+' 块  ·  总体积 '+a**3+' μm³',true,[1.192,-edge-.624,edge*.96])
-   change(handle,'分开后总表面积 ×'+n,n>1,[-edge-.752,-.392,edge+.16])
+   change(status,n**3+' 块  ·  总体积 '+a**3+' μm³',true,[1.194,-edge-.468,edge*.926])
+   change(handle,'总表面积 ×'+n,n>1,[-edge-.847,.075,edge+.147])
  }
- const toggle=()=>{goal=1-goal;if(matchMedia('(prefers-reduced-motion: reduce)').matches){amount=goal;gap()}c.refresh()}
+ const toggle=()=>{if(now.n===1){amount=0;goal=1;c.apply({n:2});return}goal=1-goal;if(matchMedia('(prefers-reduced-motion: reduce)').matches){amount=goal;gap()}c.refresh()}
  c.on([whole,tag,status],()=>c.next('n',1))
- c.on([dims,frame],()=>c.next('a',3))
+ c.on([dims,frame,stage],()=>c.next('a',3))
  c.on(handle,toggle)
  return {view:[.746,.554,1],fit:1.082,center:[0,0,0],extent:[[-1.951,2.033,1.987],[1.951,-1.906,-1.976],[1.951,2.178,1.917],[-1.917,-2.322,1.881]],
    hint:'点立方体等分，点原边长换尺寸，橙色是分离后新增的表面',

@@ -3,12 +3,19 @@
 let shelfAll=true
 function album(){
  const rows=library().filter(allowed).sort(byTopic)
- let prior='',html=''
- for(const x of rows){
-  const name=x.reason?x.module:x.unit?'专题专练':''
-  if(name&&name!==prior)html+='<h3 class="rsHeading">'+esc(name)+'</h3>'
-  prior=name
-  html+=btn('model',x.id,x.name,(x.id===m.id?'chosen ':'')+(x.reason?'rsTopic':x.unit?'special':''),'',x.id)
- }
+ let html=''
+ for(const x of rows)html+=btn('model',x.id,x.name,x.id===m.id?'chosen':'','',x.id)
  return '<div class="group atlasLibrary">'+html+'</div>'
 }
+
+// Measure after the thumbnails and two-line titles have set the real row heights.
+// Only adjust the shelf itself. Scrolling the page would hide the projection.
+function revealSelected(list){
+ if(!list||!list.isConnected||!list.clientHeight)return
+ const row=list.querySelector('.chosen')
+ if(!row||list.querySelector('[data-act=model]:not([data-album])'))return
+ const a=list.getBoundingClientRect(),b=row.getBoundingClientRect()
+ if(b.top>=a.top-1&&b.bottom<=a.bottom+1)return
+ list.scrollTop+=b.top-a.top-Math.max(0,(a.height-b.height)*.34)
+}
+

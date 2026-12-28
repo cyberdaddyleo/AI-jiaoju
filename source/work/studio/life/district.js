@@ -29,7 +29,7 @@ export function track(c,objects,{left,right,ground=0,parent=c.root,read,select})
 }
 export async function residents(c){
  const {T,id,root,on,apply,next}=c
- const b=await casework(c,'district')
+ const b=await casework(c,'district fieldMeter')
  const {piece,series,group,box,add,vec,rod,segment,ball,pin,change,vector,cursor,imageSurface}=b
  if(id==='age'){
     const pools=['junior','adult','elder'].map(k=>series(k,100))
@@ -111,23 +111,24 @@ export async function residents(c){
    const direction=vector([-1.618,1.333,1.268],[1.618,1.333,1.268],0x126ea4,root,.041)
    const birth=pin('',[-2.358,2.338,-.414],root,sea)
    const death=pin('',[2.179,2.394,-.322],root,orange)
-   const migration=pin('',[.117,2.137,1.231],root,blue)
+   const migration=pin('',[.101,2.864,.979],root,blue)
    const total=pin('',[0,-.514,2.048],root,ink)
    const turn=p=>apply({net:-p.net||5})
+   track(c,train,{left:-.811,right:.811,ground:.539,read:()=>.5+now.net/40,select:f=>apply({net:f*40-20})})
    on([train,crowd,migration],()=>next('net',5))
    on([station],(p,q)=>next(q.x<0?'birth':'death'))
    on(birth,()=>next('birth'));on(death,()=>next('death'))
    on([direction,total],turn)
    const signs=n=>(n>0?'+':'')+n
    let now
-   return {view:[.115,.753,1],fit:1.149,extent:[[-3.46,-.823,2.274],[3.328,2.934,-1.156]],center:[0,.791,.193],
-    hint:'点车站左、右两侧调出生率和死亡率，每名旅客代表净迁移 1 千人',
+   return {view:[.115,.652,1],fit:1.149,extent:[[-3.46,-.823,2.274],[3.328,2.934,-1.156]],center:[0,.791,.193],
+    hint:'拖车厢改变净迁移，点箭头调方向。每名旅客代表 1 千人',
     actions:[{name:'反向迁移',run:()=>turn(now)},{name:'无净迁移',run:()=>apply({net:0})}],
     update(p,t,s){
       now=p
       const n=p.net,orient=n>=0?1:-1,growth=p.birth-p.death+n
       train.position.x=.811*orient*abs(n)/20
-      direction.set([-orient*1.071,1.927,1.387],[orient*1.071,1.927,1.387]);direction.visible=n!==0
+      direction.set([-orient*1.132,2.318,1.176],[orient*1.132,2.318,1.176]);direction.visible=n!==0
       rear.visible=abs(n)>10
       crowd.count=0
       for(let i=0;i<abs(n);i++){
@@ -170,7 +171,7 @@ export async function residents(c){
 
 export async function zoning(c){
  const {root,on,apply,next}=c
- const b=await casework(c,'district'),{piece,box,pin,change,group}=b
+ const b=await casework(c,'district fieldMeter'),{piece,box,pin,change,group}=b
  const platform=piece('boulevard')
  for(let k of [-1,1])box(.127,1.852,.187,0x366874,k*3.788,.937,-1.283)
  const blocks=['metropolis','neighbourhood','foundry'].map((k,i)=>piece(k,0,.071,-.524,.735))
@@ -217,7 +218,7 @@ export async function zoning(c){
 
 export async function farms(c){
  const {root,id,on,apply,next}=c
- const b=await casework(c,'district agriculture'),{piece,group,box,pin,change,imageSurface}=b
+ const b=await casework(c,'district agriculture fieldMeter'),{piece,group,box,pin,change,imageSurface}=b
  const truck=piece('pickup')
  let current
  if(id==='farmProfit'){

@@ -14,7 +14,11 @@
    "deck",
    "quantity",
    "sampleTray",
-   "barRail"
+   "barRail",
+   "liftSleeve",
+   "liftCrown",
+   "chargePin",
+   "linearScale"
   ]
  },
  "wetlab": {
@@ -34,7 +38,10 @@
    "probe",
    "reagent",
    "spoon",
-   "readWheel"
+   "readWheel",
+   "sampleClamp",
+   "testRack",
+   "dropDetail"
   ]
  },
  "atomworks": {
@@ -51,7 +58,10 @@
    "wall",
    "junction",
    "slot",
-   "chip"
+   "chip",
+   "countBridge",
+   "countGrip",
+   "nucleusRail"
   ]
  },
  "kinetics": {

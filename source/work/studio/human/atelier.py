@@ -141,7 +141,7 @@ def mount(x,y,r,h,ice,night=False):
  for col,faces in F.items():
   used=list(dict.fromkeys(k for q in faces for k in q));ix={k:i for i,k in enumerate(used)}
   geo([v[k] for k in used],[[ix[k] for k in q] for q in faces],col,True)
-def vessel(x,y,k,ice=False):
+def vessel(x,y,k,ice=False,rod=False):
  def p(u,v,w):return (x+k*u,y+k*v,k*w+.011)
  rows=[]
  for w,l,d in [(.015,.72,.14),(.16,1.14,.24),(.205,1.18,.265)]:
@@ -165,6 +165,7 @@ def vessel(x,y,k,ice=False):
  box(*p(.359,.04,.326),.317*k,.241*k,.197*k,'915528',.036*k)
  for i in [-1,1]:box(*p(.359+i*.09,.04,.326),.024*k,.248*k,.21*k,'d49b5f')
  tube(p(-.22,-.118,.615),p(.109,-.095,.49),k*.068,orange)
+ if rod:G('cue3rod')
  path([p(.04,-.11,.47),p(.742,-.12,.91),p(1.3,-.131,1.093),p(1.9,-.145,1.135)],.014*k,'50322b')
  tube(p(1.9,-.145,1.135),p(1.88,-.15,.018),.006*k,'24405a',n=5)
  for r in [.13,.27]:

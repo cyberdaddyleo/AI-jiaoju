@@ -1,3 +1,4 @@
+import {setupTour} from '../edition/stops.js'
 import {indicators} from './indicators.js'
 // Visual presentation shared by the standalone lessons and the integrated classroom.
 // The book, lesson tables, playback state and export formats remain authoritative.
@@ -27,11 +28,11 @@ export function shelf(rail){
    if(!m||!title)continue
    const art=src(id)
    b.setAttribute('aria-label',m.name)
-   b.dataset.album=art?'object':m.unit?'unit':'reason'
+   b.dataset.album='object'
    if(!art)continue
    b.querySelector('svg')?.remove()
    const image=document.createElement('img')
-   if(m.unit||m.reason)image.loading='lazy'
+   if(b!==list.querySelector('[data-act=model]')&&!b.classList.contains('chosen'))image.loading='lazy'
    image.src=art;image.alt='';image.decoding='async';image.draggable=false
    const frame=document.createElement('i');frame.className='atlasMini'
    frame.append(image);b.prepend(frame)
@@ -43,6 +44,10 @@ export function shelf(rail){
   }
  }
  enhance();new MutationObserver(enhance).observe(list,{childList:true})
+ if(typeof ResizeObserver==='function'){
+   const ro=new ResizeObserver(()=>{if(!rail.isConnected){ro.disconnect();return}if(!filter)revealSelected(list)})
+   ro.observe(list)
+ }
  const trigger=rail.querySelector('.libraryName')
  if(trigger){
   const wrap=rail.querySelector('#switcher')
@@ -94,7 +99,7 @@ function segment(controls){
 }
 function createCard(main,k){
  const card=node(main,'section','atlasSide')
- let specimen=k==='bio'&&['cellMap','waterCell'].includes(m.id)
+ let specimen=!!m.gallery||k==='bio'&&['cellMap','waterCell'].includes(m.id)
  const header=node(card,'div','atlasHeading')
  header.innerHTML=ico(specimen?'aMicro':k==='geo'?'vOrbit':k==='phy'?'Table2':'vBook',21)
  node(header,'strong','',specimen?'结构观察':m.id==='waterBalance'?'流域收支':k==='zh'?'阅读提示':k==='en'?'表达提示':'观察要点')
@@ -137,20 +142,38 @@ function createCard(main,k){
   if(kind!==key)rebuild(kind)
   if(part){
    const select=field(main,'select[data-param=focus]')
-   const code=(part.group?'a':'p')+'Part'+(part.group&&part.index>3?part.index-3:part.index)
-   if(last===code)return
+   const code=part.key||(part.group?'a':'p')+'Part'+(part.group&&part.index>3?part.index-3:part.index)
+   if(part.gallery){
+    card.classList.add('ivDetail')
+    const meter=field(detail,'.ivMeter')||node(detail,'div','ivMeter')
+    const rows=part.reading
+    if(meter.hidden!==(!part.show||!rows.length))meter.hidden=!part.show||!rows.length
+    if(!meter.hidden){
+     for(let i=0;i<rows.length;i++){
+      const [label,x,unit]=rows[i],span=meter.children[i]||node(meter,'span','ivValue')
+      if(!span.firstChild){node(span,'span','');node(span,'b','')}
+      text(span.firstChild,label+' ');text(span.lastChild,x+(unit?' '+unit:''))
+     }
+     while(meter.childElementCount>rows.length)meter.lastElementChild.remove()
+    }
+   }
+   const signature=code+'|'+part.name+'|'+Number(!!part.inspecting)+'|'+Number(!!part.show)
+   if(last===signature)return
    if(select)for(const [i,opt] of [...select.options].entries()){
     opt.disabled=opt.hidden=i>=part.options.length
     text(opt,part.show&&part.options[i]?part.options[i]:'结构 '+(i+1))
    }
-   last=code
+   last=signature
    if(kind==='part'){
     const [im,name,about]=nodes
-    im.src=src(code)||src('cellMap');im.alt=part.name
+    const art=src(code)||src(code.replace(/-v[0-9]+-p/,'-p'))||src(m.id)
+    im.parentElement.hidden=!art
+    if(art)im.src=art;else im.removeAttribute('src')
+    im.alt=part.name
     text(name,part.name);text(about,part.note)
     if(part.inspectable){
      const btn=im.parentElement
-     btn.title=part.inspecting?'返回完整细胞':'单独观察'+part.name
+     btn.title=part.inspecting?(m.gallery?'返回完整模型':'返回完整细胞'):'单独观察'+part.name
      btn.setAttribute('aria-label',btn.title)
      btn.setAttribute('aria-pressed',String(part.inspecting))
     }
@@ -196,25 +219,31 @@ export function arrange(main,k,ico){
  const ctl=main.querySelector('.controls'),world=main.querySelector('.vWorld')
  if(!ctl||!world||m.unit||m.reason||m.id==='customAI')return
  const sync=segment(ctl)
- const {card,update}=createCard(main,k)
+ const {card,update}=m.tour?setupTour(main,ctl,world,{src,field,node,text}):createCard(main,k)
  let prevSize=''
  const layout=()=>{
   if(!main.isConnected)return
   const y=ctl.offsetTop+ctl.offsetHeight+parseFloat(getComputedStyle(main).getPropertyValue('--gutter')||'12')
   const room=world.clientHeight-y-14
-  const sig=[y,room].join()
+  const font=parseFloat(getComputedStyle(card).fontSize)||14
+  // Narrow projectors wrap long part names and readouts to additional lines.
+  // Measure the fixed control column even while the detail panel is hidden.
+  const width=ctl.clientWidth
+  const sig=[y,room,font,width].join()
   if(prevSize===sig)return
   prevSize=sig
   card.style.top=y+'px';card.style.maxHeight=Math.max(0,room)+'px'
-  card.classList.toggle('tiny',room<177);card.classList.toggle('compact',room<288)
-  card.classList.toggle('short',room<224)
-  card.hidden=room<120
+  const lines=room/font,narrow=width>0&&width<font*17.5
+  card.classList.toggle('tiny',lines<12.65)
+  card.classList.toggle('compact',lines<(m.gallery?(narrow?25.3:22.6):20.6))
+  card.classList.toggle('short',lines<(m.gallery?(narrow?20.65:18.7):16))
+  card.hidden=room<Math.min(120,8.6*font)
   card.style.setProperty('--free',Math.max(0,room)+'px')
  }
  const ro=new ResizeObserver(layout);ro.observe(ctl);ro.observe(world)
  const actions=main.querySelector('.vActions')
  const decorate=()=>{
-  const names={'分层 / 复原':'vStack','切换细胞':'swapCell','细胞图解':'vBook','地形图解':'vBook','地形雨图解':'vBook','调平右侧':'vBalance','经纬网':'aGrid','昼夜明暗':'aDay','翻转题卡':'vReset','下一题':'ChevronRight'}
+  const names={'上一步':'ChevronLeft','下一步':'ChevronRight','下一部件':'ChevronRight','分层 / 复原':'vStack','切换细胞':'swapCell','细胞图解':'vBook','地形图解':'vBook','地形雨图解':'vBook','调平右侧':'vBalance','经纬网':'aGrid','昼夜明暗':'aDay','翻转题卡':'vReset','下一题':'ChevronRight'}
   for(const b of actions.children){
    const name=b.textContent
    if(!names[name]||b.dataset.caption)continue

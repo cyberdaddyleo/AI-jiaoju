@@ -469,3 +469,28 @@ body #root main.hasDialog.mode3.earOpen{--player-height:clamp(178px,21.5vh,260px
 /* Rendered directly from the model, shown only if the 3D device fails. */
 .usesStill .vFrame>.sceneStill{position:absolute;max-height:none;max-width:none;pointer-events:none;user-select:none}
 .usesStill .vFrame>button.vLabel[data-direct=true]{font-family:inherit;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+.hasReading .vFrame .vGuide {height:2px;box-shadow:0 1px 3px #68331870}
+.hasReading .vFrame .vGuide:before {width:8px;height:8px;border-width:2px}
+.hasReading.noInkPins .vGuide {display:none!important}
+/* The 3D reading stage can reserve the margins for short discovery tabs.
+   Number-only tokens still fit very small screens and magnified details. */
+body #root .hasReading .vFrame.inkSpots .vLabel.inkPin span{display:inline!important}
+body #root .hasReading .vFrame.inkSpots .vLabel.inkPin{padding:.31em .72em .31em .35em;border-radius:.84em;font-weight:650;gap:.32em;font-size:clamp(12px,1.04vw,22px)}
+body #root .hasReading .vFrame.inkSpots .vLabel.inkPin b{display:grid;place-items:center;min-width:1.32em;height:1.32em;border-radius:50%;font-size:.918em;background:#fcdfcb;color:#9a402b;font-weight:700}
+body #root .hasReading .vFrame.inkSpots .vLabel.inkPin.selected b{color:#8b301d;background:#fff7e7}
+body #root .hasReading .vFrame.inkSpots .vLabel.inkPin:not(.selected){border:1px solid #d8ab8e80;color:#583622;background:#fffefa}
+@media(max-width:630px){
+ body #root .hasReading .vFrame.inkSpots .vLabel.inkPin{font-size:12px;padding:.28em .5em .28em .32em;gap:.22em}
+ .hasReading .vFrame.inkSpots .vGuide:before{width:6px;height:6px;border-width:1.55px}
+}
+/* Keep the player's second line clear in both lecture and practice modes. */
+.hasReading .inkBar .inkQuote{min-width:0;min-height:0}
+.hasReading .inkQuote>span{line-height:1.31;text-wrap:balance}
+.hasReading .inkQuote>small,.hasReading .inkQuote>span{max-width:100%;flex-shrink:0;overflow-wrap:anywhere}
+.hasReading .inkQuote small{line-height:1.35}
+.hasDialog .voiceLines strong{overflow-wrap:anywhere}
+.hasDialog .voiceLines p{line-height:1.36;text-wrap:pretty}
+@media (max-width:660px) and (min-height:531px){
+  .hasReading .inkBar{grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+}
+

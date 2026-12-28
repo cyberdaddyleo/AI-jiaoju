@@ -38,17 +38,50 @@ function analog(c,b,{x,y,z,k=1,color=0x195f9e,parent}){
  const g=group(x,y,z,parent);g.scale.setScalar(k);g.rotation.x=-.19
  const frame=piece('chronometer',0,0,0,1,0,g)
  const dial=imageSurface(1.331,1.331,0,0,.062,g,454)
- dial.paint(({text})=>{
+ dial.paint(({text,ctx})=>{
+    const porcelain=ctx.createRadialGradient(-.17,-.2,.094,0,0,.623)
+    porcelain.addColorStop(0,'#fffcf5');porcelain.addColorStop(.848,'#f9f1da')
+    porcelain.addColorStop(1,'#e7d6b4')
+    ctx.fillStyle=porcelain;ctx.beginPath();ctx.arc(0,0,.599,0,PI*2);ctx.fill()
+    ctx.strokeStyle='#b78943';ctx.lineWidth=.004
+    for(const radius of [.422,.604]){ctx.beginPath();ctx.arc(0,0,radius,0,2*PI);ctx.stroke()}
     for(let j=1;j<=12;j++){
        const a=j*PI/6
        text(String(j),.511*sin(a),.511*cos(a),.164,ink)
     }
  })
- const a=group(0,0,.089,g),h=group(0,0,.128,g)
- box(.036,.678,.037,color,0,.224,0,a)
- box(.064,.47,.048,0x233d54,0,.131,0,h)
- ball(.067,0xe77d22,0,0,.17,g)
- return {g,turn(m){a.rotation.z=-2*PI*mod(m,60)/60;h.rotation.z=-2*PI*mod(m,720)/720}}
+ const a=piece('minuteNeedle',0,0,.101,1,0,g),h=piece('hourNeedle',0,0,.146,1,0,g)
+ a.material.color.setHex(color);h.material.color.setHex(0x1b344a)
+ piece('timeAxis',0,0,.159,1,0,g)
+ function rotateClock(read,write){
+    // Unwrap the grabbed angle across 12 o'clock and retain its starting
+    // offset. A full clockwise revolution advances the dial by twelve hours.
+    const {T}=c
+    const drag=ray=>{
+      g.updateWorldMatrix(true,false)
+      const p=new T.Vector3(),u=new T.Vector3(0,0,.072)
+      const plane=new T.Plane().setFromNormalAndCoplanarPoint(g.getWorldDirection(new T.Vector3()),g.localToWorld(u))
+      const angle=r=>{
+         if(!r.intersectPlane(plane,p))return null
+         g.worldToLocal(p)
+         if(Math.hypot(p.x,p.y)<.037)return null
+         return atan2(p.x,p.y)
+      }
+      let prev=angle(ray),n=read()
+      return r=>{
+         const q=angle(r)
+         if(q==null)return
+         if(prev!=null){
+            const d=q-prev
+            n+=atan2(sin(d),cos(d))*6/PI
+            write(round(n))
+         }
+         prev=q
+      }
+    }
+    g.traverse(o=>{if(o.isMesh){o.userData.drag=drag;o.userData.cursor='grab'}})
+ }
+ return {g,rotateClock,turn(m){a.rotation.z=-2*PI*mod(m,60)/60;h.rotation.z=-2*PI*mod(m,720)/720}}
 }
 function meridianArc(c,b,parent,color,size=.013,R=1.575){
  const {T}=c,{group,mesh}=b
@@ -161,9 +194,9 @@ export async function observatory(c){
  }
  if(geo||clocks||slope||season)dragPoint(A,clocks?'a':null)
  if(clocks)dragPoint(B,'b')
- const hints={globe:'点球面选纬度，点钟面调地方时。播放可观察昼夜更替',
+ const hints={globe:'点球面选纬度，拨动钟面改时间，播放观察昼夜更替',
    coord:'点球面或拖黄点定位，转动地球观察半球分界',
-   localTime:'拖蓝、橙两点选经度，点左钟改时间。两钟都显示地方太阳时',
+   localTime:'拨左钟改甲地时间，拨右钟改乙地经度。球面蓝、橙点也可拖动',
    seasons:'点轨道上的金点选节气，点地球选纬度。公转方向从北极上空观察',
    datelineFlight:'拖下方航线查看跨线前后，点飞机调转方向。飞行高度已放大',
    sunIncline:'点球面改观测纬度，点太阳改变直射纬度。线段和距离为示意'}
@@ -197,11 +230,13 @@ export async function observatory(c){
     const devices=[-1,1].map((k,i)=>{
        const gp=group(k*2.601,-.163,.171)
        piece('telescopeStand',0,-1.251,0,.941,0,gp)
-       const {g,turn}=analog(c,b,{x:0,y:0,z:0,k:1.024,color:i?0xd64c20:0x157eac,parent:gp})
+       const {g,turn,rotateClock}=analog(c,b,{x:0,y:0,z:0,k:1.024,color:i?0xd64c20:0x157eac,parent:gp})
        const note=pin('',[0,-1.604,.047],gp,i?orange:blue)
        const name=pin('',[0,1.205,0],gp,i?orange:blue)
        on([gp,note],()=>i?next('b',15):next('hr'))
        on(name,()=>next(i?'b':'a',15))
+       if(i)rotateClock(()=>state[0].b/15,x=>apply({b:clamp(x,-11,11)*15}))
+       else rotateClock(()=>state[0].hr,x=>apply({hr:mod(x,24)}))
        return {turn,name,note}
     })
     api.view=[0,.117,1]
@@ -231,7 +266,7 @@ export async function observatory(c){
     const flightPath=u=>pos(165+30*u,22+sin(PI*u)*5,1.663+.302*sin(PI*u))
     const arc=arm(c,b,body,.014,0xfff8ac)
     arc.setArc(1,flightPath)
-    const plane=piece('jetliner',0,0,0,.482,0,body);plane.material.side=T.DoubleSide
+    const plane=piece('jetliner',0,0,0,.605,0,body);plane.material.side=T.DoubleSide
     const band=[-1,1].map(k=>{
        const g=meridianArc(c,b,body,0xade7e8,.006)
        g.rotation.y=(180+k*7.5)*rad
@@ -240,13 +275,15 @@ export async function observatory(c){
     })
     const dial=group(0,-1.803,1.666)
     dial.rotation.x=-.213
+    const strip=piece('timeRibbon',0,0,-.027,1,0,dial)
     const runway=imageSurface(4.954,.814,0,0,0,dial,1240)
     const selected=box(.047,.163,.037,0xffc339,0,-.151,.033,dial)
     const stop=pin('',[0,-.57,1.614],main,blue)
-    const dayTag=pin('',[0,1.242,1.457],root,orange)
+    const dayTag=pin('',[0,1.361,1.457],root,orange)
     let last=-1
     const at=f=>seek(state[0].dir?1-f:f)
     cursor(runway.face,q=>at(clamp((q.x+1.722)/3.444)))
+    for(const o of [selected,strip])Object.assign(o.userData,{pick:runway.face.userData.pick,drag:runway.face.userData.drag,cursor:'ew-resize'})
     on([plane,arc,dayTag,stop,band],()=>next('dir'))
     actions.push({name:'跨线前',run:()=>seek(.487)},{name:'跨线后',run:()=>seek(.513)})
     const zones=['东十一区','东十二区','西十二区','西十一区']
@@ -335,6 +372,7 @@ export async function observatory(c){
     if(day){
        const stand=piece('telescopeStand',2.637,-1.312,0,.947)
        on([watch.g,obs,stand,readout],()=>next('start',1))
+       watch.rotateClock(()=>state[0].start,x=>apply({start:mod(x,24)}))
     }
     const sunbeam=!day?vector([-2,0,0],[-1.61,0,0],0xff9d17,main,.018):null
     const tangent=!day?rod([0,0,0],[0,1,0],.014,0x2e6e73,main):null

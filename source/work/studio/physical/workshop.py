@@ -1084,14 +1084,249 @@ def heat():
    a=j*tau/12;box(.421*cos(a),.421*sin(a),.313,.197,.091,.106,steel,.011,a+.25)
   twist(i,(x,0,-.119),(0,pi/2 if x>0 else -pi/2,0))
 
+def refinements(k):
+ if k=='hardware':
+  # A calibrated, signed slide gauge: the plunger can extend either side of zero.
+  G('liftSleeve')
+  for t,w,d,h,c in [(-.053,1,.856,.103,ink),(-.013,.939,.812,.054,alloy),(.019,.847,.776,.064,silver),(.057,.833,.747,.031,ivory)]:
+   skirt(w,d,.061,t,t+h,c,.011)
+  for s in [-1,1]:
+   bolt(.386*s,-.292,.084,.041)
+   bolt(.386*s,.292,.084,.041)
+  for j in range(7):
+   box((j-3)*.057,-.435,.001,.029,.016,.021,orange if j==0 else aqua)
+  G('liftCrown')
+  skirt(1,.804,.085,-.073,.023,ink,.019)
+  skirt(.981,.81,.072,-.018,.044,alloy,.015)
+  skirt(.908,.761,.061,.032,.078,silver,.019)
+  skirt(.841,.666,.041,.074,.105,ivory,.012)
+  for s in [-1,1]:
+   bolt(s*.339,-.241,.107,.041,.027,steel)
+   bolt(s*.339,.241,.107,.041,.027,steel)
+  box(0,-.408,-.028,.712,.017,.049,lead,.009)
+  for j in range(7):
+   box((j-3)*.061,-.42,-.027,.024,.011,.016,aqua)
+  G('chargePin')
+  # Neutral ceramic core accepts the live colour of the reagent.
+  skirt(1,.911,.109,-.47,.474,'dbe5ed',.094)
+  skirt(.961,.874,.092,.424,.486,'f7fafa',.03)
+  for s in [-1,1]:
+   for t in [-1,1]:
+    cyl(.334*s,.321*t,.489,.046,.016,'a3bacc',n=12)
+  for i in [-1,1]:
+   box(i*.379,-.458,.0,.019,.015,.726,ivory,.005)
+  box(0,-.453,-.306,.449,.026,.023,'9fb4cc',.009)
+  G('linearScale')
+  box(0,0,0,.137,.097,1,ink,.023)
+  box(0,-.055,0,.119,.014,.984,ivory,.006)
+  for i in range(41):
+   w=.097 if i%10==0 else .066 if i%5==0 else .036
+   box(.053-.5*w,-.066,(i-20)*.024,w,.009,.0052 if i%5==0 else .0031,ink if i%10 else orange)
+  for i in [-1,1]:
+   box(0,0,.484*i,.197,.139,.033,silver,.012)
+  G('barRail')
+  for side in [-1,1]:
+   box(.441*side,-.459,0,.044,.091,.954,alloy,.016)
+  for j in range(19):
+   box(-.077,-.514,.05*(j-9),.041 if j%2==0 else .074,.019,.005,silver)
+  G('footplate')
+  for i in [-1,1]:
+   for j in [-1,1]:
+    box(i*1.931,.503*j,-.101,.144,.051,.153,ink,.021)
+    bolt(i*1.93,.503*j,-.01,.037,.025,alloy)
+  for i in [-1,1]:
+   box(0,i*1.001,-.052,1.172,.014,.018,alloy)
+   box(0,i*.965,.001,2.469,.009,.004,silver)
+ if k=='atomworks':
+  G('slot')
+  for j in [-1,1]:
+   cross(j*.423,-.339,-.054,.02)
+   box(.434*j,0,.054,.057,.55,.088,alloy,.017)
+   box(.434*j,.012,.094,.028,.524,.019,steel,.007)
+  box(0,-.347,-.067,.622,.021,.123,ink,.021)
+  box(0,-.356,-.064,.479,.013,.077,teal,.014)
+  for j in range(10):box(.039*(j-4.5),-.367,-.064,.021,.016,.031,aqua if j%3 else '97f9c7',.003)
+  G('countBridge')
+  skirt(1,.423,.067,-.198,.19,ink,.029)
+  box(0,-.22,0,.954,.016,.273,alloy,.006)
+  box(0,-.237,-.008,.854,.025,.249,night,.012)
+  for j in [-1,1]:
+   cross(.462*j,-.235,.0,.023)
+   cross(.338*j,-.212,.149,.026)
+   bolt(.364*j,0,.196,.039,.024)
+  box(0,0,.191,.566,.238,.018,steel,.008)
+  for j in range(11):box(.042*(j-5),0,.204,.017,.141,.023,ink,.006)
+  G('countGrip')
+  for i in [-1,1]:
+   drum(0,0,.47*i,.071,.066,ink,.008,18)
+   hoop(0,0,.44*i,.064,.005,brass,14,5)
+   drum(0,0,.416*i,.048,.073,alloy,.009,18)
+  drum(0,0,0,.031,.843,silver,.004,16)
+  G('nucleusRail')
+  # Concentric registration rings on the detachable cutaway base.
+  for r,c in [(.271,steel),(.349,bronze),(.421,silver),(.464,alloy)]:
+   hoop(0,0,0,r,.0047,c,57,6)
+  for k in range(36):
+   a=k*tau/36
+   box(.389*cos(a),.389*sin(a),0,.11 if k%3==0 else .057,.009,.009,ink,0,a)
+  G('chip')
+  for i in range(12):
+   a=i*pi/6;box(.224*cos(a),.224*sin(a),.046,.032,.029,.024,bronze,.003,a)
+ if k=='wetlab':
+  G('cell')
+  for i in range(17):
+   a=i*tau/17
+   box(.638*cos(a),.638*sin(a),.233,.146,.023,.018,alloy if i%2==0 else silver,.002,a)
+  for j in [-1,1]:
+   for i in range(11):
+    a=i*tau/11;box(.488*j+.124*cos(a),.124*sin(a),.404,.025,.022,.061,steel,.003,a)
+   bolt(j*.488,0,.514,.051,.019,bronze)
+  G('sampleClamp')
+  # Tempered-steel band and rubber foot for a glass vessel.
+  drum(0,0,-.098,1.124,.178,ink,.034,66)
+  drum(0,0,-.067,1.136,.072,steel,.023,64)
+  drum(0,0,-.024,1.125,.053,alloy,.018,68)
+  drum(0,0,.004,1.026,.027,silver,.01,59)
+  hoop(0,0,.014,1.035,.023,ink,67,8)
+  for i in range(3):
+   a=tau*i/3
+   footing(.81*cos(a),.81*sin(a),-.177,.078)
+   bolt(1.081*cos(a),1.081*sin(a),.012,.033,.014)
+  G('testRack')
+  for i in [-1,1]:
+   skirt(.994,.686,.108,-.016,.083,ink,.016,2.03*i,.469)
+   cyl(2.03*i,.499,.214,.167,.289,silver,n=24)
+   drum(2.03*i,.5,.337,.19,.087,blue,.014,23)
+   cyl(2.03*i,.499,2.154,.063,3.731,alloy,n=22)
+   drum(2.03*i,.5,4.091,.089,.23,ink,.018,21)
+   tube((2.03*i,.488,4.091),(2.03*i,-.016,4.091),.049,alloy,n=15)
+   cross(2.03*i,-.044,4.091,.074)
+   for j in [-1,1]:
+    bolt(2.03*i+.351*j,.34,.094,.051)
+  G('dropDetail')
+  for j in range(6):
+   z=.313+j*.098
+   hoop(0,0,z,.109,.006,'405d70',21,6)
+   box(-.044,-.1,z,.068 if j%2 else .11,.009,.011,alloy)
+  for s in [-1,1]:
+   box(.101*s,0,.585,.008,.011,.703,ivory)
+  hoop(0,0,.177,.103,.012,silver,24,6)
+  G('reagent')
+  for j in range(12):
+   a=tau*j/12;box(.217*cos(a),.217*sin(a),1.089,.014,.018,.112,alloy,0,a)
+  G('stir')
+  for j in [-1,1]:
+   for a in [-1,1]:
+    cross(j*1.241,-1.416,-.331+.058*a,.026)
+   for u in range(17):
+    a=-.667+u*4.48/16
+    r=.229
+    box(.865*j+r*cos(a),-1.478,-.412+r*sin(a),.026,.013,.026 if u%4==0 else .01,ivory)
+ if k=='kinetics':
+  G('sheave')
+  for j in range(6):
+   a=(j+.5)*tau/6
+   front(.219*cos(a),-.144,.219*sin(a),.039,.014,ink,.002,14)
+  i=index()
+  for j in range(12):
+   a=j*tau/12
+   box(.369*cos(a),.369*sin(a),.122,.041,.015,.01,bronze if j%3==0 else steel,.002,a)
+  twist(i,(0,0,0))
+  G('weight')
+  # A spun brass weight with concentric tool traces and milled collar.
+  for r in [.191,.219,.312]:hoop(0,0,.165,r,.004,steel,38,5)
+  for j in range(28):
+   a=tau*j/28
+   box(.424*cos(a),.424*sin(a),.087,.009,.022,.074,'cb8433',.002,a)
+  G('rotor')
+  i=index()
+  for h,r,c in [(.008,.825,silver),(.009,.633,alloy),(.012,.392,alloy),(.021,.155,bronze)]:
+   hoop(0,0,h,r,.004,c,88,5)
+  for j in range(12):
+   a=j*pi/6
+   box(.851*cos(a),.851*sin(a),.012,.031,.014,.013,orange if j==0 else ink,.003,a)
+  twist(i,(0,0,0))
+  G('cartTop')
+  for y in [-.127,.127]:
+   box(0,y,.078,.586,.036,.012,steel,.004)
+  for i in range(3):
+   box((i-1)*.126,0,.078,.052,.131,.015,lead,.006)
+  G('timerArch')
+  box(0,-.599,.735,.154,.037,.308,lead,.011)
+  for j in range(3):front(0,-.626,.643+.093*j,.028,.023,[orange,alloy,aqua][j],.004,15)
+  box(0,-.647,1.083,.167,.093,.175,silver,.018)
+  cross(0,-.701,1.083,.044)
+ if k=='electric':
+  G('stack')
+  for j in [-1,1]:
+   for i in range(10):
+    x=1.55*j+.056*(i-4.5)
+    box(x,-.378,.018,.023,.014,2.334,steel)
+   for h in [-1,1]:
+    for i in range(3):
+     box(0,-.418,h*(1.512+.113*i),3.963,.009,.013,ink)
+    for i in [-1,1]:bolt(j*1.8,i*.246,1.931,.073,.039)
+  G('magnetShoe')
+  for i in range(5):
+   box(-.129,-1.055,-1.118+i*.061,.883,.024,.028,ink,.003)
+  for j in [-1,1]:cross(-.129+.411*j,-1.061,-.731,.051)
+  G('galvanometer')
+  for j in [-1,1]:cross(.449*j,-.114,-.273,.033)
+ if k=='photon':
+  G('lensRing')
+  for j in range(6):
+   a=pi/6+pi*j/3
+   for s in [-1,1]:
+    i=index()
+    bolt(1.086*cos(a),1.086*sin(a),.144,.024,.019,brass)
+    twist(i,(0,0,0),(0,pi*.5*s,0))
+  G('rayBox')
+  cross(-.117,-.234,.015,.032)
+  cross(-.117,.234,.015,.032)
+  i=index()
+  for j in range(19):
+   a=j*tau/19
+   box(.21*cos(a),.21*sin(a),.116,.018,.018,.068,alloy,.003,a)
+  hoop(0,0,.416,.123,.007,teal,34,6)
+  twist(i,(0,0,0),(0,pi/2,0))
+ if k=='acoustic':
+  G('barrier')
+  # Reinforced rear of the reflecting panel: the reflecting face remains flat.
+  for a in [-1,1]:
+   for j in [-1,1]:
+    box(.091,a*1.284,j*1.212,.186,.131,.271,lead,.013)
+    cross(.068,a*1.354,j*1.212,.05)
+   box(.163,0,a*1.329,.074,2.57,.066,steel,.014)
+   box(.164,a*1.191,0,.063,.052,2.647,alloy,.009)
+  for m in range(7):
+   for i in range(4):
+    box(.153,(i-1.5)*.571,(m-3)*.356,.026,.546,.329,'496178' if m%2==0 else '435b72',.018)
+  G('railStart')
+  bolt(-.26,0,-1.053,.041,.026)
+  bolt(.26,0,-1.053,.041,.026)
+  box(0,-.124,.273,.178,.023,.095,alloy,.009)
+  for j in [-1,1]:cross(.063*j,-.137,.27,.017)
+  G('monitor')
+  for j in range(8):box(-.019,-.701,-.657+.064*j,.427,.012,.026,ink,.004)
+  for a in [-1,1]:
+   box(a*.421,-.69,0,.021,.014,1.632,silver,.005)
+   cross(a*.332,-.7,.747,.031)
+ if k=='thermal':
+  G('gasSeal')
+  for r in [.498,.741,.959]:hoop(0,0,.283,r,.009,steel,47,5)
+  G('heatSink')
+  for j in range(4):
+   box((j-1.5)*.164,-.788,-.731,.102,.027,.039,ink,.008)
+  for j in [-1,1]:cross(.321*j,-.779,.617,.038)
+
 def assemble():
  names={};meta={}
  for k,fn,title in [('hardware',bed,'实验台 · 精密支架'),('wetlab',wet,'分析化学 · 玻璃仪器配件'),('atomworks',particles,'物质结构 · 计数器具'),('kinetics',transit,'机械 · 运动'),('electric',fields,'电学 · 磁学'),('photon',optics,'光学实验'),('acoustic',acoustic,'声学 · 波动'),('thermal',heat,'热学实验')]:
   if subset and k not in subset:continue
-  start(k);fn()
+  start(k);fn();refinements(k)
   if not A.buffers:
    bpy.data.collections.remove(A.collection);continue
-  bake()
+  bake(isolated=True)
   items=list(A.collection.objects);N=len(items);cols=4 if N>9 else 3;rows=math.ceil(N/cols)
   for j,ob in enumerate(items):
    center=sum((Vector(coord)for coord in ob.bound_box),Vector())/8

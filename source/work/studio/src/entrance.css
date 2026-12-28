@@ -113,3 +113,18 @@
   #hall #cards{--total:calc(4 * round(down,var(--box),.015625px) + var(--gap)*3)}
  }
 }
+
+/* Direct link to the online classroom. Preferences and local work stay in this tab. */
+#hall .hallTools{display:flex;align-items:stretch;gap:clamp(8px,1vw,16px);pointer-events:auto;white-space:nowrap}
+#hall .commercialLink{display:inline-flex;align-items:center;justify-content:center;gap:.3em;padding:.47em 1em;font-size:clamp(14px,1.11vw,20px);font-weight:610;color:#1056bb;text-decoration:none;border:1px solid #a7c7ef;border-radius:2em;background:#f5faffdf}
+#hall .commercialLink svg{width:1.05em;height:1.05em}
+#hall .commercialLink:hover{background:#fff;border-color:#6299e9;color:#08499f}
+#hall .commercialLink:focus-visible{outline:3px solid #1870ff;outline-offset:3px}
+@media(max-width:620px){
+ #hall .commercialLink,#hall #pref{font-size:13px;padding:.46em .76em;min-height:35px;gap:.3em}
+}
+@media(max-width:375px){
+ #hall #pref{padding:.45em;width:36px}
+ #hall #pref span{display:none}
+ #hall #pref svg{width:1.42em;height:1.42em}
+}

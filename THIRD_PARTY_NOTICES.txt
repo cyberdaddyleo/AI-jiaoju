@@ -9,12 +9,25 @@ Amante, C. and B. W. Eakins (2009). ETOPO1. NOAA NGDC. https://doi.org/10.7289/V
 Made with Natural Earth. https://www.naturalearthdata.com/
 
 课堂媒体与数据
-全部英语朗读采用 Seed Audio 1.5 合成。语文朗读使用 Kokoro v1.1 中文语音，处理工具为 sherpa-onnx。
+全部英语朗读采用 Seed Audio 1.5 合成。语文朗读采用 Seed Audio 1.5 和 Kokoro v1.1 中文语音，后者通过 sherpa-onnx 合成。
 https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
 https://github.com/k2-fsa/sherpa-onnx
 网页分发已生成的录音，不含上述服务密钥、语音模型权重或语音引擎。
 分子演示使用 RDKit 离线计算的示意坐标，网页不包含 RDKit 程序。
 https://www.rdkit.org/
+
+糖类结构参考记录
+ChEBI team, EMBL-EBI. Chemical Entities of Biological Interest. CC BY 4.0
+https://www.ebi.ac.uk/chebi/about
+https://creativecommons.org/licenses/by/4.0/
+麦芽糖（还原端 β 型） https://www.ebi.ac.uk/chebi/CHEBI:18147
+蔗糖 https://www.ebi.ac.uk/chebi/CHEBI:17992
+乳糖（还原端 α 型） https://www.ebi.ac.uk/chebi/CHEBI:36219
+α-D-吡喃葡萄糖 https://www.ebi.ac.uk/chebi/CHEBI:17925
+β-D-呋喃果糖 https://www.ebi.ac.uk/chebi/CHEBI:28645
+以上条目的原子连接和立体化学记录用于生成示意构象。模型经 RDKit 构象计算、Blender 球棍绘制和教学分组，颜色与球半径已调整。ChEBI 记录沿用原许可。
+
+地理场景
 地理选科图中的地形也取样自 ETOPO1。地表高差经过视觉夸张，非测绘数据。
 
 Three.js r180

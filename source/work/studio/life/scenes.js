@@ -157,7 +157,10 @@ async function bioMore(c) {
   press(ov,'子房与胚珠','受精后，子房可发育成果实，胚珠可发育成种子。')
   const ta=tag('柱头',[0,.67,1]),tb=tag('子房',[.36,-.25,.52]),tc=tag('果实',[.92,.42,.61]),td=tag('种子',[-.45,.13,.92])
   let now
-  flower(c,a,shell,nuts,[ta,tb,tc,td])
+  const te=tag('花药',[.588,.34,.8],root,'#98611a'),tf=tag('花瓣',[-.908,-.53,.312],root,'#ac3b61')
+  te.userData.offset=[.242,-.124];tf.userData.offset=[-.181,.19]
+  ta.userData.offset=[-.271,-.191];tb.userData.offset=[.279,.196]
+  flower(c,a,shell,nuts,[ta,tb,tc,td,te,tf])
   return {view:[.253,.184,1],fit:1.082,extent:[[-1.638,-1.784,.231],[1.64,1.817,.022]],hint:'点花的各部位观察 · 右上角切换阶段',actions:[{name:'下一阶段',run:()=>params({stage:(now.stage+1)%4})}],update(p,t,s){
    now=p
    const fruit=p.stage===3
@@ -175,7 +178,7 @@ async function bioMore(c) {
    ta.position.set(.012,.334,.912)
    tb.position.set(.275,-.177,.355)
    eggs.forEach((o,i)=>{o.visible=i<p.ov;const t=i*full/p.ov,d=p.ov>1?.157:0;o.position.set(d*sin(t),d*cos(t),p.ov>1?.487:.52);o.rotation.z=-t})
-   ta.visible=tb.visible=s&&!fruit;tc.visible=td.visible=s&&fruit
+   te.visible=tf.visible=ta.visible=tb.visible=s&&!fruit;tc.visible=td.visible=s&&fruit
   }}
  }
  if(id==='stoma'){

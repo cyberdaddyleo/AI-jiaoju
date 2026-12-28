@@ -1,0 +1,10 @@
+node_modules/
+qa/
+__pycache__/
+*.blend1
+*.blend2
+*.pyc
+.DS_Store
+src/active.js
+src/include.js
+test.html

@@ -20,6 +20,7 @@ export function sheet(c,b,nx,ny,parent,options={}){
  shape.setIndex(ix)
  shape.setAttribute('position',pos);shape.setAttribute('color',rgb)
  const object=b.mesh(shape,0xffffff,0,0,0,parent,{side:T.DoubleSide,vertexColors:true,roughness:.734,...options})
+ object.material.userData.kind=object.material.roughness>.6?'rock':'resin'
  const color=new T.Color()
  const rebuild=fn=>{
    for(let y=0;y<=ny;y++)for(let x=0;x<=nx;x++){
@@ -66,7 +67,7 @@ export function courseLine(c,b,n,parent,radius=.018,color=0xf78929){
 }
 export async function contours(c){
  const {T,id,root,on,next,apply,focus}=c
- const b=await casework(c,'expedition')
+ const b=await casework(c,'expedition fieldMeter')
  const {piece,series,pin,change,ball,rod,segment,group}=b
  const base=piece('trailBase')
  const hill=sheet(c,b,212,96,root)
@@ -170,7 +171,7 @@ export async function contours(c){
 
 export async function routes(c){
  const {id,T,root,on,next,apply,m}=c
- const b=await casework(c,'expedition')
+ const b=await casework(c,'expedition fieldMeter')
  const {series,box,piece,rod,ball,pin,change,segment,imageSurface,cursor}=b
  const china=id==='chinaSteps'
  const profiles=[[100,210,400,670,780,570,320,150,230,430,530],[650,580,450,290,140,100,130,210,350,540,640],[230,260,275,260,250,240,220,180,155,125,90]]
@@ -293,7 +294,7 @@ export async function routes(c){
 // together. A positive Z lies toward the class (the lower bank on screen).
 export async function riverLab(c){
  const {id,root,T,apply,next,on,seek}=c
- const flood=id==='flood',b=await casework(c,'expedition')
+ const flood=id==='flood',b=await casework(c,'expedition fieldMeter')
  const {group,piece,box,ball,pin,change,series,vector,rod,segment}=b
  const basin=group(flood?-2.366:0,0,0)
  basin.scale.setScalar(flood?.614:1)

@@ -1,3 +1,4 @@
+import {fitCaption} from './caption.js'
 import {listenLab} from './ear.js'
 // Classroom scene player. The lesson state (p.line, p.variant, p.open) remains
 // authoritative for navigation, saved decks and teacher-controlled reveals.
@@ -52,6 +53,7 @@ export function dialoguePlayer(main){
   '<div class="voicePractice" hidden><span class="voiceStatus" role="status"></span>'+btn('mine','回听录音','回听','play')+btn('stop','结束录音','完成')+btn('close','关闭录音栏')+'</div></section>')
  const deck=select('.voicePlayer'),scroll=select('.voiceList'),scrub=select('.voiceScrub'),caption=select('.voiceCaption')
  const chars=select('.voiceLines strong'),subtitle=select('.voiceLines p'),time=select('.voiceTransport time')
+ const adjust=fitCaption(chars.parentElement)
  const cues=[...scroll.children],segments=[...deck.querySelectorAll('.voiceTrack i em')]
  const player=new Audio();player.preload='metadata';player.setAttribute('playsinline','')
  let live=true,token=0,source=-1,localT=0,playing=false,runningAll=false,repeat=false,finished=false,awaiting=false
@@ -59,7 +61,7 @@ export function dialoguePlayer(main){
  let permission=0,stream=null,rec=null,recordTime=0,recordTimer=0,take=null,listen=null
  const practice=select('.voicePractice'),status=select('.voiceStatus')
  let ear
- const showMic=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder)
+ const showMic=document.documentElement.dataset.projection!=='workbench'&&!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder)
  find('mic').hidden=!showMic
  find('lab').hidden=!(hasVoice&&choices?.length===n)
  scrub.disabled=!hasVoice
@@ -129,7 +131,7 @@ export function dialoguePlayer(main){
    chars.classList.toggle('long',strip(rowText).length>58)
    subtitle.hidden=!show&&!mute
    subtitle.textContent=mute?(show?rows[i][2]+' · 说完点「接着听」':'轮到你接话，说完点「接着听」'):rows[i][2]
-   words=Array.from(chars.children);highlight=-1
+   words=Array.from(chars.children);highlight=-1;adjust.queue()
    select('.voiceIndex').textContent=pad(i+1)+' / '+pad(n)
   }
   ui()
@@ -284,7 +286,7 @@ export function dialoguePlayer(main){
    }
    render()
   },dispose(){
-   live=false;ear?.dispose();silent();haltMic();player.removeAttribute('src');player.load()
+   live=false;adjust.dispose();ear?.dispose();silent();haltMic();player.removeAttribute('src');player.load()
    main.removeEventListener('click',click);document.removeEventListener('click',nav,true);document.removeEventListener('visibilitychange',blur);document.removeEventListener('keydown',keyboard,true)
    ctl.querySelector('.voiceView')?.remove();deck.remove();main.classList.remove('hasDialog','voicing');delete main.reader
   }

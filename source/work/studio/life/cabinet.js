@@ -36,6 +36,10 @@ export async function casework(c,kit=''){
  function piece(name,x=0,y=0,z=0,size=1,turn=0,parent){
    if(!parts[name])throw new Error('展品缺少组件 '+kit+'/'+name)
    const item=mesh(parts[name],0xffffff,x,y,z,parent,{roughness:.534,vertexColors:true})
+   item.name=name
+   const tags=kit.split(' ')
+   item.material.userData.kind= /^(carp|medusa|polliwog|frog|lizard|bee|butterfly|crab|biconcave|synapse|nucleus|slipper|bacterium)/.test(name)?'pearl':/^(penguin|swallow|wildcat|cat|terrier|bat|leopard|rabbit|fox|hawk|deer|mouse|owl)/.test(name)?'coat':/^(pine|leaf|grass|flower|pollen|stoma|bloom|birch|herb|sprout|tree|buds|twig|root|blade|row|foliage)/.test(name)?'wax':tags.some(x=>/^(organs|sensory|thorax|pathway|vision|botany|botanicals|histology|pondlife|organelle|wetlands|tissues)$/.test(x))?'resin':tags.some(x=>/^(habitat|reserve|bugs|wildlife|herbs)$/.test(x))?'wax':'enamel'
+   item.material.roughness=({pearl:.289,coat:.453,resin:.363,wax:.411,enamel:.454})[item.material.userData.kind]||.424
    item.rotation.y=turn
    if(typeof size==='number')item.scale.setScalar(size);else item.scale.set(...size)
    return item
@@ -43,7 +47,7 @@ export async function casework(c,kit=''){
  function series(name,capacity,parent){
    if(!parts[name])throw new Error(kit+' / '+name)
    const batch=add(new T.InstancedMesh(parts[name],mat(0xffffff,{vertexColors:true}),capacity),parent)
-   batch.count=0;batch.frustumCulled=false
+   batch.name=name;batch.count=0;batch.frustumCulled=false
    const dummy=new T.Object3D()
    batch.addPart=(x,y,z,size=1,yaw=0)=>{
       if(batch.count>=capacity)throw new Error('标本数量超过展示上限')
@@ -141,20 +145,9 @@ export function chart(c,b,options={}){
  const left=-hw+.57,bottom=-hh+.56,right=hw-.256,top=hh-.674
  const W=right-left,H=top-bottom
  const X=u=>left+(u-minX)/(maxX-minX)*W
- const frame=(w,h,r,d,col,z)=>{
-   const shape=new T.Shape();const x=w/2,y=h/2
-   shape.moveTo(r-x,-y);shape.lineTo(x-r,-y);shape.quadraticCurveTo(x,-y,x,r-y)
-   shape.lineTo(x,y-r);shape.quadraticCurveTo(x,y,x-r,y)
-   shape.lineTo(r-x,y);shape.quadraticCurveTo(-x,y,-x,y-r)
-   shape.lineTo(-x,r-y);shape.quadraticCurveTo(-x,-y,r-x,-y)
-   return mesh(new T.ExtrudeGeometry(shape,{depth:d,bevelSegments:3,bevelSize:.014,bevelThickness:.013,curveSegments:5}),col,0,0,z,g)
- }
- frame(w+.121,h+.121,.191,.165,0x285967,-.243)
- frame(w+.077,h+.077,.151,.076,0xbbd4de,-.087)
+ const surround=b.piece('labSurround',0,0,0,[w/4,h/3.4,1],0,g)
+ const rider=b.piece('labRider',0,hh+.013,.061,1,0,g)
  const {paint,face}=imageSurface(w,h,0,0,.011,g)
- for(let i of [-1,1]){
-    box(.531,.091,.364,0x285967,i*(hw-.46),-hh-.057,-.06,g)
- }
  let sig=null,low=0,high=100,series=[]
  const mark=box(.021,H,.007,0xff9e21,0,(bottom+top)/2,.026,g)
  const points=[color,second,...(options.third?[third]:[])].map((t,i)=>{
@@ -226,13 +219,16 @@ export function chart(c,b,options={}){
       else if(dataset.footer)text(dataset.footer,.088,-hh+.126,.145,'#477080','center',550,w-.361)
     })
    }
-   mark.position.x=X(position);mark.visible=show
+   mark.position.x=rider.position.x=X(position);mark.visible=rider.visible=show
    points.forEach((group,j)=>group.forEach(o=>{
      o.visible=j<values.length
      if(o.visible){o.position.x=X(position);o.position.y=Y(values[j])}
    }))
    change(status,caption,show)
  }
- if(select)cursor(face,pt=>select(minX+clamp((pt.x-left)/W)*(maxX-minX)))
+ if(select){
+   cursor(face,pt=>select(minX+clamp((pt.x-left)/W)*(maxX-minX)))
+   for(const o of [surround,rider])Object.assign(o.userData,{pick:face.userData.pick,drag:face.userData.drag,cursor:face.userData.cursor})
+ }
  return {update,face,mark,points,g,X,Y}
 }

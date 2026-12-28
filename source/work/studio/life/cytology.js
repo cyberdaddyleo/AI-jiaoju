@@ -3,7 +3,7 @@ const {abs,PI,ceil,max,min,cos,sin,round,floor}=Math
 const row=(n,f)=>Array.from({length:n},(_,i)=>f(i))
 export async function transport(c){
  const {on,id,apply,next,root,T}=c,carrier=id==='carrierSat'
- const b=await casework(c,'histology')
+ const b=await casework(c,'histology fieldMeter')
  const {piece,series,group,ball,pin,change,vector,rod,mesh,add,vec}=b
  const base=group(-2.222,.051,.091)
  const lipids=[]
@@ -96,7 +96,7 @@ export async function transport(c){
 
 export async function chromosome(c){
  const {T,id,root,on,apply,next}=c
- const b=await casework(c,'histology')
+ const b=await casework(c,'histology fieldMeter')
  const {piece,series,group,ball,pin,change,vector,rod,mesh,add,vec,segment,imageSurface}=b
  const g=group(),letter='ATGC',names=['腺嘌呤','胸腺嘧啶','鸟嘌呤','胞嘧啶']
  const pigments=[0xf7ac24,0xdf4664,0x7e51cb,0x20a569]

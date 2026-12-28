@@ -321,7 +321,7 @@ body.uFocus #root .vTools{left:50%;bottom:.7em}
 @media(min-width:960px){
  body.lab{--shelf:clamp(213px,17.05vw,314px);--wide:clamp(228px,18.5vw,354px)}
  body.lab #root>.rail{visibility:visible;transform:none;transition:none;position:fixed;top:var(--head);bottom:0;width:var(--shelf);z-index:19;box-shadow:none;border-top:1px solid #e8eff9;border-right:1px solid #dbe7f6;padding:1.22em .94em .2em;font-size:clamp(14px,1.01vw,18px);background:white}
- body.lab #root>.rail .libraryName .uBtn,body.lab #root>header[data-modern]>[data-ui=library],body.lab.drawer #root>.shade{display:none!important}
+ body.lab #root>.rail .libraryName .uBtn,body.lab #root>header[data-modern]>.uBtn[data-ui=library],body.lab.drawer #root>.shade{display:none!important}
  body.lab #root>main.uMain{margin-left:var(--shelf);width:calc(100% - var(--shelf))}
  body.lab #root>.rail .search{height:2.72em;margin-bottom:.78em;font-size:.94em}
  body.lab #root>.rail .domain{grid-template-columns:repeat(3,minmax(0,1fr));gap:.29em .12em; margin-bottom:.8em}
@@ -506,3 +506,30 @@ body #root .uMain .uActivity .workspace .controls {display:block;position:relati
 .plateEnd #plateLocate{margin-left:auto}
 .plateEnd #plateLocate[hidden]{display:none!important}
 @media(max-width:540px){.plateEnd .uBtn{font-size:13px;white-space:nowrap;padding-inline:.65em}.plateEnd:has(#plateLocate:not([hidden])) small{max-width:7.7em}.platePopup.named .plateArt button[data-pin="4"]{margin-left:-8px}}
+
+@media screen{
+ #root .commercialLink{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:.28em;padding:0 .85em;min-height:2.48em;white-space:nowrap;text-decoration:none;font-size:1em;font-weight:600;color:#1458b7;border-radius:10px;background:#f1f7ff;border:1px solid #d4e6ff}
+ #root .commercialLink svg{width:1.06em;height:1.06em}
+ #root .commercialLink:hover{background:#e4f0ff;color:#08499f;border-color:#a7cdfb}
+ #root .commercialLink:focus-visible{outline:3px solid #679ffe;outline-offset:2px}
+ #root .libraryName .commercialLink{display:none}
+}
+@media screen and (max-width:970px){
+ #root>header .commercialLink{font-size:13px;padding:0 .6em}
+}
+@media screen and (max-width:469px){
+ #root>header .commercialLink{display:none}
+ body.lab #root>.rail .libraryName{display:flex}
+ #root .libraryName .commercialLink{display:inline-flex;margin-left:auto;font-size:14px}
+ body.lab #root>.rail .libraryName{gap:6px}
+ #root .libraryName .atlasSection{font-size:14px;padding-inline:4px;min-width:0}
+ #root .libraryName .uBtn{margin-left:0}
+}
+@media screen and (max-width:389px){
+ body.lab #root>.rail .libraryName>svg{display:none}
+ body.lab #root>.rail .libraryName strong{font-size:17px}
+ #root .libraryName .commercialLink{padding:0 .52em;font-size:13px}
+ body.lab #root>.rail .libraryName .uBtn{margin-left:0}
+ #root .libraryName .atlasSection{font-size:13px;gap:2px;padding-inline:2px}
+}
+@media print{#root .commercialLink{display:none}}

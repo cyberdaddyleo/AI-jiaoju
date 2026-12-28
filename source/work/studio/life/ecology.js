@@ -2,7 +2,7 @@ import {casework,chart,ink,blue,orange,sea,fmt} from './cabinet.js'
 const {abs,PI,max,min,sin,cos,sqrt,exp,round}=Math
 const tau=2*PI
 export async function habitat(c){
- const {T,id,m,root,on,apply,next}=c,b=await casework(c,'habitat')
+ const {T,id,m,root,on,apply,next}=c,b=await casework(c,'habitat fieldMeter')
  const {piece,group,box,rod,ball,segment,tube,vec,vector,pin,change}=b
  if(id==='carbon'){
     const soil=piece('woodLot',0,0,0),plants=piece('oak',-2.082,.007,.277,1.06),small=piece('fir',-2.841,.022,-.025,.841)

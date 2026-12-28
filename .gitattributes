@@ -1,2 +1,8 @@
-# Preserve the byte grid used to build terrain even on CRLF checkouts.
+# Keep local assets byte-for-byte intact on all checkouts.
 source/work/studio/art/relief.dat binary
+*.glb binary
+*.blend binary
+*.mp3 binary
+*.webp binary
+classroom/*.js binary
+source/模型定位表.tsv -text

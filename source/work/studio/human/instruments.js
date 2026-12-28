@@ -13,6 +13,36 @@ const circle=Math.PI*2
 export async function instrument(ctx){
  const {id,root,T,area,load,explain,m}=ctx
  const type=Object.keys(groups).find(k=>groups[k].split(' ').includes(id))||'forms'
+ const library=new Map(),varnish=new Map()
+ await Promise.all(['calipers','mathParts'].map(async id=>{
+   const kit=await load(id+'.glb')
+   kit.traverse(o=>{
+    if(!o.isMesh)return
+    library.set(o.name.slice(id.length+1),o.geometry)
+    o.material.dispose()
+   })
+ }))
+ // Reuse the machined parts on every drag; releasing their vertex buffers
+ // after each value change would repeatedly upload identical geometry.
+ const mount=(display,name,[x,y,z],scale=1,colour=0xffffff,yaw=0)=>{
+  const metal=name!=='cap'&&name!=='weight'
+  const key=(metal?'alloy':'enamel')+colour
+  let material=varnish.get(key)
+  if(!material){
+   material=new T.MeshStandardMaterial({vertexColors:true,color:colour,metalness:metal?.386:.146,roughness:metal?.271:.241})
+   material.userData.kind=metal?'steel':'enamel'
+   ctx.finish?.(material)
+   varnish.set(key,material)
+  }
+  const o=new T.Mesh(library.get(name),material)
+  if(!library.has(name))throw Error('绘图仪缺少组件 '+name)
+  o.name='plot.'+name
+  o.position.set(x,y,z);o.rotation.z=yaw
+  o.castShadow=o.receiveShadow=true;o.userData.machined=true
+  if(Array.isArray(scale))o.scale.set(...scale);else o.scale.setScalar(scale)
+  display.add(o)
+  return o
+ }
  const stage=area?.closest?.('.vWorld')
  let readout,value,tip,bar,tools
  const paper=type==='drafting'
@@ -41,8 +71,9 @@ export async function instrument(ctx){
    const enamel=/porcelain|rules/.test(o.name)
    if(!materials.has(enamel)){
     let mat=o.material.clone()
-    mat.color.multiplyScalar(enamel?.813:.792);mat.metalness=enamel?.025:.298
-    mat.roughness=enamel?.54:.386
+    mat.color.multiplyScalar(enamel?.768:.869);mat.metalness=enamel?.044:.309
+    mat.roughness=enamel?.45:.328
+    mat.userData.kind=enamel?'enamel':'steel'
     materials.set(enamel,mat)
    }
    o.material=materials.get(enamel)
@@ -56,7 +87,7 @@ export async function instrument(ctx){
   shadow.userData.noFit=true;shadow.raycast=()=>{};root.add(shadow)
  }
  const size=type==='meter'?[4.3,1.73]:type==='chance'?[3.473,2.81]:type==='dial'?[2.842,2.805]:type==='beams'?[3.901,2.68]:type==='sampleBase'?[4.197,2.621]:type==='forms'?[id==='pythagoras'||id==='squareIdentity'?3.42:3.908,2.572]:[4.397,2.914]
- const angle={drafting:[0,.252,1],dial:[.032,.376,1],meter:[0,.341,1],beams:[0,.264,1],chance:[.164,.425,1],sampleBase:[.227,.268,1],forms:[0,.317,1]}
+ const angle={drafting:[.066,.197,1],dial:[.101,.486,1],meter:[.041,.453,1],beams:[.163,.341,1],chance:[.111,.221,1],sampleBase:[.224,.231,1],forms:[.119,.391,1]}
  let straight=false
  const geometry=id==='pythagoras'||id==='squareIdentity'||id==='triangle'||id==='similarity'
  const calibration=geometry||paper||type==='dial'
@@ -70,14 +101,15 @@ export async function instrument(ctx){
  function twoD(){return straight}
  const anchor=[0,3.167,type==='sampleBase'?.207:type==='forms'?.147:0]
  return {
-   type,expression,actions,twoD,ground,calibration,paper,
+   type,expression,mount,actions,twoD,ground,calibration,paper,
    get view(){return straight?[0,0,1]:angle[type]},center:anchor,
    extent:[[-size[0],anchor[1]-size[1],-.067],[size[0],anchor[1]-size[1],-.067],[-size[0],anchor[1]+size[1],.127],[size[0],anchor[1]+size[1],.127]],
    instruction(s){if(tip)tip.textContent=s},
-   dispose(){if(bar){if(tools)stage.append(tools);bar.remove();stage.classList.remove('mathWorld');delete stage.dataset.gauge}}
+   dispose(){library.forEach(g=>g.dispose());varnish.forEach(m=>m.dispose());if(bar){if(tools)stage.append(tools);bar.remove();stage.classList.remove('mathWorld');delete stage.dataset.gauge}}
  }
 }
-export function benchParts(T,add,display){
+export function benchParts(T,add,display,rig){
+ const part=(...args)=>rig.mount(display,...args)
  const chrome='#9ebdd4',light='#f2fbff',dark='#173d60',steel='#587f9e',copper='#eda143'
  function ingot(x,y,w,h,material,d=.253,z=.033,r=.048){
   const H=Math.max(h,.007),W=Math.max(w,.007)
@@ -97,9 +129,9 @@ export function benchParts(T,add,display){
   if(!Number.isFinite(x+y+z))return null
   const h=Math.max(.034,z-.016)
   if(!flat){
-   post(x,y,r*.61,h,c,.008,12)
-   post(x,y,r*1.279,.039,dark,h-.027,20,r*1.188)
-   fillet(x,y,r*1.101,.014,light,h+.023,22)
+   post(x,y,r*.645,h,steel,.008,19)
+   part('pivot',[x,y,h],r)
+   return part('cap',[x,y,h],r,c)
   }
   const o=add(new T.SphereGeometry(r,20,12),c,h+.034)
   o.position.x=x;o.position.y=y;o.scale.z=flat?.66:.814
@@ -131,7 +163,7 @@ export function benchParts(T,add,display){
   deck.rotation.z=angle
   if(cells>1){
     const step=Math.min(w,H)/cells
-    const geo=new RoundedBoxGeometry(w/cells-.012,H/cells-.012,.082,2,Math.min(.023,step*.165))
+    const geo=new RoundedBoxGeometry(w/cells-.023,H/cells-.023,.119,3,Math.min(.041,step*.185))
     const tint=new T.Color(c).multiplyScalar(1.14)
     const part=add(geo,tint.getHex(),0)
     display.remove(part)
@@ -141,6 +173,7 @@ export function benchParts(T,add,display){
      const [x,y]=at((i+.5)/cells,(j+.5)/cells)
      temp.position.set(x,y,h-.009);temp.updateMatrix()
      batch.setMatrixAt(i*cells+j,temp.matrix)
+     batch.setColorAt(i*cells+j,new T.Color().setScalar((i+j)%2===0?.907:1.02))
     }
     batch.castShadow=batch.receiveShadow=true;display.add(batch)
   }else{
@@ -155,5 +188,10 @@ export function benchParts(T,add,display){
    labelFn(i*360/k,x+r*Math.cos(a),y+r*Math.sin(a),31,cols[i%cols.length])
   }
  }
- return {ingot,post,fillet,handle,plateMark,lap,square,plateMarkings}
+ function link(p,q,z,width=1){
+  const x=q[0]-p[0],y=q[1]-p[1]
+  if(Math.hypot(x,y)<.004)return
+  return part('links',[(p[0]+q[0])*.5,(p[1]+q[1])*.5,z],[Math.hypot(x,y),width,1],0xffffff,Math.atan2(y,x))
+ }
+ return {ingot,post,fillet,handle,plateMark,lap,square,plateMarkings,part,link}
 }

@@ -1,4 +1,4 @@
-"""Biology 3.0. Large-scale Blender kits of forest, grassland and laboratory specimens.
+"""Biology 4.0. Large-scale Blender kits of forest, grassland and laboratory specimens.
 All models are authored in metres (local diagram space), +Z up, viewer on -Y.
 Run with: blender -b --factory-startup --python-exit-code 1 -P life/nature.py
 """
@@ -82,10 +82,19 @@ def leafTree(x,y,z,k,shade=0):
   tube((0,0,.378+j*.051),(u,v,h),.044,wood,.019,8)
   for w in range(5):
    b=w*2.39;r=.148*sin(pi*(w+.86)/5.82)
-   ball(u+r*cos(b),v+r*sin(b),h+.039*w,.204,.174,.197,c0[min(3,(w+j//2)//2)],9,6)
+   ball(u+r*cos(b),v+r*sin(b),h+.039*w,.204,.174,.197,c0[min(3,(w+j//2)//2)],10,7)
  for j in range(5):
   a=j*tau/5
-  ball(.151*cos(a),.151*sin(a),1.286,.237,.201,.211,c0[2+j%2],10,7)
+  ball(.151*cos(a),.151*sin(a),1.286,.237,.201,.211,c0[2+j%2],15,9)
+ for j in range(29):
+  a=2.41*j;v=.516+.711*(.5+.5*cos(j*.672))
+  b=.401+.077*cos(a*3.742)
+  p=(b*cos(a),b*sin(a),v+.079)
+  q=((b+.128)*cos(a+.091),(b+.123)*sin(a+.091),v+.164)
+  if v>.678:blade(p,q,.059,c0[1+(j%3)],a,.028)
+  if j<7:
+   tube((.044*cos(a),.044*sin(a),.176),(.192*cos(a),.199*sin(a),.014),.045,'64492e',.009,6)
+   tube((0,0,.302),(.278*cos(a),.282*sin(a),.786),.031,wood,.012,7)
  pose(i0,(x,y,z),(0,0,.461*x),k)
 def stratum(x,y,z,w,d,corner=.583):
  for low,h,q,c in [(-.461,.084,.113,'2c4b57'),(-.397,.031,.073,'d1a460'),(-.265,.239,.054,'8e5b39'),(-.202,.161,.041,'a5693b'),(-.132,.051,.03,'62492f'),(-.079,.099,.003,'72883a'),(-.023,.077,0,'9db946')]:
@@ -337,10 +346,13 @@ def botany():
   cyl(x,0,.091,.141,.029,'e7f5d9',.156,16)
  for j in [-1,1]:cyl(j*2.147,0,.041,.051,.044,'87a6b3',n=12)
  G('sprouted')
- ball(0,0,.062,.097,.076,.057,'cf8841',9,5)
+ ball(0,0,.062,.097,.076,.057,'b26833',18,10)
+ for j in [-1,1]:
+  ball(j*.024,-.038,.078,.043,.033,.039,'da9453',14,8)
+  beam((.036,0,.144),(.036+.116*j,.007,.203),.007,.002,'527e24')
  tube((.039,0,.061),(.043,.01,.163),.024,'75a83e',.013,7)
  for j in [-1,1]:
-  droplet(.037+j*.066,0,.198,.079,.042,.031,'91c32f' if j>0 else '247b36',-.544*j,n=9)
+  droplet(.037+j*.066,0,.198,.079,.042,.031,'91c32f' if j>0 else '247b36',-.544*j,n=18)
  G('dormant')
  droplet(0,0,.069,.126,.086,.069,'b05729',-.156,n=11)
  droplet(.032,-.033,.119,.074,.026,.021,'f3d094',-.077,n=10)
@@ -605,7 +617,7 @@ def thorax():
   for j in range(5):
    xx=x+.151*cos(a+j*2.383);yy=y+.162*sin(a+j*2.383);z=v-j*.054
    r=.189+.057*sin(a*j*.354)**2
-   ball(xx,yy,z,r,r,r,['e88073','ffa790','e8847b','f38d76'][(i+j)%4],16,10)
+   ball(xx,yy,z,r,r,r,['e88073','ffa790','e8847b','f38d76'][(i+j)%4],21,13)
  # Vessels wrap over the alveoli. The blue inlet splits into smaller
  # branches on the superior surface, with venous return on the other side.
  for j in range(5):
@@ -618,19 +630,26 @@ def thorax():
  # Posterior ribs behind the lungs. Front is left open for the diaphragm.
  for i in range(12):
   z=1.193-i*.216
-  cyl(0,.792,z,.191,.204,'e1c2a2',.182,n=17)
+  cyl(0,.792,z,.192,.168,'d0a57b',.182,n=21)
+  cyl(0,.792,z+.094,.173,.045,'b4b1a6',.164,n=18)
+  arc3(0,.792,z-.061,.18,.016,'f4d4ae',24,6)
+  arc3(0,.792,z+.078,.173,.014,'f4d4ae',24,6)
   ball(0,.944,z,.117,.141,.091,'dbb48e')
   for k in [-1,1]:
-   tube((.067*k,.869,z),(.27*k,.837,z-.046),.099,'f5d2ad',.069,10)
- for j in range(10):
+   tube((.067*k,.869,z),(.27*k,.837,z-.046),.099,'e4bc99',.069,14)
+ for j in range(12):
   r=.836+.874*sin((j+.44)*.187)
   z=1.186-j*.19
   for k in [-1,1]:
-   h=2.139-.142*max(0,j-6)
+   h=2.139-.142*max(0,j-6) if j<10 else (1.173 if j==10 else .832)
    def point(u):
     a=.069+h*u
     return (k*r*sin(a),.814*cos(a),z+.201*sin(pi*u)-(.253+.197*j/10)*u,.043+.027*sin(u*1.83))
-   sweep([point(n/24)for n in range(25)],'f2dfc4',12)
+   sweep([point(n/32)for n in range(33)],'ebd8bd',16)
+   if j>=10:
+    a=point(1)
+    ball(*a[:3],.071,.079,.071,'ebd8bd',11,7)
+    continue
    p=point(1)
    sweep([p,(p[0]*.936,p[1]-.11,p[2]-.041,.055),(p[0]*.846,p[1]-.156,p[2]-.061,.041)],'b0bfc2',12)
  G('kidney')
@@ -819,7 +838,7 @@ def write():
  plan={}
  for k,title,fn in [('habitat','林地 · 种群与生态系统',habitat),('botany','种子、遗传与调节',botany),('vision','眼球剖面与屈光',vision),('pathway','脊髓反射与传导',pathway),('thorax','循环、气体交换与内脏',thorax),('histology','细胞膜、遗传与微观结构',histology),('orchard','种子切面、生活环境与观察',orchard)]:
   if subset and k not in subset:continue
-  start(k);fn();bake()
+  start(k);fn();bake(isolated=True)
   items=list(A.collection.objects);n=len(items);cols=4;rows=(n+cols-1)//cols
   for i,ob in enumerate(items):
    center=sum((Vector(p)for p in ob.bound_box),Vector())/8

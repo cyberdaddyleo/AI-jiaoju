@@ -267,3 +267,183 @@ That's right. *Pause for a moment* before you speak.|对。先停一下，再说
 And where should I *leave the letter*?|那我把信放在哪儿？
 On the desk, *right beside the lamp*.|放在书桌上，就在台灯旁边。
 What is the signal to enter?|The doorbell.|The lights.|The first line.|0|灯亮时还不能上场，门铃响起才是提示。
+
+harbor|码头换船|At the Ferry Dock|出行|初中|旅客|码头工作人员|0
+Is this the ferry to *Green Island*?|这是去绿岛的渡船吗？
+No, this one goes to *the old town*.|不是，这一班开往老城区。
+Which boat should I *take*, then?|那我应该坐哪艘船呢？
+Take the *blue boat* at the next dock.|到下一个码头坐那艘蓝船。
+Do I need *another ticket*?|我需要另买一张票吗？
+No, just show them *this one*.|不用，给他们看这张就可以。
+What should the passenger do?|Get on the boat here.|Buy a new ticket.|Go to the next dock.|2|第一艘船去老城区。去绿岛要到下一个码头坐蓝船，手里的票仍然有效。
+
+bikeShop|自行车维修|At the Bike Shop|生活|初中|骑行者|修理师|1
+Could you check my *front wheel*?|能帮我检查一下前轮吗？
+Sure. When did you *notice the noise*?|可以。你是什么时候发现有异响的？
+Just after I rode *over a bridge*.|刚才骑车过桥以后。
+I see. One of the *brakes* is rubbing.|明白了。有一个刹车在蹭轮圈。
+Can I pick it up *after lunch*?|我能午饭后过来取车吗？
+Of course. It'll be ready by *half past one*.|可以，一点半之前就能修好。
+What time will the bike be ready by?|One thirty.|Twelve thirty.|Two thirty.|0|half past one 是一点半，by 表示最迟到这个时间就能取车。
+
+flowerShop|花店选花|Choosing Flowers|生活|初中|顾客|花店店员|0
+I'm looking for a gift for *my grandma*.|我想给奶奶选件礼物。
+How about these *pink roses*?|这些粉玫瑰怎么样？
+They're lovely, but she prefers *yellow flowers*.|很好看，不过她更喜欢黄色的花。
+Then these sunflowers would be *perfect*.|那这些向日葵就很合适。
+I'll take *three*, please.|请给我来三枝。
+Would you like me to add *a card*?|需要我加一张卡片吗？
+Why does the customer choose sunflowers?|They are cheaper.|Her grandma likes yellow.|She needs pink flowers.|1|听清转折词 but 后面的偏好。顾客喜欢玫瑰的样子，但她奶奶喜欢黄色的花。
+
+pottery|陶艺工坊|Making a Bowl|协作|高中|体验者|陶艺师|1
+Why does my bowl keep *leaning to one side*?|为什么我的碗总是往一边歪？
+The clay isn't quite *in the center*.|这块陶泥还没有完全居中。
+Should I make the wheel *spin faster*?|要让转盘转得更快吗？
+Actually, let's *slow it down* first.|其实，我们先把速度降下来。
+That helps. When can I *paint the bowl*?|这样好多了。我什么时候能给碗上色？
+Come back *next Saturday* for that.|下周六再来上色吧。
+What does the instructor suggest doing first?|Adding more clay.|Painting the bowl.|Reducing the speed.|2|体验者提出加速，陶艺师却建议先减速。听指令时要区分提议与最终决定。
+
+cableCar|山顶缆车|Taking the Cable Car|出行|高中|游客|售票员|0
+Are the *trails* still open today?|今天步道还开放吗？
+Only the lower one. There's *fog* near the top.|只有低处的步道开放，山顶附近有雾。
+Can we still take the *cable car* up?|我们还能坐缆车上山吗？
+Yes, but you can't *walk back down*.|可以，但你们不能步行下山。
+So we should buy *round-trip tickets*?|所以我们应该买往返票，是吗？
+Exactly. The last ride down is at *four fifteen*.|是的。最后一班下山的缆车是四点十五分。
+Why do the visitors need return tickets?|The upper trail is closed.|The train is full.|They missed the bus.|0|山顶附近有雾，高处的步道已经关闭，游客需要坐缆车下山。
+
+rescue|海龟救助站|A Turtle Rescue Center|户外|高中|参观者|志愿者|1
+How long has this turtle been *with you*?|这只海龟来这里多久了？
+For *three months*. A fisherman found her.|三个月了。一位渔民发现了它。
+Will she go back to *the ocean* soon?|它很快就能回到大海吗？
+We hope so. She's finally *eating on her own*.|希望如此。它终于能自己进食了。
+Is there anything *visitors* can do?|参观者能做点什么吗？
+You can join our *beach cleanup* on Sunday.|你可以参加我们周日的海滩清理活动。
+What suggests that the turtle is getting better?|A fisherman found her.|She can feed herself.|The center is open.|1|finally 表示变化。海龟终于可以自主进食，这正是志愿者判断恢复情况的依据。
+
+glasshouse|温室观察|In the Greenhouse|校园|高中|观察员|同伴|0
+Have you seen the leaves on *this plant*?|你看到这株植物的叶子了吗？
+Yes. They're much larger than *the others*.|看到了，它们比其他的叶子大得多。
+Did both plants get the same amount of *water*?|两株植物浇的水一样多吗？
+They did, but this one was *closer to the window*.|一样多，不过这一株离窗户更近。
+Let's *switch their places* and check again.|我们把它们换个位置再观察一下吧。
+Good idea. I'll take a photo *every Friday*.|好主意。我每周五拍一张照片。
+What will the pair change next?|The amount of water.|The size of the pots.|The positions of the plants.|2|两人确认浇水量相同后，提出交换位置继续观察。对话没有断定叶片差异一定由光照引起。
+
+climb|攀岩馆预约|Booking a Climbing Session|休闲|初中|体验者|前台工作人员|1
+Do you have any *beginner classes* today?|今天有入门课吗？
+Yes. We have one at *ten* and another at two.|有。十点一节，两点还有一节。
+I'll take the *afternoon class*.|那我选下午的课。
+Great. Please arrive *twenty minutes early*.|好的，请提前二十分钟到。
+Can I rent *shoes* here?|我可以在这里租鞋吗？
+Yes, they're included in *the price*.|可以，费用已经包含在里面了。
+When should the visitor arrive?|At one forty.|At two twenty.|At nine forty.|0|体验者选了下午两点的课程。提前二十分钟到就是一点四十分。
+
+fairWheel|摩天轮排队|At the Ferris Wheel|休闲|初中|游客|工作人员|0
+Is this the line for *the Ferris wheel*?|这里是排队坐摩天轮的地方吗？
+Yes. The wait is about *twenty minutes*.|是的，大概要等二十分钟。
+Do we need to buy *another ticket*?|我们还要再买一张票吗？
+No, just show me *your wristbands*.|不用，给我看一下你们的腕带就行。
+Can all *four of us* ride together?|我们四个人能坐在一起吗？
+Sure. Each car has *six seats*.|可以。每个座舱有六个座位。
+What should the visitors show before the ride?|Their wristbands.|Their photos.|Their tickets.|0|游客问是否要另购票，工作人员让他们出示腕带。二十分钟是等候时间，六是每舱座位数。
+
+tailorShop|裁缝店改衣|At the Tailor's|生活|初中|顾客|裁缝|1
+Could you make these sleeves *a little shorter*?|能把这两只袖子改短一点吗？
+Of course. Please *put the jacket on*.|当然，请把外套穿上。
+I'd like them to end *right here*.|我想把袖口改到这里。
+That's about *two inches* shorter.|大概要缩短两英寸。
+Will it be ready by *Friday morning*?|周五上午之前能改好吗？
+Yes. You can pick it up *tomorrow afternoon*.|能。明天下午就可以来取。
+What does the customer want to change?|The color of a shirt.|The length of the sleeves.|The number of buttons.|1|顾客指给裁缝看袖口应该到哪里。这里的 shorter 指袖长的变化。
+
+dragonCrew|龙舟队配合|Dragon Boat Practice|协作|高中|新队员|鼓手|0
+I keep falling behind *the rest of the team*.|我总是跟不上队里其他人的节奏。
+Try watching *the person in front of you*.|试试观察你前面的队员。
+Should I start as soon as I hear *the drum*?|我一听到鼓声就开始吗？
+Yes. Let's try it *at half speed* first.|对，先放慢到一半速度试试。
+That's much better. Can we do *one more round*?|好多了。我们能再来一轮吗？
+Sure. This time, let's keep *the same rhythm*.|可以。这次我们保持同样的节奏。
+What will the team do in the next round?|Change places.|Go twice as fast.|Keep the current rhythm.|2|前半段鼓手建议减速练习。队员适应后，最后一句才说下一轮还按这个节奏来。
+
+filmSet|定格动画拍摄|Making a Stop-Motion Film|校园|高中|摄影师|导演|1
+Why does the little rocket *jump around* so much?|小火箭怎么跳得这么厉害？
+We moved it too far *between shots*.|我们每拍一张照片就把它移得太远了。
+What if we move it just *a tiny bit* each time?|如果每次只移动一点点呢？
+Let's try that and take *twice as many pictures*.|试试看吧，再把照片数量增加到原来的两倍。
+Should I move *the camera* up as well?|要把相机也往上移吗？
+No, let's keep it *in the same place*.|不用，让它留在原来的位置。
+How do they plan to make the movement smoother?|Move the rocket less between photos.|Move the camera higher.|Use fewer photos.|0|两人决定减小火箭每次位移，增加照片数量，并让相机保持固定。
+
+hillTram|山城电车问站|A Ride through the Old Town|出行|初中|乘客|司机|0
+Does this tram go to *the old town*?|这辆电车去老城吗？
+It does, but the last stop is *closed today*.|去，不过今天终点站关闭了。
+Where should I get off for *the clock tower*?|我要去钟楼，应该在哪里下车？
+Get off at *the flower market*.|在鲜花市场下车。
+Is it a long walk *from there*?|从那儿走过去远吗？
+No, it's just *across the square*.|不远，穿过广场就到了。
+Where should the passenger leave the tram?|At the last stop.|At the flower market.|At the clock tower.|1|钟楼是目的地，鲜花市场是下车站。终点站今天关闭，不能把它当成下车点。
+
+appleFarm|果园采摘|Apple Picking|户外|初中|访客|果农|1
+Are these *green apples* ready to pick?|这些青苹果现在能摘了吗？
+Not yet. Try the trees *by the fence*.|还不能。去围栏边的树上看看吧。
+You mean the ones with *red apples*?|你是说结红苹果的那些树吗？
+That's right. You can fill *one basket*.|对。你可以装满一篮。
+Do we pay *by weight*?|我们按重量付费吗？
+No, it's *eight dollars* for the whole basket.|不用，一整篮八美元。
+How much will a full basket cost?|It depends on the weight.|Six dollars.|Eight dollars.|2|访客提出按重量计价，果农说明一整篮是八美元。辨别提问中的猜测和回答中的信息。
+
+balloonTrip|热气球改签|An Early Balloon Flight|出行|高中|游客|接待员|1
+Is the balloon still going up *this evening*?|今晚热气球还会升空吗？
+I'm afraid not. The wind is *too strong*.|恐怕不行，风太大了。
+Could we switch to *tomorrow morning* instead?|我们能改到明天早上吗？
+Yes. There's room for *two more people*.|可以，还能再容纳两个人。
+Great. Should we meet at *the hotel*?|太好了。我们在酒店集合吗？
+Actually, meet us at *the visitor center* at six.|其实，请六点到游客中心和我们会合。
+Which plan do they agree on?|Meet at the visitor center in the morning.|Meet at the hotel this evening.|Wait for the wind at the airport.|0|风大导致傍晚的行程取消。接待员同意改到次日早晨，并把集合地点从游客猜测的酒店改正为游客中心。
+
+dumpling|包饺子体验|Making Dumplings|生活|初中|体验者|厨师|0
+Why won't my dumpling *stay closed*?|我的饺子怎么总是合不上？
+There's too much *filling* inside.|里面的馅放得太多了。
+How about *half a spoonful*?|放半勺怎么样？
+That's better. Now press *the edges* together.|这样好多了。现在把边捏合起来。
+Where should I put *the finished ones*?|包好的饺子要放在哪儿？
+On the tray, but leave *a little space* between them.|放在托盘上，但饺子之间要留一点空隙。
+Why was the first dumpling hard to close?|The tray was full.|It had too much filling.|The spoon was missing.|1|先听原因，再听解决办法。厨师指出馅太多，体验者于是改用半勺。
+
+birdHide|观鸟屋辨认|At the Bird Hide|户外|高中|观鸟者|向导|1
+Can you see that pink bird *near the reeds*?|你看见芦苇旁边那只粉色的鸟了吗？
+The one standing on *one leg*?|单脚站着的那只吗？
+No, the one with its head *under the water*.|不是，是把头探到水下的那只。
+Oh, I see it now. It's *looking for food*.|哦，现在看到了。它在找吃的。
+I wish I could get *a closer look*.|我真想凑近点看。
+Here, you can borrow *my binoculars*.|给你，可以借用我的双筒望远镜。
+Which bird did the visitor mean?|The one standing on one leg.|The one flying over the bridge.|The one with its head below the surface.|2|第一轮确认被否定了。观鸟者接着描述鸟头的位置，向导才找到目标。
+
+chessCafe|棋社找对手|At the Chess Club|休闲|初中|新成员|组织者|0
+Is anyone here looking for *a partner*?|这里有人在找对手吗？
+Yes. Have you played *before*?|有。你以前下过棋吗？
+Only a few times *with my brother*.|只和我哥哥下过几次。
+Then try *table three*. It's for beginners.|那去三号桌试试吧。那是入门桌。
+Do I have to use *the clock*?|我一定得用计时钟吗？
+No. Take *as much time as you need*.|不用，你想多久都可以。
+What can the new member do at table three?|Play without a time limit.|Teach experienced players.|Watch a timed match.|0|组织者根据对方的经历推荐入门桌。最后一句话说明这里下棋不用限时。
+
+shadowPlay|皮影戏排练|A Shadow Puppet Show|协作|高中|操偶师|同伴|0
+The rabbit looks *bigger than the tree*.|兔子看起来比树还大。
+Try moving it *closer to the screen*.|试着把它往幕布那边移一移。
+Like this? Now the ears are *much clearer*.|这样吗？现在耳朵清楚多了。
+Perfect. Can you make it *hop over the rock*?|很好。能让它跳过那块石头吗？
+Should I start when *the lights go out*?|我等灯灭了再开始吗？
+Wait until you hear *the second bell*.|等你听到第二声铃响再开始。
+When should the rabbit start to move?|When the lights go out.|After the second bell.|At the first bell.|1|操偶师提出熄灯时开始，同伴让她等到第二声铃响。要听到最后再判断。
+
+weatherClub|校园气象站值班|Weather Station Duty|校园|高中|记录员|搭档|1
+Did you check *the rain gauge* this morning?|今天上午你查看雨量计了吗？
+Yes, but I forgot to *write down the number*.|看了，可是忘记把数值记下来了。
+Did you take *a photo* of it?|你给它拍照了吗？
+I did. Look, it says *twelve millimeters*.|拍了。你看，显示的是十二毫米。
+I'll add that to *our chart*.|我来把这个数值填到图表里。
+Thanks. I'll set *a daily reminder* on my phone.|谢谢。我会在手机上设个每天都响的提醒。
+How do they recover the missing number?|They call a friend.|They read yesterday's chart.|They check a photo.|2|两人从照片上补回读数。手机提醒是以后防止漏记的办法。

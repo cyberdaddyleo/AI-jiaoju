@@ -31,7 +31,7 @@ dialog h2{font-size:22px;margin:0;display:flex;justify-content:space-between;ali
 @media(max-height:530px) and (min-width:841px){#hall{padding-top:68px;--w:88vw}h1{margin-top:0}.card{height:calc(.88 * var(--box))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<main id="hall"><div class="arc"></div><div class="arc second"></div><div class="header"><div class="brand"><img id="bot" alt=""><span>赛博老爸<i>AI</i>教具</span></div><button id="pref"></button></div><h1>选择学科</h1><p id="tip" role="status"></p><div id="cards"></div><footer>Developed by @赛博老爸</footer></main>
+<main id="hall"><div class="arc"></div><div class="arc second"></div><div class="header"><div class="brand"><img id="bot" alt=""><span>赛博老爸<i>AI</i>教具</span></div><div class="hallTools"><a class="commercialLink" href="https://ziyueco.com/lab/" target="_blank" rel="noopener noreferrer" title="在新标签页打开商用版">商用版<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M6 18 18 6M7 6h11v11"/></svg></a><button type="button" id="pref"></button></div></div><h1>选择学科</h1><p id="tip" role="status"></p><div id="cards"></div><footer>Developed by @赛博老爸</footer></main>
 <div id="loading" hidden role="status">正在打开教具库</div>
 <dialog id="pick"><h2>默认学科<button id="close" aria-label="关闭"></button></h2><p>在这台设备上用同一浏览器打开时生效。</p><div id="choices"></div></dialog>
 <script id="data" type="application/json">__PAYLOAD__</script>
@@ -52,7 +52,9 @@ $('cards').innerHTML=subjects.map(k=>{
 $('close').innerHTML=symbol('M6 6l12 12M18 6 6 18')
 $('choices').innerHTML=subjects.map(k=>`<button class="defaultChoice" data-set="${k}"><img src="${entries[k].logo}" alt="">${entries[k].name}${star}</button>`).join('')+'<button class="defaultChoice" data-set="">每次打开时选择学科</button>'
 function sync(){
- $('pref').innerHTML=star+(def?'默认 · '+entries[def].name:'默认学科');$('pref').classList.toggle('on',!!def);
+ const caption=def?'默认 · '+entries[def].name:'默认学科'
+ $('pref').setAttribute('aria-label',caption);$('pref').title=caption
+ $('pref').innerHTML=star+'<span>'+caption+'</span>';$('pref').classList.toggle('on',!!def);
  $('tip').textContent=!persistent?'当前浏览器无法保存设置，仅本次有效':def?'下次打开将直接进入'+entries[def].name+'，再点一次星标可取消':'点亮星标，下次打开直接进入该学科'
  document.querySelectorAll('[data-set]').forEach(b=>{let k=b.dataset.set,on=def===k;b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);if(b.matches('.fav')){let label=on?'取消默认学科':'设'+entries[k].name+'为默认学科';b.title=label;b.setAttribute('aria-label',label);$('card-'+k).classList.toggle('isDefault',on)}})
 }
@@ -60,10 +62,30 @@ function setDefault(k){if(k&&!subjects.includes(k))return;def=k;try{def?localSto
 $('pref').onclick=()=>$('pick').showModal();$('close').onclick=()=>$('pick').close()
 document.addEventListener('click',e=>{let x=e.target.closest('button');if(!x)return;if(x.dataset.go)enter(x.dataset.go);if('set' in x.dataset)setDefault(x.matches('.fav')&&def===x.dataset.set?'':x.dataset.set)})
 addEventListener('storage',e=>{if(e.key===key){def=subjects.includes(e.newValue)?e.newValue:'';sync()}})
-async function unzip(s){let a=Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),c=>c.charCodeAt(0));return await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+function bytes64(s){
+ if(Uint8Array.fromBase64)return Uint8Array.fromBase64(s)
+ const a=atob(s),r=new Uint8Array(a.length)
+ for(let i=0;i<a.length;i++)r[i]=a.charCodeAt(i)
+ return r
+}
+async function unzip(id){
+ const a=bytes64($(id).textContent)
+ return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+}
+function readAsset(k,name){
+ const record=entries[k]
+ if(!record?.meshes?.includes(name))return
+ const group=name==='earth.glb'?'life':record.group
+ return $(data.models[group][name])?.textContent
+}
+function materialize(k){
+ if(!subjects.includes(k))throw Error('未知学科')
+ return JSON.stringify(Object.fromEntries(entries[k].meshes.map(name=>[name,readAsset(k,name)])))
+}
+const complete=new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}))
 function hide(){if(active){const f=frames[active];f?.contentWindow?.schoolSuspend?.();if(f)f.hidden=true;active=''}}
 function home(){hide();$('hall').hidden=false;document.title='赛博老爸AI教具 · 3D 课堂';sync();$('pref').focus({preventScroll:true})}
-window.campus={home,enter,userDefault:()=>def,setDefault,all:subjects.map(k=>[k,entries[k].name]),get active(){return active}}
+window.campus={home,enter,readAsset,materialize,userDefault:()=>def,setDefault,all:subjects.map(k=>[k,entries[k].name]),get active(){return active}}
 async function enter(k,topic){
  if(!subjects.includes(k)||busy)return;let f=frames[k];
  if(active!==k)hide()
@@ -71,9 +93,10 @@ async function enter(k,topic){
  if(!f){
  busy=true;$('loading').hidden=false;$('loading').textContent='正在打开'+entries[k].name+'教具'
  try{
+ await complete
  const [h,js]=await Promise.all([unzip(entries[k].html),unzip(data.bundles[entries[k].group])])
  f=document.createElement('iframe');f.title=entries[k].name+'教具';f.allow='fullscreen *; autoplay *';f.name=k
- const assets=JSON.stringify({...Object.fromEntries(entries[k].meshes.map(name=>[name,data.models[name==='earth.glb'?'life':entries[k].group][name]])),...data.models.shared})
+ const assets=JSON.stringify({$campus:k})
  f.srcdoc=h.replace('__SCHOOL_MODELS__',()=>assets).replace('__SCHOOL_SCRIPT__',()=>js)
  frames[k]=f;await new Promise(resolve=>{f.onload=resolve;document.body.appendChild(f)})
  }catch(e){console.error('加载教具失败',e);home();$('tip').textContent='当前浏览器加载失败，请使用新版 Chrome、Edge 或 Safari 打开。';return}finally{busy=false;$('loading').hidden=true}
@@ -88,4 +111,6 @@ function followScene(){
 }
 addEventListener('hashchange',followScene)
 sync();if(!followScene()&&def)enter(def)
-</script></body></html>
+</script>
+<!--OFFLINE_BLOCKS-->
+</body></html>

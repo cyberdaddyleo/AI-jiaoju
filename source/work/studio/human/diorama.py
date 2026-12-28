@@ -18,11 +18,51 @@ def matColor(name):
   nodes=material.node_tree.nodes;bsdf=nodes.get('Principled BSDF')
   col=nodes.new('ShaderNodeVertexColor');col.layer_name='Pigment';col.location=(-540,225)
   material.node_tree.links.new(col.outputs['Color'],bsdf.inputs['Base Color'])
-  bsdf.inputs['Roughness'].default_value=.61
-  bsdf.inputs['Specular IOR Level'].default_value=.25
+  bsdf.inputs['Roughness'].default_value=.468
+  bsdf.inputs['Specular IOR Level'].default_value=.32
   materials[name]=material
  return materials[name]
-def bake(joints=None):
+import ctypes
+def bake_ao(pos,nor,idx,samples=48):
+ p=np.concatenate(pos,axis=0).astype('f');n=np.concatenate(nor,axis=0).astype('f')
+ hi=p.max(axis=0);lo=p.min(axis=0);sz=np.linalg.norm(hi-lo)
+ assert np.isfinite(p).all() and np.isfinite(n).all() and sz>0
+ p=np.ascontiguousarray((p-(lo+hi)*.5)*(6.05/sz),'f')
+ iv=np.ascontiguousarray(np.concatenate(idx),np.int32)
+ count=len(n);occl=np.zeros(count,'f')
+ assert iv.min()>=0 and iv.max()<count
+ if os.environ.get('ATLAS_AO'):
+  lib=ctypes.CDLL(os.environ['ATLAS_AO']);fn=lib.sky
+  fn.argtypes=[ctypes.c_int,ctypes.c_void_p,ctypes.c_void_p,ctypes.c_int,ctypes.c_void_p,ctypes.c_void_p,ctypes.c_int]
+  fn.restype=None;fn(count,p.ctypes.data,n.ctypes.data,len(iv)//3,iv.ctypes.data,occl.ctypes.data,samples)
+ else:occl.fill(.95)
+ return occl,lo,hi
+def color_light(parts,samples=40):
+ """Bake contact shadows in global coordinates before parenting figure armatures.
+ A 4-channel sRGB vertex colour is retained in the editable Blender scenes."""
+ if not os.environ.get('ATLAS_AO'):return
+ pts=[];nor=[];faces=[];count=0
+ for ob in parts.values():
+  d=ob.data;d.calc_loop_triangles()
+  pos=np.empty(3*len(d.vertices),'f');n=np.empty_like(pos);f=np.empty(3*len(d.loop_triangles),np.int32)
+  d.vertices.foreach_get('co',pos);d.vertices.foreach_get('normal',n);d.loop_triangles.foreach_get('vertices',f)
+  pts.append(pos.reshape(-1,3));nor.append(n.reshape(-1,3));faces.append(f+count)
+  count+=len(d.vertices)
+ ao,lo,hi=bake_ao(pts,nor,faces,int(os.environ.get('SAMPLES',samples)))
+ base=0
+ for tag,ob in parts.items():
+  d=ob.data
+  col=d.color_attributes['Pigment']
+  ids=np.empty(len(d.loops),np.int32);d.loops.foreach_get('vertex_index',ids)
+  lum=ao[ids+base,None]
+  rgba=np.empty((len(ids),4),'f');col.data.foreach_get('color_srgb',rgba.ravel())
+  intensity=.121 if tag=='porcelain' else .34 if tag.endswith(('eyes','voice','smile')) else .88 if tag not in ['floor','wall','sky','water'] else .57
+  # A restrained cool bounce in the shade keeps lacquered colours distinct.
+  falloff=np.round((1-(1-lum)*intensity)**.58*48.)/48.
+  rgba[:,:3]*=np.clip(falloff+np.array([.003,.006,.024])*(1-lum),.28,1.)
+  col.data.foreach_set('color_srgb',rgba.ravel());d.update()
+  base+=len(d.vertices)
+def bake(joints=None,isolated=False):
  """One indexed mesh per semantic part, with a shared vertex-colour material."""
  for ob in list(bpy.context.selected_objects):ob.select_set(False)
  nm=A.collection.name
@@ -49,6 +89,11 @@ def bake(joints=None):
   mesh.color_attributes.active_color=col;mesh.update()
   ob=bpy.data.objects.new(mesh.name,mesh);A.collection.objects.link(ob);ob.select_set(True)
   parts[tag]=ob
+ if isolated:
+  # A kit is authored at several overlapping local origins. Bake its
+  # sculptures independently to avoid shadows cast by unrelated objects.
+  for key,ob in parts.items():color_light({key:ob},samples=60)
+ else:color_light(parts)
  if joints:
   # Author in world coordinates, then give every moving part a physical
   # pivot and a local forward axis. Parent nodes precede their children.
@@ -88,7 +133,7 @@ def publish(series,names,layout,sceneFile,meta,readme,source):
   cam.location=Vector((0,0,layout[k].get('height',1.48)))+aim*12;cam.rotation_euler=(-aim).to_track_quat('-Z','Y').to_euler()
  bpy.data.texts.new('00 · '+series).write(readme)
  shared=Path(__file__).resolve().parent
- for src in dict.fromkeys([shared/'atelier.py',shared/'diorama.py',*([shared/'streets.py'] if Path(source).name in ['streets.py','shanshui.py','anthology.py'] else []),*([shared/'shanshui.py',shared.parent/'life'/'nature.py'] if Path(source).name=='anthology.py' else []),*([Path(source).parent/'nature.py'] if Path(source).name=='regions.py' else []),*([Path(source).parent/'workshop.py'] if Path(source).name=='practicum.py' else []),Path(source)]):
+ for src in dict.fromkeys([shared/'atelier.py',shared/'diorama.py',*([shared/'streets.py'] if Path(source).name in ['streets.py','shanshui.py','anthology.py'] else []),*([shared/'shanshui.py',shared.parent/'life'/'nature.py'] if Path(source).name=='anthology.py' else []),*([Path(source).parent/'nature.py'] if Path(source).name=='regions.py' else []),*([Path(source).parent/'workshop.py'] if Path(source).name in ['practicum.py','refinery.py'] else []),Path(source)]):
   bpy.data.texts.new(src.name).write(src.read_text())
  bpy.context.preferences.filepaths.save_version=0
  for screen in bpy.data.screens:
@@ -172,6 +217,10 @@ def crate(x,y,z,w,d,h,c=oak):
 def floorPlate(mode='wood',c='207481',w=8,d=4.84):
  G('floor')
  box(0,0,-.251,w-.084,d-.092,.265,dark,.104)
+ box(0,0,-.336,w-.073,d-.055,.062,'d89a52',.023)
+ for i in [-1,1]:
+  for j in [-1,1]:
+   box((w/2-.42)*i,(d/2-.31)*j,-.393,.54,.357,.089,'193042',.041)
  box(0,0,-.155,w+.02,d+.018,.134,c,.05)
  box(0,0,-.084,w+.025,d+.026,.043,'ebc183',.014)
  box(0,0,-.045,w,d,.106,{'wood':oak,'stone':'ccb494','snow':'d0f2fa','grass':'6a9f58','sand':'e8c285','street':'a6b5b6','carpet':'8a493f'}.get(mode,'799a9c'),.038)
@@ -183,6 +232,11 @@ def floorPlate(mode='wood',c='207481',w=8,d=4.84):
     x=-w/2+(.35+1.93*i+(j*3%7)*.246)
     if x<w/2:box(x,y,.031,.012,d/14-.01,.006,'b78961')
    box(0,y-.086,.031,w-.22,.008,.003,'ecbf8f')
+   for i in range(3):
+    a=(i-1)*2.33+.56*sin(i+j)
+    box(a,y+.076,.031,1.234+cos(j*3.1+i)*.98,.009,.003,'ce985f')
+   for u in [-3.87,3.87]:
+    cyl(u,y-.04,.032,.015,.008,'93633e',n=7)
  elif mode in ['stone','street']:
   for i in range(12):
    for j in range(7):

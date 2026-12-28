@@ -1,0 +1,2075 @@
+{
+ "zh": {
+  "peach": [
+   "peach.glb"
+  ],
+  "riverSnow": [
+   "riverSnow.glb"
+  ],
+  "whaleWind": [
+   "whaleWind.glb"
+  ],
+  "tower": [
+   "tower.glb"
+  ],
+  "loomSong": [
+   "loomSong.glb"
+  ],
+  "peachStone": [
+   "peachStone.glb"
+  ],
+  "mountain": [
+   "mountain.glb"
+  ],
+  "oilSkill": [
+   "oilSkill.glb"
+  ],
+  "typeCase": [
+   "typeCase.glb"
+  ],
+  "moonCourt": [
+   "moonCourt.glb"
+  ],
+  "redBluff": [
+   "redBluff.glb"
+  ],
+  "lotus": [
+   "lotus.glb"
+  ],
+  "umbrella": [
+   "umbrella.glb"
+  ],
+  "paperBoat": [
+   "paperBoat.glb"
+  ],
+  "argument": [
+   "argument.glb"
+  ],
+  "night": [
+   "night.glb"
+  ],
+  "bird": [
+   "bird.glb"
+  ],
+  "humble": [
+   "humble.glb"
+  ],
+  "towerYue": [
+   "towerYue.glb"
+  ],
+  "study": [
+   "study.glb"
+  ],
+  "teacher": [
+   "teacher.glb"
+  ],
+  "littlePool": [
+   "littlePool.glb"
+  ],
+  "orchid": [
+   "orchid.glb"
+  ],
+  "seeds": [
+   "seeds.glb"
+  ],
+  "classroom": [
+   "classroom.glb"
+  ],
+  "viewpoint": [
+   "viewpoint.glb"
+  ],
+  "rhetoric": [
+   "rhetoric.glb"
+  ],
+  "idiom": [
+   "idiom.glb"
+  ],
+  "correct": [
+   "correct.glb"
+  ],
+  "punct": [
+   "punct.glb"
+  ],
+  "chain": [
+   "chain.glb"
+  ],
+  "detail": [
+   "detail.glb"
+  ],
+  "limits": [
+   "limits.glb"
+  ],
+  "whiteEmperor": [
+   "whiteEmperor.glb"
+  ],
+  "frontier": [
+   "frontier.glb"
+  ],
+  "autumnRoad": [
+   "autumnRoad.glb"
+  ],
+  "springRain": [
+   "springRain.glb"
+  ],
+  "fallMist": [
+   "fallMist.glb"
+  ],
+  "westLake": [
+   "westLake.glb"
+  ],
+  "bambooStone": [
+   "bambooStone.glb"
+  ],
+  "lakePavilion": [
+   "lakePavilion.glb"
+  ],
+  "eastFence": [
+   "eastFence.glb"
+  ],
+  "northHill": [
+   "northHill.glb"
+  ],
+  "moonLetter": [
+   "moonLetter.glb"
+  ],
+  "springVillage": [
+   "springVillage.glb"
+  ],
+  "riceNight": [
+   "riceNight.glb"
+  ],
+  "bookPond": [
+   "bookPond.glb"
+  ],
+  "seaPine": [
+   "seaPine.glb"
+  ],
+  "gorgePine": [
+   "gorgePine.glb"
+  ],
+  "seasonLodge": [
+   "seasonLodge.glb"
+  ]
+ },
+ "en": {
+  "library": [
+   "library.glb"
+  ],
+  "dragonCrew": [
+   "dragonCrew.glb"
+  ],
+  "airport": [
+   "airport.glb"
+  ],
+  "teaOrder": [
+   "teaOrder.glb"
+  ],
+  "fairWheel": [
+   "fairWheel.glb"
+  ],
+  "shadowPlay": [
+   "shadowPlay.glb"
+  ],
+  "artStudio": [
+   "artStudio.glb"
+  ],
+  "aquarium": [
+   "aquarium.glb"
+  ],
+  "robotLab": [
+   "robotLab.glb"
+  ],
+  "cableCar": [
+   "cableCar.glb"
+  ],
+  "dumpling": [
+   "dumpling.glb"
+  ],
+  "direction": [
+   "direction.glb"
+  ],
+  "birdHide": [
+   "birdHide.glb"
+  ],
+  "pottery": [
+   "pottery.glb"
+  ],
+  "weatherClub": [
+   "weatherClub.glb"
+  ],
+  "invite": [
+   "invite.glb"
+  ],
+  "train": [
+   "train.glb"
+  ],
+  "market": [
+   "market.glb"
+  ],
+  "basketball": [
+   "basketball.glb"
+  ],
+  "tent": [
+   "tent.glb"
+  ],
+  "hotel": [
+   "hotel.glb"
+  ],
+  "bandRoom": [
+   "bandRoom.glb"
+  ],
+  "lostFound": [
+   "lostFound.glb"
+  ],
+  "canteen": [
+   "canteen.glb"
+  ],
+  "bus": [
+   "bus.glb"
+  ],
+  "shoes": [
+   "shoes.glb"
+  ],
+  "bakery": [
+   "bakery.glb"
+  ],
+  "post": [
+   "post.glb"
+  ],
+  "cinema": [
+   "cinema.glb"
+  ],
+  "museum": [
+   "museum.glb"
+  ],
+  "skate": [
+   "skate.glb"
+  ],
+  "beach": [
+   "beach.glb"
+  ],
+  "garden": [
+   "garden.glb"
+  ],
+  "observatory": [
+   "observatory.glb"
+  ],
+  "radio": [
+   "radio.glb"
+  ],
+  "newsroom": [
+   "newsroom.glb"
+  ],
+  "recycle": [
+   "recycle.glb"
+  ],
+  "stage": [
+   "stage.glb"
+  ],
+  "harbor": [
+   "harbor.glb"
+  ],
+  "bikeShop": [
+   "bikeShop.glb"
+  ],
+  "flowerShop": [
+   "flowerShop.glb"
+  ],
+  "rescue": [
+   "rescue.glb"
+  ],
+  "glasshouse": [
+   "glasshouse.glb"
+  ],
+  "climb": [
+   "climb.glb"
+  ],
+  "tailorShop": [
+   "tailorShop.glb"
+  ],
+  "filmSet": [
+   "filmSet.glb"
+  ],
+  "hillTram": [
+   "hillTram.glb"
+  ],
+  "appleFarm": [
+   "appleFarm.glb"
+  ],
+  "balloonTrip": [
+   "balloonTrip.glb"
+  ],
+  "chessCafe": [
+   "chessCafe.glb"
+  ]
+ },
+ "math": {
+  "projectionBox": [
+   "v4_projectionBox.glb"
+  ],
+  "cubeNets": [
+   "v4_cubeNets.glb"
+  ],
+  "galtonBoard": [
+   "v4_galtonBoard.glb"
+  ],
+  "mobiusWalk": [
+   "v4_mobiusWalk.glb"
+  ],
+  "quadratic": [
+   "calipers.glb",
+   "drafting.glb",
+   "mathParts.glb"
+  ],
+  "squareProof": [
+   "v4_squareProof.glb"
+  ],
+  "cylinderRoute": [
+   "v4_cylinderRoute.glb"
+  ],
+  "fractionDial": [
+   "v4_fractionDial.glb"
+  ],
+  "dihedralDial": [
+   "v4_dihedralDial.glb"
+  ],
+  "rollingWheel": [
+   "v4_rollingWheel.glb"
+  ],
+  "hanoiBench": [
+   "v4_hanoiBench.glb"
+  ],
+  "countingFrame": [
+   "v4_countingFrame.glb"
+  ],
+  "vectorParallelogram": [
+   "calipers.glb",
+   "drafting.glb",
+   "mathParts.glb"
+  ],
+  "ellipse": [
+   "calipers.glb",
+   "mathParts.glb"
+  ],
+  "fibonacciTrace": [
+   "v4_fibonacciTrace.glb"
+  ],
+  "linear": [
+   "calipers.glb",
+   "drafting.glb",
+   "mathParts.glb"
+  ],
+  "inverse": [
+   "calipers.glb",
+   "drafting.glb",
+   "mathParts.glb"
+  ],
+  "exponential": [
+   "calipers.glb",
+   "drafting.glb",
+   "mathParts.glb"
+  ],
+  "sinusoid": [
+   "calipers.glb",
+   "drafting.glb",
+   "mathParts.glb"
+  ],
+  "tangent": [
+   "calipers.glb",
+   "drafting.glb",
+   "mathParts.glb"
+  ],
+  "pythagoras": [
+   "calipers.glb",
+   "mathParts.glb"
+  ],
+  "triangle": [
+   "calipers.glb",
+   "mathParts.glb"
+  ],
+  "similarity": [
+   "calipers.glb",
+   "mathParts.glb"
+  ],
+  "inscribed": [
+   "calipers.glb",
+   "dial.glb",
+   "mathParts.glb"
+  ],
+  "unitCircle": [
+   "calipers.glb",
+   "dial.glb",
+   "mathParts.glb"
+  ],
+  "numberLine": [
+   "calipers.glb",
+   "mathParts.glb",
+   "meter.glb"
+  ],
+  "equation": [
+   "beams.glb",
+   "calipers.glb",
+   "mathParts.glb"
+  ],
+  "squareIdentity": [
+   "calipers.glb",
+   "mathParts.glb"
+  ],
+  "linearSystem": [
+   "calipers.glb",
+   "drafting.glb",
+   "mathParts.glb"
+  ],
+  "inequality": [
+   "calipers.glb",
+   "mathParts.glb",
+   "meter.glb"
+  ],
+  "sequence": [
+   "calipers.glb",
+   "mathParts.glb",
+   "sampleBase.glb"
+  ],
+  "complexRotation": [
+   "calipers.glb",
+   "drafting.glb",
+   "mathParts.glb"
+  ],
+  "statistics": [
+   "calipers.glb",
+   "mathParts.glb",
+   "sampleBase.glb"
+  ],
+  "frequency": [
+   "calipers.glb",
+   "drafting.glb",
+   "mathParts.glb"
+  ],
+  "twoDice": [
+   "calipers.glb",
+   "chance.glb",
+   "mathParts.glb"
+  ],
+  "binomial": [
+   "calipers.glb",
+   "mathParts.glb",
+   "sampleBase.glb"
+  ],
+  "vennExplorer": [
+   "calipers.glb",
+   "mathParts.glb"
+  ],
+  "vertexRoot": [
+   "calipers.glb",
+   "drafting.glb",
+   "mathParts.glb"
+  ],
+  "absSym": [
+   "calipers.glb",
+   "drafting.glb",
+   "mathParts.glb"
+  ],
+  "sectorChord": [
+   "calipers.glb",
+   "dial.glb",
+   "mathParts.glb"
+  ],
+  "derivativeSlope": [
+   "calipers.glb",
+   "drafting.glb",
+   "mathParts.glb"
+  ],
+  "geoSum": [
+   "calipers.glb",
+   "mathParts.glb",
+   "sampleBase.glb"
+  ],
+  "sampleAtLeast": [
+   "calipers.glb",
+   "mathParts.glb",
+   "sampleBase.glb"
+  ],
+  "cubeSlice": [
+   "v4_cubeSlice.glb"
+  ],
+  "sphereSection": [
+   "v4_sphereSection.glb"
+  ],
+  "cylinderNet": [
+   "v4_cylinderNet.glb"
+  ],
+  "pyramidDivide": [
+   "v4_pyramidDivide.glb"
+  ],
+  "archimedesSet": [
+   "v4_archimedesSet.glb"
+  ],
+  "conicBench": [
+   "v4_conicBench.glb"
+  ],
+  "platonicDual": [
+   "v4_platonicDual.glb"
+  ],
+  "trammel": [
+   "v4_trammel.glb"
+  ],
+  "circleComb": [
+   "v4_circleComb.glb"
+  ],
+  "ruledTower": [
+   "v4_ruledTower.glb"
+  ],
+  "cavalieri": [
+   "v4_cavalieri.glb"
+  ],
+  "pascalPlate": [
+   "v4_pascalPlate.glb"
+  ],
+  "sierpinskiSolid": [
+   "v4_sierpinskiSolid.glb"
+  ],
+  "parabolaMirror": [
+   "v4_parabolaMirror.glb"
+  ],
+  "triangleCenters": [
+   "v4_triangleCenters.glb"
+  ],
+  "coneSheet": [
+   "v4_coneSheet.glb"
+  ],
+  "beamPlane": [
+   "v4_beamPlane.glb"
+  ],
+  "footVector": [
+   "v4_footVector.glb"
+  ],
+  "projectionAngle": [
+   "v4_projectionAngle.glb"
+  ],
+  "normalCompass": [
+   "v4_normalCompass.glb"
+  ],
+  "parallelLift": [
+   "v4_parallelLift.glb"
+  ],
+  "skewStick": [
+   "v4_skewStick.glb"
+  ],
+  "tetraBase": [
+   "v4_tetraBase.glb"
+  ],
+  "boxSphere": [
+   "v4_boxSphere.glb"
+  ],
+  "prismMorph": [
+   "v4_prismMorph.glb"
+  ],
+  "coneRatio": [
+   "v4_coneRatio.glb"
+  ],
+  "euclidTile": [
+   "v4_euclidTile.glb"
+  ],
+  "logRule": [
+   "v4_logRule.glb"
+  ],
+  "scatterBalls": [
+   "v4_scatterBalls.glb"
+  ],
+  "chanceDrum": [
+   "v4_chanceDrum.glb"
+  ],
+  "hyperbolaTrack": [
+   "v4_hyperbolaTrack.glb"
+  ],
+  "dandelinPair": [
+   "v4_dandelinPair.glb"
+  ],
+  "tangentWheels": [
+   "v4_tangentWheels.glb"
+  ],
+  "racingCurves": [
+   "v4_racingCurves.glb"
+  ],
+  "mirrorFlower": [
+   "v4_mirrorFlower.glb"
+  ],
+  "spherePath": [
+   "v4_spherePath.glb"
+  ],
+  "inductionRow": [
+   "v4_inductionRow.glb"
+  ]
+ },
+ "phy": {
+  "gearTrain": [
+   "v4_gearTrain.glb"
+  ],
+  "lever": [
+   "balance.glb"
+  ],
+  "fourStroke": [
+   "v4_fourStroke.glb"
+  ],
+  "acDynamo": [
+   "v4_acDynamo.glb"
+  ],
+  "waveTank": [
+   "v4_waveTank.glb"
+  ],
+  "periscopeRay": [
+   "v4_periscopeRay.glb"
+  ],
+  "newtonCradle": [
+   "v4_newtonCradle.glb"
+  ],
+  "vernierGauge": [
+   "v4_vernierGauge.glb"
+  ],
+  "bellVacuum": [
+   "v4_bellVacuum.glb"
+  ],
+  "pressureJar": [
+   "v4_pressureJar.glb"
+  ],
+  "speakerMotion": [
+   "v4_speakerMotion.glb"
+  ],
+  "damSection": [
+   "v4_damSection.glb"
+  ],
+  "screwGauge": [
+   "v4_screwGauge.glb"
+  ],
+  "prism": [
+   "atomworks.glb",
+   "hardware.glb",
+   "photon.glb"
+  ],
+  "relayCut": [
+   "v4_relayCut.glb"
+  ],
+  "pulley": [
+   "atomworks.glb",
+   "fluidLab.glb",
+   "hardware.glb",
+   "kinetics.glb"
+  ],
+  "efficiency": [
+   "atomworks.glb",
+   "fluidLab.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "plotWindow.glb"
+  ],
+  "buoy": [
+   "atomworks.glb",
+   "fluidLab.glb",
+   "hardware.glb",
+   "kinetics.glb"
+  ],
+  "density": [
+   "atomworks.glb",
+   "fluidLab.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "wetlab.glb"
+  ],
+  "pressure": [
+   "atomworks.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "motionCabinet.glb"
+  ],
+  "hydro": [
+   "atomworks.glb",
+   "fluidLab.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "wetlab.glb"
+  ],
+  "spring": [
+   "atomworks.glb",
+   "benchDynamics.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "plotWindow.glb"
+  ],
+  "resultant": [
+   "atomworks.glb",
+   "benchDynamics.glb",
+   "hardware.glb",
+   "kinetics.glb"
+  ],
+  "uniform": [
+   "atomworks.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "motionCabinet.glb"
+  ],
+  "pendulum": [
+   "atomworks.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "motionCabinet.glb",
+   "plotWindow.glb"
+  ],
+  "incline": [
+   "atomworks.glb",
+   "benchDynamics.glb",
+   "hardware.glb",
+   "kinetics.glb"
+  ],
+  "newton": [
+   "atomworks.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "plotWindow.glb"
+  ],
+  "fall": [
+   "atomworks.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "motionCabinet.glb",
+   "plotWindow.glb"
+  ],
+  "projectile": [
+   "atomworks.glb",
+   "benchDynamics.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "motionCabinet.glb"
+  ],
+  "energy": [
+   "atomworks.glb",
+   "benchDynamics.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "motionCabinet.glb"
+  ],
+  "circular": [
+   "atomworks.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "motionCabinet.glb"
+  ],
+  "gravity": [
+   "atomworks.glb",
+   "earth.glb",
+   "hardware.glb",
+   "kinetics.glb"
+  ],
+  "collision": [
+   "atomworks.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "plotWindow.glb"
+  ],
+  "sound": [
+   "acoustic.glb",
+   "atomworks.glb",
+   "hardware.glb"
+  ],
+  "medium": [
+   "acoustic.glb",
+   "atomworks.glb",
+   "hardware.glb"
+  ],
+  "echo": [
+   "acoustic.glb",
+   "atomworks.glb",
+   "hardware.glb"
+  ],
+  "noise": [
+   "acoustic.glb",
+   "atomworks.glb",
+   "hardware.glb",
+   "plotWindow.glb",
+   "waveBench.glb"
+  ],
+  "waveSpeed": [
+   "acoustic.glb",
+   "atomworks.glb",
+   "hardware.glb"
+  ],
+  "standing": [
+   "acoustic.glb",
+   "atomworks.glb",
+   "hardware.glb"
+  ],
+  "superpose": [
+   "acoustic.glb",
+   "atomworks.glb",
+   "hardware.glb"
+  ],
+  "doppler": [
+   "acoustic.glb",
+   "atomworks.glb",
+   "hardware.glb",
+   "motionCabinet.glb"
+  ],
+  "shadow": [
+   "atomworks.glb",
+   "hardware.glb",
+   "photon.glb"
+  ],
+  "pinhole": [
+   "atomworks.glb",
+   "hardware.glb",
+   "photon.glb"
+  ],
+  "reflection": [
+   "atomworks.glb",
+   "hardware.glb",
+   "photon.glb"
+  ],
+  "mirror": [
+   "atomworks.glb",
+   "hardware.glb",
+   "photon.glb"
+  ],
+  "refraction": [
+   "atomworks.glb",
+   "hardware.glb",
+   "photon.glb"
+  ],
+  "lens": [
+   "atomworks.glb",
+   "hardware.glb",
+   "photon.glb"
+  ],
+  "vision": [
+   "atomworks.glb",
+   "hardware.glb",
+   "photon.glb"
+  ],
+  "doubleSlit": [
+   "atomworks.glb",
+   "hardware.glb",
+   "photon.glb"
+  ],
+  "thermometer": [
+   "atomworks.glb",
+   "hardware.glb",
+   "thermal.glb"
+  ],
+  "melting": [
+   "atomworks.glb",
+   "hardware.glb",
+   "thermal.glb",
+   "wetlab.glb"
+  ],
+  "boiling": [
+   "atomworks.glb",
+   "hardware.glb",
+   "thermal.glb",
+   "wetlab.glb"
+  ],
+  "thermalMix": [
+   "atomworks.glb",
+   "hardware.glb",
+   "thermal.glb",
+   "wetlab.glb"
+  ],
+  "heat": [
+   "atomworks.glb",
+   "hardware.glb",
+   "thermal.glb",
+   "wetlab.glb"
+  ],
+  "conduction": [
+   "atomworks.glb",
+   "hardware.glb",
+   "thermal.glb"
+  ],
+  "molecule": [
+   "atomworks.glb",
+   "hardware.glb",
+   "thermal.glb"
+  ],
+  "fuel": [
+   "atomworks.glb",
+   "hardware.glb",
+   "thermal.glb"
+  ],
+  "gasLaw": [
+   "atomworks.glb",
+   "hardware.glb",
+   "thermal.glb",
+   "wetlab.glb"
+  ],
+  "firstLaw": [
+   "atomworks.glb",
+   "hardware.glb",
+   "thermal.glb",
+   "wetlab.glb"
+  ],
+  "ohm": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb"
+  ],
+  "circuit": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb"
+  ],
+  "rheostat": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb"
+  ],
+  "voltammetry": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb"
+  ],
+  "lamp": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb"
+  ],
+  "joule": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb",
+   "thermal.glb",
+   "wetlab.glb"
+  ],
+  "compass": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb",
+   "waveBench.glb"
+  ],
+  "solenoid": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb"
+  ],
+  "motor": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb",
+   "waveBench.glb"
+  ],
+  "induction": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb"
+  ],
+  "internal": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb"
+  ],
+  "coulomb": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb"
+  ],
+  "capacitor": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb"
+  ],
+  "transformer": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb"
+  ],
+  "vTime": [
+   "atomworks.glb",
+   "hardware.glb",
+   "kinetics.glb"
+  ],
+  "resistance": [
+   "atomworks.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "motionCabinet.glb",
+   "plotWindow.glb"
+  ],
+  "impulsePlot": [
+   "atomworks.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "motionCabinet.glb",
+   "plotWindow.glb"
+  ],
+  "elasticWave": [
+   "atomworks.glb",
+   "hardware.glb",
+   "kinetics.glb",
+   "motionCabinet.glb",
+   "plotWindow.glb"
+  ],
+  "beatsAir": [
+   "acoustic.glb",
+   "atomworks.glb",
+   "hardware.glb"
+  ],
+  "fiberLimit": [
+   "atomworks.glb",
+   "hardware.glb",
+   "photon.glb"
+  ],
+  "malusLaw": [
+   "atomworks.glb",
+   "hardware.glb",
+   "photon.glb"
+  ],
+  "gasIso": [
+   "atomworks.glb",
+   "hardware.glb",
+   "thermal.glb",
+   "wetlab.glb"
+  ],
+  "powerLines": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb",
+   "waveBench.glb"
+  ],
+  "bendingB": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb",
+   "waveBench.glb"
+  ],
+  "acSin": [
+   "acoustic.glb",
+   "atomworks.glb",
+   "hardware.glb"
+  ],
+  "emTravel": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb"
+  ],
+  "quantum": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb",
+   "photon.glb"
+  ],
+  "decayRate": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb"
+  ],
+  "atomicLines": [
+   "atomworks.glb",
+   "electric.glb",
+   "hardware.glb"
+  ],
+  "hydraulicPress": [
+   "v4_hydraulicPress.glb"
+  ],
+  "windRotor": [
+   "v4_windRotor.glb"
+  ],
+  "compoundScope": [
+   "v4_compoundScope.glb"
+  ],
+  "lunarScope": [
+   "v4_lunarScope.glb"
+  ],
+  "cargoShip": [
+   "v4_cargoShip.glb"
+  ],
+  "forkSympathy": [
+   "v4_forkSympathy.glb"
+  ],
+  "beltBench": [
+   "v4_beltBench.glb"
+  ],
+  "solarBench": [
+   "v4_solarBench.glb"
+  ],
+  "lightMix": [
+   "v4_lightMix.glb"
+  ],
+  "liftDynamometer": [
+   "v4_liftDynamometer.glb"
+  ],
+  "thermalStrip": [
+   "v4_thermalStrip.glb"
+  ],
+  "echoSounder": [
+   "v4_echoSounder.glb"
+  ],
+  "scaleReader": [
+   "v4_scaleReader.glb"
+  ],
+  "stopwatchBench": [
+   "v4_stopwatchBench.glb"
+  ],
+  "riderScale": [
+   "v4_riderScale.glb"
+  ],
+  "trainPair": [
+   "v4_trainPair.glb"
+  ],
+  "alpinePressure": [
+   "v4_alpinePressure.glb"
+  ],
+  "noiseGate": [
+   "v4_noiseGate.glb"
+  ],
+  "perceivedColor": [
+   "v4_perceivedColor.glb"
+  ],
+  "wattHour": [
+   "v4_wattHour.glb"
+  ],
+  "crystalHeat": [
+   "v4_crystalHeat.glb"
+  ],
+  "spectrograph": [
+   "v4_spectrograph.glb"
+  ]
+ },
+ "chem": {
+  "distillation": [
+   "v4_distillation.glb"
+  ],
+  "daniellCell": [
+   "v4_daniellCell.glb"
+  ],
+  "diamondWeb": [
+   "v4_diamondWeb.glb"
+  ],
+  "waterBridge": [
+   "v4_waterBridge.glb"
+  ],
+  "acidCurve": [
+   "v4_acidCurve.glb"
+  ],
+  "cylinderEye": [
+   "v4_cylinderEye.glb"
+  ],
+  "buckminster": [
+   "v4_buckminster.glb"
+  ],
+  "steelDrop": [
+   "v4_steelDrop.glb"
+  ],
+  "micelleCut": [
+   "v4_micelleCut.glb"
+  ],
+  "crystalSeed": [
+   "v4_crystalSeed.glb"
+  ],
+  "buretteScale": [
+   "v4_buretteScale.glb"
+  ],
+  "graphiteStack": [
+   "v4_graphiteStack.glb"
+  ],
+  "hydrationShell": [
+   "v4_hydrationShell.glb"
+  ],
+  "ion": [
+   "atomworks.glb",
+   "hardware.glb",
+   "wetlab.glb"
+  ],
+  "bondGallery": [
+   "v4_bondGallery.glb"
+  ],
+  "electron": [
+   "atomworks.glb",
+   "hardware.glb",
+   "wetlab.glb"
+  ],
+  "nuclide": [
+   "atomworks.glb",
+   "hardware.glb",
+   "wetlab.glb"
+  ],
+  "molecule": [
+   "atomworks.glb",
+   "hardware.glb",
+   "wetlab.glb"
+  ],
+  "balance": [
+   "atomworks.glb",
+   "formulaCase.glb",
+   "hardware.glb",
+   "wetlab.glb"
+  ],
+  "conserve": [
+   "atomworks.glb",
+   "hardware.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "ppt": [
+   "atomworks.glb",
+   "hardware.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "valence": [
+   "atomworks.glb",
+   "formulaCase.glb",
+   "hardware.glb",
+   "wetlab.glb"
+  ],
+  "saltFraction": [
+   "atomworks.glb",
+   "hardware.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "dilution": [
+   "atomworks.glb",
+   "hardware.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "crystals": [
+   "atomworks.glb",
+   "hardware.glb",
+   "plotWindow.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "phColor": [
+   "atomworks.glb",
+   "hardware.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "relativeMass": [
+   "atomworks.glb",
+   "formulaCase.glb",
+   "hardware.glb",
+   "wetlab.glb"
+  ],
+  "elementFraction": [
+   "atomworks.glb",
+   "formulaCase.glb",
+   "hardware.glb",
+   "wetlab.glb"
+  ],
+  "moleCount": [
+   "atomworks.glb",
+   "formulaCase.glb",
+   "hardware.glb",
+   "wetlab.glb"
+  ],
+  "molarity": [
+   "atomworks.glb",
+   "hardware.glb",
+   "plotWindow.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "purityBar": [
+   "atomworks.glb",
+   "hardware.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "reactionHeat": [
+   "atomworks.glb",
+   "hardware.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "catalysis": [
+   "atomworks.glb",
+   "hardware.glb",
+   "plotWindow.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "dynamicEquilibrium": [
+   "atomworks.glb",
+   "hardware.glb",
+   "plotWindow.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "equilibriumShift": [
+   "atomworks.glb",
+   "hardware.glb",
+   "plotWindow.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "carbonRail": [
+   "atomworks.glb",
+   "hardware.glb",
+   "wetlab.glb"
+  ],
+  "solutionDrop": [
+   "atomworks.glb",
+   "hardware.glb",
+   "plotWindow.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "yieldLimit": [
+   "atomworks.glb",
+   "hardware.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "weakPh": [
+   "atomworks.glb",
+   "hardware.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "rateCurve": [
+   "atomworks.glb",
+   "hardware.glb",
+   "plotWindow.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "freeEnergy": [
+   "atomworks.glb",
+   "hardware.glb",
+   "solutionWorks.glb",
+   "wetlab.glb"
+  ],
+  "periodAtom": [
+   "atomworks.glb",
+   "hardware.glb",
+   "wetlab.glb"
+  ],
+  "saltCell": [
+   "v4_saltCell.glb"
+  ],
+  "molecularShape": [
+   "v4_molecularShape.glb"
+  ],
+  "isomerPair": [
+   "v4_isomerPair.glb"
+  ],
+  "benzeneRing": [
+   "v4_benzeneRing.glb"
+  ],
+  "paperBands": [
+   "v4_paperBands.glb"
+  ],
+  "sandFilter": [
+   "v4_sandFilter.glb"
+  ],
+  "phaseTap": [
+   "v4_phaseTap.glb"
+  ],
+  "lightPath": [
+   "v4_lightPath.glb"
+  ],
+  "leftRight": [
+   "v4_leftRight.glb"
+  ],
+  "alkenePair": [
+   "v4_alkenePair.glb"
+  ],
+  "iceHex": [
+   "v4_iceHex.glb"
+  ],
+  "atomicOrbitals": [
+   "v4_atomicOrbitals.glb"
+  ],
+  "cubicCell": [
+   "v4_cubicCell.glb"
+  ],
+  "chainBonds": [
+   "v4_chainBonds.glb"
+  ],
+  "esterSeries": [
+   "v4_esterSeries.glb"
+  ],
+  "carbonBranches": [
+   "v4_carbonBranches.glb"
+  ],
+  "phenolChoice": [
+   "v4_phenolChoice.glb"
+  ],
+  "carbonyl": [
+   "v4_carbonyl.glb"
+  ],
+  "glycineForms": [
+   "v4_glycineForms.glb"
+  ],
+  "esterCount": [
+   "v4_esterCount.glb"
+  ],
+  "monomerChoice": [
+   "v4_monomerChoice.glb"
+  ],
+  "sixRing": [
+   "v4_sixRing.glb"
+  ],
+  "alcohols": [
+   "v4_alcohols.glb"
+  ],
+  "dispersionPair": [
+   "v4_dispersionPair.glb"
+  ],
+  "alloyRack": [
+   "v4_alloyRack.glb"
+  ],
+  "waferDie": [
+   "v4_waferDie.glb"
+  ],
+  "fiberCable": [
+   "v4_fiberCable.glb"
+  ],
+  "glassCloth": [
+   "v4_glassCloth.glb"
+  ],
+  "hexoseBridge": [
+   "v4_hexoseBridge.glb"
+  ],
+  "cyclicHexoses": [
+   "v4_cyclicHexoses.glb"
+  ],
+  "sulfurValence": [
+   "v4_sulfurValence.glb"
+  ],
+  "emberPair": [
+   "v4_emberPair.glb"
+  ],
+  "saltLamp": [
+   "v4_saltLamp.glb"
+  ],
+  "silicaCorner": [
+   "v4_silicaCorner.glb"
+  ],
+  "alloyCell": [
+   "v4_alloyCell.glb"
+  ],
+  "rubberNetwork": [
+   "v4_rubberNetwork.glb"
+  ],
+  "poreAdsorb": [
+   "v4_poreAdsorb.glb"
+  ],
+  "isotopeArc": [
+   "v4_isotopeArc.glb"
+  ]
+ },
+ "bio": {
+  "cellMap": [
+   "animal.glb",
+   "plant.glb"
+  ],
+  "heartRooms": [
+   "v4_heartRooms.glb"
+  ],
+  "leafSection": [
+   "v4_leafSection.glb"
+  ],
+  "butterflyBody": [
+   "v4_butterflyBody.glb"
+  ],
+  "brainLayers": [
+   "v4_brainLayers.glb"
+  ],
+  "handBones": [
+   "v4_handBones.glb"
+  ],
+  "mitosis": [
+   "v4_cytology.glb"
+  ],
+  "innerEar": [
+   "v4_innerEar.glb"
+  ],
+  "bloodLoop": [
+   "heart.glb",
+   "thorax.glb"
+  ],
+  "neuronTree": [
+   "v4_neuronTree.glb"
+  ],
+  "stemBundle": [
+   "v4_stemBundle.glb"
+  ],
+  "medusaBell": [
+   "v4_medusaBell.glb"
+  ],
+  "independent": [
+   "fieldMeter.glb",
+   "histology.glb",
+   "peaTray.glb"
+  ],
+  "alveoli": [
+   "v4_alveoli.glb"
+  ],
+  "reefPartners": [
+   "v4_reefPartners.glb"
+  ],
+  "waterCell": [
+   "plant.glb"
+  ],
+  "cellRatio": [
+   "v4_cytology.glb"
+  ],
+  "leafCarbon": [
+   "botany.glb",
+   "fieldMeter.glb",
+   "seed.glb"
+  ],
+  "stoma": [
+   "pore.glb"
+  ],
+  "flowerFruit": [
+   "bloom.glb",
+   "orchard.glb"
+  ],
+  "seedling": [
+   "botany.glb",
+   "fieldMeter.glb",
+   "seed.glb"
+  ],
+  "breath": [
+   "airway.glb",
+   "fieldMeter.glb",
+   "thorax.glb"
+  ],
+  "digestion": [
+   "fieldMeter.glb",
+   "thorax.glb",
+   "tract.glb"
+  ],
+  "reflex": [
+   "pathway.glb"
+  ],
+  "retinalFocus": [
+   "vision.glb"
+  ],
+  "nephronRoutes": [
+   "fieldMeter.glb",
+   "renal.glb",
+   "thorax.glb"
+  ],
+  "meiosis": [
+   "v4_cytology.glb"
+  ],
+  "pea": [
+   "fieldMeter.glb",
+   "histology.glb",
+   "peaTray.glb"
+  ],
+  "alleles": [
+   "botany.glb",
+   "fieldMeter.glb"
+  ],
+  "web": [
+   "meadow.glb",
+   "orchard.glb"
+  ],
+  "pyramid": [
+   "botany.glb",
+   "fieldMeter.glb",
+   "meadow.glb"
+  ],
+  "deer": [
+   "fieldMeter.glb",
+   "habitat.glb"
+  ],
+  "carbon": [
+   "fieldMeter.glb",
+   "habitat.glb"
+  ],
+  "predatorCycle": [
+   "fieldMeter.glb",
+   "habitat.glb"
+  ],
+  "scopeArea": [
+   "orchard.glb",
+   "scope.glb"
+  ],
+  "diffusionFlux": [
+   "fieldMeter.glb",
+   "histology.glb"
+  ],
+  "carrierSat": [
+   "fieldMeter.glb",
+   "histology.glb"
+  ],
+  "enzymeLoad": [
+   "botany.glb",
+   "fieldMeter.glb"
+  ],
+  "lightBalance": [
+   "botany.glb",
+   "fieldMeter.glb",
+   "seed.glb"
+  ],
+  "seedRate": [
+   "botany.glb",
+   "fieldMeter.glb",
+   "seed.glb"
+  ],
+  "heartVolume": [
+   "fieldMeter.glb",
+   "heart.glb"
+  ],
+  "ventilation": [
+   "airway.glb",
+   "fieldMeter.glb",
+   "thorax.glb"
+  ],
+  "strandRatio": [
+   "fieldMeter.glb",
+   "histology.glb"
+  ],
+  "heterozygote": [
+   "botany.glb",
+   "fieldMeter.glb"
+  ],
+  "feedbackLoop": [
+   "botany.glb",
+   "fieldMeter.glb"
+  ],
+  "stimulus": [
+   "fieldMeter.glb",
+   "nerve.glb"
+  ],
+  "growthRate": [
+   "fieldMeter.glb",
+   "habitat.glb"
+  ],
+  "trophicLoss": [
+   "botany.glb",
+   "fieldMeter.glb"
+  ],
+  "speciesCurve": [
+   "fieldMeter.glb",
+   "habitat.glb"
+  ],
+  "mitoCut": [
+   "v4_mitoCut.glb"
+  ],
+  "chloroplastCut": [
+   "v4_chloroplastCut.glb"
+  ],
+  "synapticGap": [
+   "v4_synapticGap.glb"
+  ],
+  "villus": [
+   "v4_villus.glb"
+  ],
+  "eyeGlobe": [
+   "v4_eyeGlobe.glb"
+  ],
+  "molarSection": [
+   "v4_molarSection.glb"
+  ],
+  "skinPlate": [
+   "v4_skinPlate.glb"
+  ],
+  "vesselWalls": [
+   "v4_vesselWalls.glb"
+  ],
+  "kidneyCut": [
+   "v4_kidneyCut.glb"
+  ],
+  "sarcomereSlide": [
+   "v4_sarcomereSlide.glb"
+  ],
+  "longBone": [
+   "v4_longBone.glb"
+  ],
+  "kneeHinge": [
+   "v4_kneeHinge.glb"
+  ],
+  "rootApex": [
+   "v4_rootApex.glb"
+  ],
+  "seedDuo": [
+   "v4_seedDuo.glb"
+  ],
+  "drupeLayers": [
+   "v4_drupeLayers.glb"
+  ],
+  "fernStudy": [
+   "v4_fernStudy.glb"
+  ],
+  "mossBed": [
+   "v4_mossBed.glb"
+  ],
+  "leafMimics": [
+   "v4_leafMimics.glb"
+  ],
+  "stemDuo": [
+   "v4_stemDuo.glb"
+  ],
+  "ciliateBody": [
+   "v4_ciliateBody.glb"
+  ],
+  "membraneRoute": [
+   "v4_membraneRoute.glb"
+  ],
+  "nuclearWindow": [
+   "v4_nuclearWindow.glb"
+  ],
+  "vesicleTraffic": [
+   "v4_vesicleTraffic.glb"
+  ],
+  "cellFamilies": [
+   "v4_cellFamilies.glb"
+  ],
+  "bloodFilm": [
+   "v4_bloodFilm.glb"
+  ],
+  "airwayCilia": [
+   "v4_airwayCilia.glb"
+  ],
+  "forestFungi": [
+   "v4_forestFungi.glb"
+  ],
+  "shoreDuo": [
+   "v4_shoreDuo.glb"
+  ],
+  "visualRelay": [
+   "v4_visualRelay.glb"
+  ],
+  "hearingCells": [
+   "v4_hearingCells.glb"
+  ],
+  "pelvicSection": [
+   "v4_pelvicSection.glb"
+  ],
+  "waterSignal": [
+   "v4_waterSignal.glb"
+  ],
+  "chestCage": [
+   "v4_chestCage.glb"
+  ],
+  "elbowPair": [
+   "v4_elbowPair.glb"
+  ],
+  "spineColumn": [
+   "v4_spineColumn.glb"
+  ],
+  "tidalVertebrates": [
+   "v4_tidalVertebrates.glb"
+  ],
+  "queenColony": [
+   "v4_queenColony.glb"
+  ],
+  "walkPairs": [
+   "v4_walkPairs.glb"
+  ],
+  "monarchCycle": [
+   "v4_monarchCycle.glb"
+  ],
+  "iceSwimmers": [
+   "v4_iceSwimmers.glb"
+  ],
+  "wingOrigin": [
+   "v4_wingOrigin.glb"
+  ],
+  "birdBreath": [
+   "v4_birdBreath.glb"
+  ],
+  "bigCats": [
+   "v4_bigCats.glb"
+  ],
+  "gardenSnail": [
+   "v4_gardenSnail.glb"
+  ],
+  "earthwormBody": [
+   "v4_earthwormBody.glb"
+  ],
+  "windSeeds": [
+   "v4_windSeeds.glb"
+  ],
+  "newShoots": [
+   "v4_newShoots.glb"
+  ],
+  "conePea": [
+   "v4_conePea.glb"
+  ],
+  "forestLayers": [
+   "v4_forestLayers.glb"
+  ],
+  "pondRoles": [
+   "v4_pondRoles.glb"
+  ],
+  "islandStrait": [
+   "v4_islandStrait.glb"
+  ]
+ },
+ "geo": {
+  "volcanoCut": [
+   "v4_volcanoCut.glb"
+  ],
+  "waterBalance": [
+   "instrument.glb"
+  ],
+  "globe": [
+   "earth.glb",
+   "orrery.glb"
+  ],
+  "karstCave": [
+   "v4_karstCave.glb"
+  ],
+  "riceSteps": [
+   "v4_riceSteps.glb"
+  ],
+  "glacierValley": [
+   "v4_glacierValley.glb"
+  ],
+  "seaBreeze": [
+   "expedition.glb",
+   "instrument.glb",
+   "volcanic.glb"
+  ],
+  "atoll": [
+   "v4_atoll.glb"
+  ],
+  "population": [
+   "district.glb",
+   "fieldMeter.glb"
+  ],
+  "mountainRail": [
+   "v4_mountainRail.glb"
+  ],
+  "localTime": [
+   "earth.glb",
+   "orrery.glb"
+  ],
+  "plates": [
+   "expedition.glb",
+   "volcanic.glb"
+  ],
+  "deepEarth": [
+   "v4_deepEarth.glb"
+  ],
+  "datelineFlight": [
+   "earth.glb",
+   "orrery.glb"
+  ],
+  "loessCourt": [
+   "v4_loessCourt.glb"
+  ],
+  "coord": [
+   "earth.glb",
+   "orrery.glb"
+  ],
+  "sunHeight": [
+   "orrery.glb"
+  ],
+  "seasons": [
+   "earth.glb",
+   "orrery.glb"
+  ],
+  "scaleMap": [
+   "cartography.glb"
+  ],
+  "contour": [
+   "expedition.glb",
+   "fieldMeter.glb"
+  ],
+  "profile": [
+   "expedition.glb",
+   "fieldMeter.glb"
+  ],
+  "rainSlope": [
+   "expedition.glb",
+   "instrument.glb"
+  ],
+  "cyclone": [
+   "expedition.glb",
+   "weatherkit.glb"
+  ],
+  "front": [
+   "expedition.glb",
+   "instrument.glb"
+  ],
+  "climate": [
+   "expedition.glb",
+   "weatherkit.glb"
+  ],
+  "flood": [
+   "expedition.glb",
+   "fieldMeter.glb"
+  ],
+  "discharge": [
+   "expedition.glb",
+   "instrument.glb"
+  ],
+  "meander": [
+   "expedition.glb",
+   "fieldMeter.glb"
+  ],
+  "age": [
+   "district.glb",
+   "fieldMeter.glb"
+  ],
+  "urbanization": [
+   "district.glb",
+   "fieldMeter.glb"
+  ],
+  "rent": [
+   "district.glb",
+   "fieldMeter.glb"
+  ],
+  "chinaSteps": [
+   "expedition.glb",
+   "fieldMeter.glb"
+  ],
+  "farmChoice": [
+   "agriculture.glb",
+   "district.glb",
+   "fieldMeter.glb"
+  ],
+  "sunIncline": [
+   "earth.glb",
+   "orrery.glb"
+  ],
+  "rainBudget": [
+   "instrument.glb"
+  ],
+  "snowLine": [
+   "expedition.glb",
+   "instrument.glb"
+  ],
+  "depRatio": [
+   "district.glb",
+   "fieldMeter.glb"
+  ],
+  "farmProfit": [
+   "agriculture.glb",
+   "district.glb",
+   "fieldMeter.glb"
+  ],
+  "mapTravel": [
+   "cartography.glb"
+  ],
+  "deltaMouth": [
+   "v4_deltaMouth.glb"
+  ],
+  "alluvialFan": [
+   "v4_alluvialFan.glb"
+  ],
+  "seaArch": [
+   "v4_seaArch.glb"
+  ],
+  "crescentDune": [
+   "v4_crescentDune.glb"
+  ],
+  "riftValley": [
+   "v4_riftValley.glb"
+  ],
+  "foldArch": [
+   "v4_foldArch.glb"
+  ],
+  "qanat": [
+   "v4_qanat.glb"
+  ],
+  "riverStair": [
+   "v4_riverStair.glb"
+  ],
+  "stiltHouse": [
+   "v4_stiltHouse.glb"
+  ],
+  "weatherDeck": [
+   "v4_weatherDeck.glb"
+  ],
+  "stoneCase": [
+   "v4_stoneCase.glb"
+  ],
+  "basaltDike": [
+   "v4_basaltDike.glb"
+  ],
+  "portLink": [
+   "v4_portLink.glb"
+  ],
+  "waterTable": [
+   "v4_waterTable.glb"
+  ],
+  "montaneZones": [
+   "v4_montaneZones.glb"
+  ],
+  "loessGully": [
+   "v4_loessGully.glb"
+  ],
+  "raisedBed": [
+   "v4_raisedBed.glb"
+  ],
+  "lunarClock": [
+   "v4_lunarClock.glb"
+  ],
+  "mangroveTide": [
+   "v4_mangroveTide.glb"
+  ],
+  "oceanFloor": [
+   "v4_oceanFloor.glb"
+  ],
+  "solarWeather": [
+   "v4_solarWeather.glb"
+  ],
+  "polarBench": [
+   "v4_polarBench.glb"
+  ],
+  "surveyOrbit": [
+   "v4_surveyOrbit.glb"
+  ],
+  "backRadiation": [
+   "v4_backRadiation.glb"
+  ],
+  "coldPool": [
+   "v4_coldPool.glb"
+  ],
+  "riverSources": [
+   "v4_riverSources.glb"
+  ],
+  "lakeBalance": [
+   "v4_lakeBalance.glb"
+  ],
+  "floodExposure": [
+   "v4_floodExposure.glb"
+  ],
+  "habitatBands": [
+   "v4_habitatBands.glb"
+  ],
+  "yellowRiver": [
+   "v4_yellowRiver.glb"
+  ],
+  "greatRiver": [
+   "v4_greatRiver.glb"
+  ],
+  "landCover": [
+   "v4_landCover.glb"
+  ],
+  "plateauYaks": [
+   "v4_plateauYaks.glb"
+  ],
+  "northFarms": [
+   "v4_northFarms.glb"
+  ],
+  "dryCoast": [
+   "v4_dryCoast.glb"
+  ],
+  "savannaRains": [
+   "v4_savannaRains.glb"
+  ],
+  "gardenGate": [
+   "v4_gardenGate.glb"
+  ],
+  "freightModes": [
+   "v4_freightModes.glb"
+  ],
+  "supplyLinks": [
+   "v4_supplyLinks.glb"
+  ],
+  "shoalMesh": [
+   "v4_shoalMesh.glb"
+  ],
+  "routeCost": [
+   "v4_routeCost.glb"
+  ]
+ }
+}

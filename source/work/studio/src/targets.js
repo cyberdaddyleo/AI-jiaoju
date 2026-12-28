@@ -33,7 +33,7 @@ export function pathFor(hit){
  return items
 }
 export function directPath(items){
- return items.some(({data})=>data.pick||data.drag||data.adjust||data.observe)
+ return items.some(({data})=>!data.fallback&&data.pick||data.drag||data.adjust||data.observe)
 }
 export function pinTarget(o,T){
  const h={object:o,point:o.getWorldPosition(new T.Vector3())}

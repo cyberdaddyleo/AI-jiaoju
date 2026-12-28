@@ -1,0 +1,46 @@
+{
+ "mathParts": {
+  "view": [
+   0.185,
+   0.268,
+   1
+  ],
+  "height": 3.174,
+  "parts": [
+   "plotTrunnion",
+   "slideBody",
+   "slideIndents",
+   "vectorPointer",
+   "traceCursor",
+   "pilotMark",
+   "zeroSeal",
+   "indexCarriage",
+   "turnSelector",
+   "selectorRotor",
+   "readGuide",
+   "indexWell",
+   "guideSlide",
+   "scaleBacking",
+   "tossDisc",
+   "tossStation",
+   "countEdge",
+   "countCollar",
+   "meanRider",
+   "datumPost",
+   "cubeTray",
+   "royalCube",
+   "dieDivots",
+   "triangleRail",
+   "traveler",
+   "measureBar",
+   "axisClamp",
+   "eccentric",
+   "axisRunner",
+   "wheelClutch",
+   "logicBead",
+   "vennShelf",
+   "radialGuide",
+   "screwLever"
+  ]
+ }
+}

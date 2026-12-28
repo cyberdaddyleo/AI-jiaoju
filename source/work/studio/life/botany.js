@@ -2,7 +2,7 @@ import {casework,chart,ink,blue,orange,sea,fmt} from './cabinet.js'
 const {sin,cos,PI,min,max,round,ceil,sqrt}=Math
 export async function sprouts(c,instanceParts){
  const {T,id,m,root,on,apply,next}=c
- const b=await casework(c,'botany'),{piece,pin,change,add,group,vector,series,imageSurface}=b
+ const b=await casework(c,'botany fieldMeter'),{piece,pin,change,add,group,vector,series,imageSurface}=b
  const seed=add(await c.load('seed.glb'))
  const roots=seed.getObjectByName('Radicle'),shoot=seed.getObjectByName('Shoot'),pod=seed.getObjectByName('SeedPod')
  instanceParts(T,roots)
@@ -105,7 +105,7 @@ export async function sprouts(c,instanceParts){
 // The trays count individuals, while the lower strip counts allele copies.
 export async function heredity(c){
  const {T,id,root,on,apply,next}=c
- const b=await casework(c,'botany')
+ const b=await casework(c,'botany fieldMeter')
  const {piece,pin,change,group,ball,series,box,rod,segment,cursor,imageSurface}=b
  if(id==='alleles'){
    const trays=['AA','Aa','aa'].map((key,i)=>{
@@ -158,19 +158,28 @@ export async function heredity(c){
     cursor(face,xy)
     box(3.69,3.69,.263,0x275067,.137,-.119,-.048,stage)
     const squares=['#10b496','#5394da','#5394da','#ffa338'].map(col=>{
-      const tile=box(1,1,.18,col,0,0,.068,stage)
+      const tile=piece('slidingTile',0,0,.157,1,0,stage)
+      tile.material.color.set(col)
       tile.raycast=()=>{}
       return tile
     })
+    const joint=piece('tileKnuckle',0,0,.204,1,0,stage)
+    Object.assign(joint.userData,{pick:face.userData.pick,drag:face.userData.drag,cursor:face.userData.cursor})
+    for(const sign of [-1,1]){
+      const clip=piece('boardClip',.137+sign*1.21,-1.953,.215,1,0,stage)
+      on(clip,()=>next('k',100))
+    }
     const label=pin('配子组合',[.137,2.334,.11],stage,ink)
     const peak=()=>apply({a:50})
     on(label,peak)
-    return {view:[.028,.212,1],fit:1.097,hint:'拖动配子方格调频率，两块蓝色面积相加对应 Aa 的比例',
+    return {view:[.028,.212,1],fit:1.097,hint:'拖动黄钮调节频率，蓝色两格合计为 Aa 比例。点下方卡扣换样本数',
       actions:[{name:'杂合子比例最高',run:peak}],update(p,t,s){
        const f=p.a/100,w=[d*f,d*(1-f)],g=[f,1-f]
        const pct=x=>fmt(x*100,1)+'%'
        change(label,'配子  A '+p.a+'%   ·   a '+(100-p.a)+'%',true)
        const left=-d/2+.137,top=d/2-.119
+       joint.position.x=left+w[0];joint.position.y=top-w[0]
+       joint.scale.setScalar(.751+.241*Math.min(w[0],w[1],1))
        paint(({rect,text,line})=>{
          for(let j=0;j<2;j++){
            const cy=top-(j?w[0]:0)-w[j]/2
@@ -179,7 +188,7 @@ export async function heredity(c){
              const i=j*2+k,center=left+(k?w[0]:0)+w[k]/2,o=squares[i]
              o.visible=w[j]>.008&&w[k]>.008
              o.position.x=center;o.position.y=cy
-             o.scale.x=max(.001,w[k]-.011);o.scale.y=max(.001,w[j]-.011)
+             o.scale.x=max(.012,w[k]-.013);o.scale.y=max(.012,w[j]-.013)
              if(!j&&w[k]>.195)text(k?'a':'A',center,top+.232,.266,ink)
              if(min(w[k],w[j])<.361)continue
              const big=min(w[j],w[k])>.686
@@ -256,7 +265,7 @@ export async function heredity(c){
 
 export async function energy(c){
  const {T,id,root,on,apply,next}=c,pyramid=id==='pyramid'
- const b=await casework(c,'botany'),{piece,group,box,mesh,pin,change,rod,vector,imageSurface,cursor}=b
+ const b=await casework(c,'botany fieldMeter'),{piece,group,box,mesh,pin,change,rod,vector,imageSurface,cursor}=b
  const layers=pyramid?4:6
  const key=pyramid?'level':'a'
  const rate=pyramid?'r':'k'

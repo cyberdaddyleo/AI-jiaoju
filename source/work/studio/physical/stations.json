@@ -1,0 +1,69 @@
+{
+ "formulaCase": {
+  "view": [
+   0.121,
+   0.236,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "unitWater",
+   "unitGas",
+   "unitSugar",
+   "formulaDeck",
+   "formulaConsole",
+   "counterTray",
+   "countTile",
+   "moleCounter",
+   "massIndicator",
+   "compositionDial",
+   "compositionHub",
+   "valueBase",
+   "valueBeam",
+   "valuePan",
+   "valueToken",
+   "formulaBench",
+   "formulaWall",
+   "formulaDrum"
+  ]
+ },
+ "solutionWorks": {
+  "view": [
+   0.121,
+   0.236,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "benchApparatus",
+   "inletBottle",
+   "aromaJar",
+   "weighSpade",
+   "crystalsBlue",
+   "calciumRock",
+   "sampleTrayB",
+   "gasVault",
+   "gasButton",
+   "countStrip",
+   "retortPillar",
+   "acidProbe",
+   "transferCell",
+   "flaskArm",
+   "dropArc",
+   "ionicStand",
+   "energyShift",
+   "glassPiston",
+   "heatKnob",
+   "kineticFrame",
+   "kineticCap",
+   "tapHandle",
+   "kineticWhorl",
+   "barrierGrip",
+   "energyShelf",
+   "fractionBowl",
+   "grainGroup",
+   "transitionBench",
+   "assayBench"
+  ]
+ }
+}

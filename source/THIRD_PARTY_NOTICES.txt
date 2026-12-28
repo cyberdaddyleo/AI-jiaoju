@@ -1,0 +1,104 @@
+第三方素材与组件声明
+
+项目自用及非商业教学许可仅适用于项目作者有权授权的原创内容。下列组件及素材按各自原许可或公有领域条件使用。
+
+Natural Earth
+地球表面贴图取自 Natural Earth I 1∶50m（NE1_50M_SR_W，公有领域）。
+区域图采用 Natural Earth 1:50m 自然地理矢量数据与 NOAA NGDC ETOPO1 地形网格（简化，纵向夸张，仅供教学）。
+Amante, C. and B. W. Eakins (2009). ETOPO1. NOAA NGDC. https://doi.org/10.7289/V5C8276M (2026-12-25)
+Made with Natural Earth. https://www.naturalearthdata.com/
+
+课堂媒体与数据
+全部英语朗读采用 Seed Audio 1.5 合成。语文朗读采用 Seed Audio 1.5 和 Kokoro v1.1 中文语音，后者通过 sherpa-onnx 合成。
+https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
+https://github.com/k2-fsa/sherpa-onnx
+网页分发已生成的录音，不含上述服务密钥、语音模型权重或语音引擎。
+分子演示使用 RDKit 离线计算的示意坐标，网页不包含 RDKit 程序。
+https://www.rdkit.org/
+
+糖类结构参考记录
+ChEBI team, EMBL-EBI. Chemical Entities of Biological Interest. CC BY 4.0
+https://www.ebi.ac.uk/chebi/about
+https://creativecommons.org/licenses/by/4.0/
+麦芽糖（还原端 β 型） https://www.ebi.ac.uk/chebi/CHEBI:18147
+蔗糖 https://www.ebi.ac.uk/chebi/CHEBI:17992
+乳糖（还原端 α 型） https://www.ebi.ac.uk/chebi/CHEBI:36219
+α-D-吡喃葡萄糖 https://www.ebi.ac.uk/chebi/CHEBI:17925
+β-D-呋喃果糖 https://www.ebi.ac.uk/chebi/CHEBI:28645
+以上条目的原子连接和立体化学记录用于生成示意构象。模型经 RDKit 构象计算、Blender 球棍绘制和教学分组，颜色与球半径已调整。ChEBI 记录沿用原许可。
+
+地理场景
+地理选科图中的地形也取样自 ETOPO1。地表高差经过视觉夸张，非测绘数据。
+
+Three.js r180
+https://threejs.org/
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Lucide / Feather
+https://lucide.dev/
+https://feathericons.com/
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+———
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

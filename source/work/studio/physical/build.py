@@ -59,8 +59,11 @@ def pack(par):
  C.view_layer.objects.active=parts[0];bpy.ops.object.convert(target='MESH');bpy.ops.object.join()
  C.object.name=par.name+'Surface'
 def save(name):
+ sys.path.insert(0,os.path.join(out,'..','edition'))
+ from occlude import bake_assembly
+ bake_assembly(C.scene.objects,contrast=.59,samples=55)
  bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out,name+'.blend'),compress=True)
- bpy.ops.export_scene.gltf(filepath=os.path.join(out,name+'.glb'),export_format='GLB',export_yup=True,export_texcoords=False,export_cameras=False,export_animations=False)
+ bpy.ops.export_scene.gltf(filepath=os.path.join(out,name+'.glb'),export_format='GLB',export_vertex_color='ACTIVE',export_yup=True,export_texcoords=False,export_cameras=False,export_animations=False)
 def lever():
  clear();palette()
  # Precision demonstration balance. All dimensions in slider units are
@@ -127,6 +130,18 @@ def lever():
  for j in range(10):
   a=2*pi*j/10
   cyl(stand,(.123*cos(a),.123*sin(a),.33),.011,.012,rubber,.002,'z',10)
+ # Twin adjustment pads, etched calibration witness marks and a bearing cap.
+ for i in [-1,1]:
+  for j in range(3):
+   box(stand,(i*(.794+.094*j),-2.57,.625),(.053,.024,.142),anod,.009)
+  cyl(stand,(i*.342,-1.404,.21),.031,.027,silver,.005,'z',18)
+  box(stand,(i*.342,-1.404,.226),(.033,.007,.007),rubber,.002)
+  box(stand,(i*.304,-2.148,.058),(.035,.188,.014),warm,.004)
+  for j in range(4):
+   box(stand,(i*(.212+.012*j),-.904-.097*j,.044),(.071,.022,.016),anod,.004)
+ tor(stand,(0,0,.349),.088,.007,cream,44)
+ cyl(stand,(0,0,.392),.048,.02,dark,.005,'z',36)
+ box(stand,(0,0,.402),(.072,.012,.009),rubber,.003)
  pack(stand)
  bar=obj("Beam")
  # This pointer rotates with Beam, independently from the fixed dial above.
@@ -191,6 +206,9 @@ def lever():
    for y in [-.119,.119]:
     cyl(weight,(.284*cos(a),y,.284*sin(a)),.006,.042,c,0,n=6)
   box(weight,(0,.003,.267),(.352,.174,.068),m,.026)
+  # Pencil-thin top and bottom inlay; retain a flat, undistorted text face.
+  tor(weight,(0,.086,0),.285,.006,bright,64,'y')
+  tor(weight,(0,-.086,0),.285,.005,steel,64,'y')
   text(weight,(0,.003,.304),'1 N',.174,ivory)
   pack(weight)
   for j in range(1,n):

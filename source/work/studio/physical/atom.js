@@ -124,8 +124,10 @@ export async function atom(env,mark,guide){
   }
   const charge=(q.gain||0)===0?'':(['²⁺','⁺','','⁻','²⁻'][q.gain+2])
   const y=separated?max(1.413,((Math.ceil(max(z,n)/5)-1)*.53+.79)*nuc.scale.x):nuclear?2.413:2.612
+  tag.userData.aim=protons;tag.userData.side=-1
+  tag2.userData.aim=separated||nuclear?neutrons:shells[highlight<0?maxLayer:highlight].dots;tag2.userData.side=1
   guide(tag,0,y,0,separated?'质子 × '+z:nuclear?superDigits(count)+s+'   ·   质子 '+z:s+charge+'   ·   '+z+' 个质子',show)
-  guide(tag2,0,-y,0,separated||nuclear?'中子 × '+n:highlight>-1?'第 '+(highlight+1)+' 层   ·   '+levels[highlight]+' 个电子':'电子排布   '+levels.join(' · '),show)
+  guide(tag2,0,-y,0,separated||nuclear?'中子 × '+n:highlight>-1?'第 '+(highlight+1)+' 层   ·   '+levels[highlight]+' 个电子':'电子排布   '+levels.join(' · '),show&&(!(nuclear||separated)||n>0))
  }
  const actions=[{name:'拆开原子核',run(el){
    separated=!separated;highlight=-1;prev='';paint(...last)

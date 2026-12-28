@@ -1,3 +1,4 @@
+import {fitCaption} from './caption.js'
 import {glyph} from './voice.js'
 const plain=s=>s.replace(/\|/g,'')
 const counter=n=>String(n).padStart(2,'0')
@@ -51,6 +52,7 @@ export function readingPlayer(main,pict){
  const tools='<div class="inkCommands">'+button('prev',tasks?'上一题':'上一句','prev',true)+(tasks?button('solve','开始作答','book'):button('play','连读','play'))+button('next',tasks?'下一题':'下一句','next',true)+'</div>'
  world.insertAdjacentHTML('beforeend','<section class="inkBar" aria-label="场景进度"><div class="inkIndicator"><b></b><small></small></div><button type="button" class="inkQuote" data-read="quote"><span></span><small></small></button>'+tools+'</section>')
  const note=el('.inkNote'),status=el('.inkIndicator'),quote=el('.inkQuote'),list=el('.inkScroll')
+ const adjust=fitCaption(quote)
  const cueRows=[...main.querySelectorAll('.inkText button')]
  let index=-1,signature='',active=true,generation=0,seq=false,speed=1,playing=false,timer,usingSynth=false,hiddenPins=false
  const audio=new Audio();audio.preload='metadata';audio.setAttribute('playsinline','')
@@ -121,6 +123,7 @@ export function readingPlayer(main,pict){
   if(!custom){find('icons').setAttribute('aria-pressed',!hiddenPins);main.classList.toggle('noInkPins',hiddenPins)}
   status.querySelector('b').textContent=counter(i+1);status.querySelector('small').textContent='/ '+counter(n)
   const txt=quote.querySelector('span'),tip=quote.querySelector('small')
+  adjust.queue()
   if(tasks){
    const d=tasks[i];taskBody(d);txt.textContent=d.label;tip.textContent=d.prompt
    find('solve').querySelector('span').textContent=p.checked?'下一题':p.entry?'核对':'作答'
@@ -195,7 +198,7 @@ export function readingPlayer(main,pict){
  const nav=e=>{if(e.target.closest('[data-ui^=tool],[data-ui=subjects],[data-ui=more],[data-act=drawer],[data-act=aiCreate],[data-act=present],[data-act=new]'))stop()}
  main.addEventListener('click',click);document.addEventListener('visibilitychange',leave);document.addEventListener('click',nav,true)
  main.reader={cue,stop,update:paint,dispose(){
-  active=false;stop();main.removeEventListener('click',click);document.removeEventListener('visibilitychange',leave);document.removeEventListener('click',nav,true)
+  active=false;adjust.dispose();stop();main.removeEventListener('click',click);document.removeEventListener('visibilitychange',leave);document.removeEventListener('click',nav,true)
   aside.querySelector('.inkStudy')?.remove();el('.inkBar')?.remove();main.classList.remove('hasReading','hasPuzzles');delete main.reader
  }}
  paint()

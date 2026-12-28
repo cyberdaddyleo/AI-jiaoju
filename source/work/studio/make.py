@@ -1,4 +1,5 @@
 from meshpack import embed
+from edition.collection import collect,assets as sculpted
 from pathlib import Path as P
 from human.course import spoken,scenes,texts,reading_room
 import json,base64,gzip,os,re,subprocess,shutil,sys
@@ -10,14 +11,15 @@ keys={'zh':('语文','Chinese','human'),'math':('数学','Math','human'),'en':('
 # Only inject the meshes needed by the open subject, including in standalone
 # files. The offline campus keeps one packed copy of every shared mesh.
 meshes={
- 'zh':'rivermark veranda inkstone journeys '+' '.join(texts()),
+ 'zh':' '.join(texts()),
  'en':' '.join(entry['id'] for entry,*_ in scenes() if P('human/'+entry['id']+'.glb').exists()),
- 'math':' '.join(json.loads(P('human/fixtures.json').read_text())),
- 'phy':'balance earth hardware wetlab atomworks kinetics acoustic photon thermal electric metrology traffic',
- 'chem':'hardware wetlab atomworks electric thermal analyst industry metrology',
- 'bio':'plant animal airway bloom heart meadow nerve pore renal scope seed tract habitat botany vision pathway thorax histology orchard wetlands bugs wildlife pondlife organelle herbs tissues sensory organs reserve',
- 'geo':'earth instrument weatherkit volcanic expedition orrery cartography agriculture district survey husbandry harbour township',
+ 'math':'mathParts '+' '.join(json.loads(P('human/fixtures.json').read_text())),
+ 'phy':'balance earth motionCabinet plotWindow benchDynamics fluidLab waveBench hardware wetlab atomworks kinetics acoustic photon thermal electric',
+ 'chem':'formulaCase solutionWorks plotWindow hardware wetlab atomworks',
+ 'bio':'fieldMeter peaTray v4_cytology plant animal airway bloom heart meadow nerve pore renal scope seed tract habitat botany vision pathway thorax histology orchard',
+ 'geo':'fieldMeter earth instrument weatherkit volcanic expedition orrery cartography agriculture district',
 }
+for course in keys:meshes[course]+=' '+sculpted(course)
 def read(s):return P(s).read_text()
 def enc(d):return base64.b64encode(d).decode()
 def pack(s):
@@ -28,7 +30,7 @@ def with_notice(src):
  pos=src.lower().index('<!doctype html>')+15
  return src[:pos]+'\n'+read('NOTICE.html')+src[pos:]
 def enhance(k):
- h=read('../practice/build/'+k+'.html').replace(' · 机器人版</title>', ' · 3D 课堂</title>')
+ h=read('../practice/build/'+k+'.html.in').replace(' · 机器人版</title>', ' · 3D 课堂</title>')
  def sub(a,b):
   nonlocal h
   assert h.count(a)==1,(k,a,h.count(a));h=h.replace(a,b)
@@ -37,10 +39,12 @@ def enhance(k):
  sub('button:not(:disabled):active{transform:translateY(1px)}',
      'button:not(:disabled):active{translate:0 1px}.vWorld button:active,.platePopup button:active,.atlasSide button:active{translate:none}')
  h=h.replace('<html lang=',f'<html data-course="{k}" lang=')
- h=h.replace('</head>','<style id="studioCSS">'+read('src/studio.css')+'\n'+read('src/atlas.css')+'\n'+read('src/classroom.css')+'\n'+read('src/folio.css')+'</style></head>',1)
+ h=h.replace('</head>','<style id="studioCSS">'+read('src/studio.css')+'\n'+read('src/atlas.css')+'\n'+read('src/classroom.css')+'\n'+read('src/folio.css')+'\n'+read('edition/stage.css')+'</style></head>',1)
  sub('<div class="deckrow">','<div class="deckrow" data-preview="${esc(d.scenes[0].id)}">')
  sub("$('.catalog .modalBody').scrollTop=0","window.StudyRoom?.illustrateTiles();$('.catalog .modalBody').scrollTop=0")
  sub('function sections(){',read('src/rail.js')+'function sections(){')
+ sub('if(row&&list.clientHeight&&(row.offsetTop<list.scrollTop||row.offsetTop+row.offsetHeight>list.scrollTop+list.clientHeight))list.scrollTop=row.offsetTop-35;', 'requestAnimationFrame(()=>revealSelected(list));')
+ sub('if(row&&li.clientHeight&&row.offsetTop>li.clientHeight-52)li.scrollTop=row.offsetTop-40','requestAnimationFrame(()=>revealSelected(li))')
  sub('function menu(){',"function menu(){if(shelfAll&&!filter.trim())return album();")
  sub('<div class="domain">${domains.map', """<div class="domain"><button type="button" class="btn atlasAll ${shelfAll&&!filter?'selected':''}"><span>全部分类</span></button>${domains.map""")
  sub("g===section&&!filter?'selected'", "g===section&&!shelfAll&&!filter?'selected'")
@@ -117,24 +121,55 @@ def enhance(k):
  for f,args,after in [('drawAll','','mount()'),('action','act,val','afterAction(act,val)'),('learn','','learnTitle()'),('draw','','redraw()')]:
   sub('function '+f+'('+args+'){','function '+f+'('+args+'){const result=old_'+f+'('+args+');window.StudyRoom?.'+after+';return result}\nfunction old_'+f+'('+args+'){')
  sub("if(view!=='mine')drawAll();window.scrollTo(0,0);","if(view!=='mine')drawAll();else window.StudyRoom?.leave();window.scrollTo(0,0);")
- sub('if(embed&&(script.id===',"""if(embed&&script.hasAttribute('data-studio'))continue;if(embed&&(script.id===""")
+ # Export the same 3D class player to single-page packs and small decks.
+ compact=read('edition/transfer.js').replace('__ASSET_MAP__',dump(json.loads(read('edition/library-map.json'))[k]))
+ begin=h.index('function standalone(data,embed=false){')
+ end=h.index('async function asPack(d){',begin)
+ h=h[:begin]+compact+h[end:]
+ sub("['html','Play','离线演示网页','双击打开即放映，适合拷到教室电脑。']", """['lite','Play','轻量演示网页','只带本课的教具和配套资源。打开即可离线互动。'],
+  ['html','BookOpen','离线演示网页','带上整个学科的教具库，结束放映后可以继续编辑。']""")
+ sub("if(kind==='html')download(standalone(d)", """if(kind==='lite')download(standalone(d,false,true),d.title+'·轻量演示.html','text/html;charset=utf-8');
+  if(kind==='html')download(standalone(d)""")
+ sub("async function asPack(d){","async function asPack(d){const slideData=new Map();")
+ sub("const src=standalone(scene,true);","const src=standalone(scene,true,false,slideData);")
+ sub("在 v6 的「备课 → 互动课件 → 导入」中选择此文件。","用于工作台 v6 的「互动课件」。多页课件建议选轻量演示网页。")
+ sub("if(kind==='workbench')download(JSON.stringify(await asPack(d)),d.title+'.课件包.json','application/json');","""if(kind==='workbench'){
+   const packet=JSON.stringify(await asPack(d))
+   download(packet,d.title+'.课件包.json','application/json')
+   if(packet.length>4800000){
+    if(dialog.open)editor()
+    toast('课件包较大，工作台可能存不下。请保留原文件，或改用轻量演示网页。')
+    return
+   }
+  }""")
+ sub("if(launch){\n try{const saved=", "if(launch){\n if(!launch.projection)try{const saved=")
+ sub("function leave(){","function leave(){if(launch?.projection){if(launch.projection==='deck'){playStates=[];num=0;setScene(lesson.scenes[0]);render()}return}")
+ sub("btn('leave','LogOut',launch?'结束演示':'退出演示','exit')","btn('leave',launch?.projection?'RotateCcw':'LogOut',launch?.projection?'重新演示':launch?'结束演示':'退出演示','exit')")
+ sub("if(e.key==='Escape'&&!document.fullscreenElement)leave();","if(e.key==='Escape'&&!document.fullscreenElement&&!launch?.projection)leave();")
+ sub("draft=clone(launch);draft.uid=uid();","if(launch.projection==='workbench')window.__PHYSICS_SCENE__=launch.scenes[0];draft=clone(launch);draft.uid=uid();")
  sub('</body></html>','</body></html>') if h.count('</body></html>')==1 else None
  if k in ('zh','en'):
   sub('const searchText=o=>[o.name,', """const searchText=o=>[o.name,o.author,o.dialog?.en,o.readingSet?.by,o.readingSet?.title,
     (o.artRows||[]).flat().join(' ').replace(/[|~]/g,''),""")
  if k=='en':h=spoken(h)
  if k=='zh':h=reading_room(h)
+ h=collect(k,h)
  last=h.rindex('</body></html>')
  plate=''
  if k in ['bio','geo']:
   png='plantPlate' if k=='bio' else 'terrainPlate'
   plate='<script data-studio type="text/plain" id="plateImage">'+enc(P('art/'+png+'.png').read_bytes())+'</script>'
- if k=='geo':plate+='<script data-studio type="application/json" id="terrainData">'+read('life/reliefs.json')+'</script>'
+
+  plate+='<script data-studio type="text/plain" id="plateSmall">'+enc(P('art/'+png+'.webp').read_bytes())+'</script>'
+  if k=='bio':
+   scaled={n:embed(P('life')/n,portable=True) for n in ['animal.glb','plant.glb']}
+   plate+='<script data-studio type="application/json" id="shareCell">'+dump(scaled)+'</script>'
+
  if k in ('zh','en'):
   plate+='<script data-studio type="application/json" id="scenePrints">'+read('art/sceneprints/'+k+'.json')+'</script>'
  mini=P('art/mini/'+k+'.json')
  if mini.is_file():
-  thumbs=json.loads(read(mini));drills=P('art/examples/'+k+'.json')
+  thumbs=json.loads(read(mini));drills=P('edition/mini-'+k+'.json')
   if drills.is_file():thumbs.update(json.loads(read(drills)))
   plate+='<script data-studio type="application/json" id="thumbAtlas">'+dump(thumbs)+'</script>'
  h=h[:last]+plate+'<script data-studio type="application/json" id="library3">__SCHOOL_MODELS__</script><script data-studio id="stage3">__SCHOOL_SCRIPT__</script>'+h[last:]
@@ -142,25 +177,46 @@ def enhance(k):
 def compile():
  d={'subjects':{},'models':{},'bundles':{}}
  for g in ('human','life','physical','shared'):
+  if os.environ.get('IV_ONLY') and g!='shared' and not any(keys[k][2]==g for k in os.environ['IV_ONLY'].split(',')):continue
   folder='models' if g=='shared' else g
-  # Keep legacy unused GLBs in the editable source, out of the offline payload.
-  allow={n+'.glb' for k in keys if keys[k][2]==g for n in meshes[k].split()}
-  d['models'][g]={p.name:embed(p) for p in sorted(P(folder).glob('*.glb')) if g=='shared' or p.name in allow}
+  # Only pack assets selected for this subject.
+  allow={n+'.glb' for k in keys if (keys[k][2]==g or g=='life' and k=='phy') for n in meshes[k].split()}
+  d['models'][g]={p.name:embed(p) for p in sorted(P(folder).glob('*.glb')) if p.name in allow}
+  if g=='physical' and 'life' not in d['models']:d['models']['life']={'earth.glb':embed(P('life/earth.glb'))}
   if g=='shared':continue
   P('src/active.js').write_text(read('src/engine.js').replace('__GROUP__',g))
   P('src/include.js').write_text(read('src/studio.js').replace('./engine.js','./active.js'))
-  subprocess.run([os.environ.get('ESBUILD','./node_modules/.bin/esbuild'),'src/include.js','--bundle','--format=iife','--log-level=error','--legal-comments=inline','--target=es2020','--minify','--outfile=qa/'+g+'.js'],check=True)
+  subprocess.run([os.environ.get('ESBUILD','./node_modules/.bin/esbuild'),'src/include.js','--bundle','--format=iife','--log-level=error','--legal-comments=inline','--target=es2020','--minify','--metafile=qa/'+g+'.inputs.json','--outfile=qa/'+g+'.js'],check=True)
   js=read('qa/'+g+'.js')
   assert '</script' not in js.lower()
   d['bundles'][g]=pack(js)
  for k,(n,en,g) in keys.items():
+  if os.environ.get('IV_ONLY') and k not in os.environ['IV_ONLY'].split(','):continue
   src=enhance(k)
   # Earth is also used in orbital mechanics. Store it once in the campus,
   # and embed just that globe in the standalone physics lesson.
-  assets={n+'.glb':d['models']['life' if n=='earth' else g][n+'.glb'] for n in meshes[k].split()}
+  assets={n+'.glb':d['models']['life' if n=='earth' and 'life' in d['models'] else g][n+'.glb'] for n in meshes[k].split()}
   d['subjects'][k]=dict(html=pack(src),cover='data:image/webp;base64,'+enc(P('art/covers/'+k+'.webp').read_bytes()),logo='data:image/png;base64,'+enc(P('../ai/logos/'+k+'.png').read_bytes()),name=n,en=en,group=g,meshes=list(assets))
   if '--single' in sys.argv:
    P('qa/'+k+'.html').write_text(with_notice(src).replace('__SCHOOL_MODELS__',dump({**assets,**d['models']['shared']})).replace('__SCHOOL_SCRIPT__',read('qa/'+g+'.js')))
+ if os.environ.get('IV_ONLY'):return
+ # Leave block contents as individual ASCII text nodes. Concatenating the
+ # payload and the Chinese index into a single JSON value doubled peak memory
+ # on some browsers. Only the selected lesson calls campus.readAsset.
+ blocks=[]
+ def block(name,s):
+  assert re.fullmatch(r'[a-zA-Z0-9_.-]+',name)
+  assert '<' not in s and len(s)>12
+  blocks.append('<script type="application/octet-stream" id="'+name+'">'+s+'</script>\n')
+  return name
+ for g,collection in d['models'].items():
+  for filename,s in collection.items():collection[filename]=block('geom-'+g+'-'+filename,s)
+ for k,subject in d['subjects'].items():subject['html']=block('page-'+k,subject['html'])
+ for g,s in d['bundles'].items():d['bundles'][g]=block('code-'+g,s)
  h=read('src/main.html').replace('</style></head>',read('src/entrance.css')+'</style></head>',1).replace('__PAYLOAD__',dump(d))
- P('test.html').write_text(with_notice(h));print('bundle',len(h.encode()),[(k,len(v)) for k,v in d['models'].items()])
+ assert h.count('<!--OFFLINE_BLOCKS-->')==1
+ prefix,tail=with_notice(h).split('<!--OFFLINE_BLOCKS-->')
+ with P('test.html').open('w',encoding='utf-8')as f:
+  f.write(prefix); f.writelines(blocks);f.write(tail)
+ print('bundle',P('test.html').stat().st_size,[(k,len(v)) for k,v in d['models'].items()])
 if __name__=='__main__':compile()

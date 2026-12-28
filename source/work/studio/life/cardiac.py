@@ -55,12 +55,12 @@ def heart():
         v=1-.041*exp(-(cos(angle)/.094)**2)+.006*cos(8*an+2.2*t)*sin(3*t)
         return V((x+(w*v+lift)*cos(an),y+.049*w*cos(an+.3),(d*v+lift)*sin(an)+z))
     for i in range(2):
-        n=42;m=len(rings)-1
+        n=54;m=len(rings)-1
         v=[cardiac(j/m,pi/2-i*pi+pi*x/n) for j in range(m+1) for x in range(n+1)]
         d=mesh('Ventricle',v,quadrows(n+1,m,True),('546cbb' if i==0 else 'dc4d57',.42,.012))
         obj('Ventricle',d,parent=parts[i])
         s=i*2-1
-        ball('Atrium',(.573*s,.385,-.04),(.504,.496,.49),'7088ca' if i==0 else 'eb7478',(.12,.04,s*.22),par=parts[i],n=38,m=25,e=.908)
+        ball('Atrium',(.573*s,.385,-.04),(.504,.496,.49),'7088ca' if i==0 else 'eb7478',(.12,.04,s*.22),par=parts[i],n=48,m=29,e=.94)
         # Atrial appendages around the outflow tracts
         ball('AtriumAppendage',(.695*s,.47,.216),(.294,.241,.265),'728ad2' if i==0 else 'ef7774',(.15,.19,s*.21),par=parts[i],n=24,m=16)
     # Conduits carry the colour of the blood, not the direction of travel.
@@ -83,7 +83,7 @@ def heart():
     # the front and the back. Keep them outside the circulation hit targets.
     def surface(points,r,col,taper=.3,elev=.009):
         path=[cardiac(t,a,elev) for t,a in points]
-        tube('SeptumDetail',path,r,col,n=9,steps=3,par=base,taper=taper)
+        tube('Coronary',path,r,col,n=9,steps=3,par=base,taper=taper)
     for face in [1,-1]:
         def curve(t,dir=1):
             return face*pi*.50+dir*.036+.031*sin(7*t+.3)*face
@@ -106,6 +106,13 @@ def heart():
                 seq=[(t0-i*(.021+j*.0025),curve(t0-i*.031)+s*(i*.078+.034*sin(i+j))) for i in range(7)]
                 surface(seq,.017 if j<2 else .013,'c73245' if s==1 else '2b57a6',.27,.013)
                 surface([(t-.021*(k-1),a-.027*s*k) for k,(t,a) in enumerate(seq[2:])],.0088,'cd4157' if s==1 else '3c67b9',.21)
+        for k in range(7):
+            # Thin distal branches skirt the thicker coronary surface vessels.
+            a0=face*pi*.5+(-1)**k*(.334+.188*(k%4))
+            for j in range(2):
+                t=.679-.079*k
+                path=[(t-.031*h,a0+.15*sin(k*2+h*.45)+.024*j*h+.035*sin(h*3.29+k)) for h in range(6)]
+                surface(path,.011 if j==0 else .0085,'ea8690' if k%3 else '5178a9',.21,.015)
     save()
 
 if __name__=='__main__':

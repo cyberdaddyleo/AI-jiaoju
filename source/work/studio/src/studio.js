@@ -7,6 +7,7 @@ const k=document.documentElement.dataset.course,subject=AI_SUB
 const campus=(()=>{try{return window.parent.campus}catch{}})()
 const $s=s=>document.querySelector(s)
 let live=null,floating=false,atelier=null
+const commercialLink='<a class="commercialLink" href="https://ziyueco.com/lab/" target="_blank" rel="noopener noreferrer" title="在新标签页打开商用版">商用版<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M6 18 18 6M7 6h11v11"/></svg></a>'
 const wide=matchMedia('(min-width:960px)')
 wide.addEventListener('change',()=>{document.body.classList.remove('drawer');live?.classList.toggle('uFold',!wide.matches)})
 const pict=(v,n=20)=>ico(v,n)
@@ -38,7 +39,7 @@ function navigation(){
   const switcher=rail.querySelector('#switcher')
   if(switcher)new MutationObserver(classify).observe(switcher,{childList:true})
   rail.setAttribute('aria-label','学科教具库')
-  rail.insertAdjacentHTML('afterbegin',`<div class="libraryName">${pict('vStack')}<strong>教具库</strong>${ui('library','X','','关闭教具库')}</div>`)
+  rail.insertAdjacentHTML('afterbegin',`<div class="libraryName">${pict('vStack')}<strong>教具库</strong>${commercialLink}${ui('library','X','','关闭教具库')}</div>`)
  }
  shelf(rail)
  if(view==='mine')illustrateTiles()
@@ -46,7 +47,7 @@ function navigation(){
  header.dataset.modern=1
  const brand=header.querySelector('.brand')
  const img=brand?.querySelector('img')?.getAttribute('src')||BRAND_LOGO
- header.innerHTML=`<button type="button" class="uBrand" data-ui="${campus?'hall':'library'}" title="${campus?'返回学科大厅':'教具库'}"><img alt="" src="${img}"><strong>赛博老爸<i>AI</i>教具</strong></button><div class="uSelect">${campus?ui('subjects','',subject,'切换学科')+pict('ChevronDown',16):subject}<div class="uSwitch" hidden></div></div><div class="grow"></div>${ui('library','vStack','教具库')}${btn('mine','vFolder','我的课件',view==='mine'?'plain current':'plain','我的课件')}${btn('aiCreate','Sparkles','AI 创作','plain aiEntry','AI 创作教具')}${btn('present','Play','课堂演示','primary topPlay','课堂演示')}`
+ header.innerHTML=`<button type="button" class="uBrand" data-ui="${campus?'hall':'library'}" title="${campus?'返回学科大厅':'教具库'}"><img alt="" src="${img}"><strong>赛博老爸<i>AI</i>教具</strong></button><div class="uSelect">${campus?ui('subjects','',subject,'切换学科')+pict('ChevronDown',16):subject}<div class="uSwitch" hidden></div></div><div class="grow"></div>${commercialLink}${ui('library','vStack','教具库')}${btn('mine','vFolder','我的课件',view==='mine'?'plain current':'plain','我的课件')}${btn('aiCreate','Sparkles','AI 创作','plain aiEntry','AI 创作教具')}${btn('present','Play','课堂演示','primary topPlay','课堂演示')}`
  refreshDefault()
 }
 function closeMenus(){
@@ -124,6 +125,11 @@ function presentLesson(){
 }
 function titleBox(name,description=''){
  const b=live?.querySelector('.vInfo')
+ const sidebar=m?.tour&&live?.querySelector('.ivTourSide')
+ if(sidebar?.showPart?.(name,description)){
+   if(b)b.hidden=true
+   return
+ }
  if(!b)return
  b.hidden=!name
  if(name)b.innerHTML=`<div><b>${esc(name)}</b>${ui('note','','×','关闭说明')}</div>${esc(description)}`
@@ -143,14 +149,14 @@ function mount(){
  const other=view==='lab'&&!editing
  const hasControls=main.querySelector('.controls')
  let more=other?(favButton().replace('</button>','<span>收藏教具</span></button>')+btn('add','Plus','加入课件')+btn('sheet','NotebookPen','探究单')+btn('new','vFolder','新建课件')):''
- if(more&&['bio','geo'].includes(k))more+=ui('plate','vBook',k==='geo'?'地形雨图解':'叶肉细胞图解')
+ if(more&&['cellMap','waterCell','leafCarbon','lightBalance','rainSlope','snowLine','waterBalance','rainBudget','profile','contour'].includes(m.id))more+=ui('plate','vBook',k==='geo'?'地形雨图解':'叶肉细胞图解')
  main.querySelector('.top')?.remove()
  main.insertAdjacentHTML('afterbegin',`<div class="uHead"><div class="uText"><h1 title="${esc(title)}">${esc(title)}</h1><small>${esc(subTitle())}</small></div>${more?ui('more','vDots','','收藏、加入课件及探究单','uTrip')+'<div class="uMore" hidden>'+more+'</div>':''}</div>
  <div class="vWorld"><div class="vFrame"></div><div class="vInfo" hidden></div><div class="vActionWrap"><div class="vActions"></div><div class="vHint"></div></div>
  <div class="vTools">${['cellMap','waterCell'].includes(m.id)?ui('partView','aMicro','','单独观察','partZoom'):''}${orbit?ui('spin','vOrbit','','自动旋转')+'<i></i>':''}${ui('in','vPlus','','放大')+ui('out','vMinus','','缩小')}<i></i>${ui('restore','vReset','',orbit?'视角复位':'恢复大小')}<i></i>${ui('focus','vExpand','','专注展示')}</div></div>`)
  const ctl=main.querySelector('.controls')
  if(ctl){
-  ctl.querySelector('.controlName').innerHTML=`${ui('fold','aSlider',m.unit?'专练设置':'调节参数')}${pict('ChevronUp',18)}`
+  ctl.querySelector('.controlName').innerHTML=`${ui('fold','aSlider',m.tour?'观察步骤':m.unit?'专练设置':'调节参数')}${pict('ChevronUp',18)}`
   ctl.querySelector('.controlName').setAttribute('title','折叠或展开参数')
   ctl.insertAdjacentHTML('beforeend',`<div class="uReset">${ui('reset','vReset','恢复初始设置')}</div>`)
   main.insertAdjacentHTML('beforeend',ui('fold','SlidersHorizontal','参数','调节参数','uKnob'))
@@ -228,7 +234,7 @@ function handle(e){
  if(act==='data'){const on=!live.classList.contains('readingOpen');hideTools();live.classList.toggle('readingOpen',on);return}
  if(act.startsWith('tool')){showTools(+act.slice(-1));return}
  if(act==='collapse'){hideTools();return}
- active3()?.command(act)
+ active3()?.command(act);if(m.gallery)atelier?.update(active3())
 }
 function keys(e){
  if(e.key!=='Escape'||$s('dialog[open]'))return
@@ -254,4 +260,10 @@ document.addEventListener('keydown',keys,true)
 document.addEventListener('click',e=>{if(e.target.closest('.uMore .btn'))closeMenus();if(e.target.closest('[data-reason]'))active3()?.update()})
 window.schoolSuspend=suspend;window.schoolResume=resume
 window.StudyRoom={illustrateTiles,mount,navigation,learnTitle,afterAction,redraw:()=>{if(live?.isConnected&&live.querySelector('.vWorld')){active3()?.update();atelier?.update(active3())}},leave:()=>{atelier?.dispose();atelier=null;clear3();live=null;navigation()},active:active3}
-if(!host){mount();resume()}
+if(!host){
+ mount();resume()
+ addEventListener('hashchange',()=>{
+  const id=location.hash.slice(1)
+  if(view==='lab'&&!editing&&!document.querySelector('dialog[open]')&&order.includes(id)&&id!==m.id)go(id)
+ })
+}

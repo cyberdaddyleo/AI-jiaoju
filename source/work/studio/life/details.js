@@ -13,17 +13,17 @@ function regions(c,model,entries){
    c.identify([groups[i],extra],title,body,select,adjust)
  }
 }
-export function flower(c,a,shell,nuts,[stigma,ovary,fruit,seeds]){
+export function flower(c,a,shell,nuts,[stigma,ovary,fruit,seeds,anther,petals]){
  const stage=['选择发育阶段','stage'],number=['调节胚珠数量','ov']
  regions(c,a,[
   [/^Stigma/,'柱头','雌蕊顶端接受花粉的部位。适宜的花粉落在柱头上，可以萌发出花粉管。',stigma,null,stage],
   [/^Style/,'花柱','连接柱头和子房。花粉管沿花柱向子房伸长。'],
   [/^Ovary/,'子房','雌蕊基部的膨大部分，内部着生胚珠。正常受精后，子房发育成果实，子房壁发育成果皮。',ovary,null,stage],
   [/^Ovule/,'胚珠','位于子房内，正常受精后可发育成种子。珠被发育成种皮。',null,null,number],
-  [/^Anther/,'花药','是雄蕊的一部分，里面产生花粉。花药成熟后可开裂，释放花粉。'],
+  [/^Anther/,'花药','是雄蕊的一部分，里面产生花粉。花药成熟后可开裂，释放花粉。',anther],
   [/^Filament/,'花丝','支撑花药，与花药一起组成雄蕊。'],
   [/^Grain/,'花粉','花粉从花药传到柱头的过程称为传粉。'],
-  [/^Corolla|^Vein/,'花瓣','一朵花的全部花瓣组成花冠。鲜艳的花瓣有助于吸引传粉动物。',null,null,stage],
+  [/^Corolla|^Vein/,'花瓣','一朵花的全部花瓣组成花冠。鲜艳的花瓣有助于吸引传粉动物。',petals,null,stage],
   [/^Sepal/,'萼片','全部萼片组成花萼，花未开放时能保护内部结构。'],
   [/^Bract/,'苞片','着生在花附近的叶状结构。注意与萼片的位置作比较。'],
   [/^FlowerStem/,'花柄','支撑着花，并在花和植株之间运输物质。']
@@ -64,6 +64,7 @@ export function airways(c,model,ribs,tags=[],graph=false){
   [/^Bronchioles|^Branch/,'细支气管','支气管在肺内逐级分支，形成细小的通气管道。'],
   [/^Bronchus/,'支气管','气管下端分成左右两支，分别进入两肺。'],
   [/^Cartilage|^Throat|^Opening/,'气管','连接喉和支气管的通道，软骨有助于维持管腔通畅。',tags[0],null,speed],
+  [/^LungVessel/,'肺内血管','血液经肺动脉流向肺泡周围的毛细血管，完成气体交换后汇入肺静脉。'],
   [/^PulmonaryLobe|^Fissure/,'肺','呼吸系统的主要器官。肺内有大量肺泡，气体在肺泡与毛细血管之间进行交换。',tags[1],null,volume]
  ])
  c.identify(ribs,'肋骨与胸廓','肋骨参与构成胸廓。吸气时肋骨上提，胸廓扩大，肺随之扩张。',null,volume)

@@ -1,0 +1,125 @@
+{
+ "plotWindow": {
+  "view": [
+   0.121,
+   0.236,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "observationPanel",
+   "monitorLeg"
+  ]
+ },
+ "motionCabinet": {
+  "view": [
+   0.121,
+   0.236,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "forceDeck",
+   "foamPad",
+   "forcePlate",
+   "forceMass",
+   "forceCap",
+   "swingFrame",
+   "swingBob",
+   "watchClock",
+   "watchNeedle",
+   "raceTrack",
+   "paceConsole",
+   "clockTower",
+   "blueCoupe",
+   "orangeCoupe",
+   "alloyWheel",
+   "signalVan",
+   "motionWheel",
+   "travelArm",
+   "rotatingMass",
+   "forceShoe",
+   "bufferGuide",
+   "bufferPiston",
+   "loadBall"
+  ]
+ },
+ "benchDynamics": {
+  "view": [
+   0.121,
+   0.236,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "springFrame",
+   "springBuckle",
+   "springPull",
+   "flightLauncher",
+   "gimbalTarget",
+   "slideCollet",
+   "rampPivot",
+   "rampScale",
+   "rampPointer",
+   "frictionSled",
+   "sledLoad",
+   "energyTubes",
+   "energyCap",
+   "trajectoryTrack",
+   "launchFlag",
+   "forceKnuckle",
+   "forceSign"
+  ]
+ },
+ "fluidLab": {
+  "view": [
+   0.121,
+   0.236,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "balanceBed",
+   "volumeRod",
+   "volumeCollar",
+   "sampleHandle",
+   "meterArrow",
+   "pressureHead",
+   "depthProbe",
+   "waterGauge",
+   "floatPlank",
+   "floatTray",
+   "floatRim",
+   "derrick",
+   "goodsBasket",
+   "goodUnit",
+   "pullGrip",
+   "liftingEye",
+   "vectorSleeve",
+   "jibBadge"
+  ]
+ },
+ "waveBench": {
+  "view": [
+   0.121,
+   0.236,
+   1
+  ],
+  "height": 0,
+  "parts": [
+   "gridBase",
+   "gridPlant",
+   "gridHome",
+   "gridSolar",
+   "gridCabin",
+   "magneticBench",
+   "needle",
+   "particleSpool",
+   "generatorAxle",
+   "coilArmature",
+   "brushArm",
+   "noiseRail",
+   "noiseSlide"
+  ]
+ }
+}

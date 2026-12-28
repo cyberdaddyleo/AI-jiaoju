@@ -1,3 +1,4 @@
+import {plotter} from './plotter.js'
 import {instrument,benchParts} from './instruments.js'
 
 const sans='-apple-system, "PingFang SC", "Microsoft YaHei", Arial, sans-serif';
@@ -32,7 +33,7 @@ function sheet(T,X,Y,w,h,mode='plane'){
 }
 function daylight(group,amount=.72){
  const colors=new Set()
- group.traverse(o=>{if(o.isMesh){for(const m of [o.material].flat()){if(m&&!colors.has(m)){m.color.multiplyScalar(amount);m.roughness=.78;colors.add(m)}}}})
+ group.traverse(o=>{if(o.isMesh){for(const m of [o.material].flat()){if(m&&!colors.has(m)){m.color.multiplyScalar(amount);m.roughness=.418;m.userData.kind="porcelain";colors.add(m)}}}})
 }
 function cast(T,root){
  let map;
@@ -71,7 +72,7 @@ async function mathScene(ctx){
  plate.mesh.material.side=T.FrontSide;plate.mesh.userData.noFit=true
  root.add(plate.mesh)
  const display=new T.Group();root.add(display);
- let q=p,time=0,show=true,expanded=false,grid=true,alt=0,signature='',tap=null,readout=null,handles=[]
+ let q=p,time=0,show=true,originalFunction=true,expanded=false,grid=true,alt=0,signature='',tap=null,readout=null,handles=[]
  // Remove the parallax between a raised curve and its graduations while preserving the depth of the machined case.
  const align=rig.paper||rig.type==='dial'||rig.type==='meter'||['ellipse','triangle','similarity','vennExplorer'].includes(id)
  function alignMarks(){
@@ -90,11 +91,12 @@ async function mathScene(ctx){
  // Read points in the board's coordinates. Capture the mapping on press so replacing
  // a mesh on re-render cannot change a gesture's target or reset its reference plane.
  const target=(x,y)=>{
-  if(y<.772||y>5.6||Math.abs(x)>4)return null
+  if(y<.718||y>5.635||Math.abs(x)>4.025)return null
   let winner=null,best=Infinity
   for(const handle of handles){
    const d=handle.score(x,y)
-   if(d<best&&d<=1){best=d;winner=handle}
+   const weight=d-(handle.grip?1.2:0)
+   if(weight<best&&d<=1){best=weight;winner=handle}
   }
   return winner||(!tap?null:{move:tap})
  }
@@ -127,7 +129,7 @@ async function mathScene(ctx){
   fmt=(n,d=2)=>String(+n.toFixed(d)).replace(/^-/, '−'),
   pair=(x,y)=>'('+fmt(x)+', '+fmt(y)+')',term=x=>x<0?' − '+fmt(-x):x>0?' + '+fmt(x):'',mul=x=>x===1?'':x===-1?'−':fmt(x)
  const colors=new Map()
- const clean=()=>{readout=null;for(let o of display.children){if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();if(o.material?.map){o.material.map.dispose();o.material.dispose()}}display.clear()}
+ const clean=()=>{readout=null;for(let o of display.children){if(o.isInstancedMesh)o.dispose();if(!o.userData.machined)o.geometry?.dispose();if(o.material?.map){o.material.map.dispose();o.material.dispose()}}display.clear()}
  const vector=(x,y,z)=>new T.Vector3(x,y,z)
  const add=(geometry,c,z,opacity=1)=>{
   let key=c+'/'+opacity;
@@ -138,18 +140,18 @@ async function mathScene(ctx){
   }
   const obj=new T.Mesh(geometry,colors.get(key));obj.position.z=z;obj.castShadow=obj.receiveShadow=opacity===1;display.add(obj);return obj
  }
- const kit=benchParts(T,add,display)
+ const kit=benchParts(T,add,display,rig)
  const pin=(pt,col=A,r=.109,z=.24)=>kit.handle(pt,col,r*(id==='vennExplorer'?.85:1.113),z,id==='vennExplorer'||id==='frequency')
  function stroke(pts,c=B,r=.038,z=.18,smooth=false){
   pts=pts.filter((v,i)=>!i||hypot(v[0]-pts[i-1][0],v[1]-pts[i-1][1])>1e-6)
   if(pts.length<2)return
   if(pts.length>=4&&smooth){
-   let geo=new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(([x,y])=>vector(x,y,0))),Math.min(480,pts.length*2),r,8,false)
+   let geo=new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(([x,y])=>vector(x,y,0))),Math.min(448,pts.length*2),r,12,false)
    return add(geo,c,z)
   }
   for(let i=1;i<pts.length;i++){
    const [x,y]=pts[i-1],[u,v]=pts[i],length=hypot(x-u,y-v)
-   const obj=add(new T.CylinderGeometry(r,r,length,9),c,z);
+   const obj=add(new T.CylinderGeometry(r,r,length,16),c,z);
    obj.rotation.z=Math.atan2(v-y,u-x)-PI/2;obj.position.set((x+u)/2,(y+v)/2,z)
   }
  }
@@ -192,13 +194,21 @@ async function mathScene(ctx){
     write(s,u+w/2,Y(yy),42,col,660,'center',sans,w-16)
    }
    function chart(x0,x1,y0,y1,sx,sy,equal=false,xlabel='x',ylabel='y'){
-    const dx=7.28/(x1-x0),dy=4.16/(y1-y0)
+    const offset=id==='frequency'?-1.039:0
+    const dx=(offset?5.01:7.28)/(x1-x0),dy=4.16/(y1-y0)
     let rx=equal?min(dx,dy):dx,ry=equal?min(dx,dy):dy
-    const fx=x=>(x-(x0+x1)/2)*rx,fy=y=>3.174+(y-(y0+y1)/2)*ry
+    const fx=x=>offset+(x-(x0+x1)/2)*rx,fy=y=>3.174+(y-(y0+y1)/2)*ry
     let a=fx(x0),b=fx(x1),l=fy(y0),h=fy(y1)
     let zero=fx(Math.min(x1,max(x0,0))),axis=fy(Math.min(y1,max(y0,0)))
     const xy=(x,y)=>[fx(x),fy(y)]
     if(grid){
+     const shade=c.createLinearGradient(0,Y(h),0,Y(l))
+     shade.addColorStop(0,'#d4ebff54');shade.addColorStop(.67,'#effcff28');shade.addColorStop(1,'#bcdcf95f')
+     c.fillStyle=shade;c.fillRect(X(a),Y(h),X(b)-X(a),Y(l)-Y(h))
+     if(rx*sx>.344&&ry*sy>.344){
+      for(let i=Math.ceil(x0/sx-.5);i<=Math.floor(x1/sx-.5);i++)line2([fx((i+.5)*sx),l],[fx((i+.5)*sx),h],'#abcdde65',1.4)
+      for(let i=Math.ceil(y0/sy-.5);i<=Math.floor(y1/sy-.5);i++)line2([a,fy((i+.5)*sy)],[b,fy((i+.5)*sy)],'#abcdde65',1.4)
+     }
      for(let i=Math.ceil(x0/sx);i<=Math.floor(x1/sx);i++)line2([fx(i*sx),l],[fx(i*sx),h],'#b5cadf',2.6)
      for(let i=Math.ceil(y0/sy);i<=Math.floor(y1/sy);i++)line2([a,fy(i*sy)],[b,fy(i*sy)],'#b5cadf',2.6)
     }
@@ -215,17 +225,17 @@ async function mathScene(ctx){
     }
     let stride=Math.ceil((x1-x0)/sx/12)
     for(let i=Math.ceil(x0/sx);i<=Math.floor(x1/sx);i+=stride){
-     let x=fx(i*sx);if(abs(x-zero)<.1)continue
+     let x=fx(i*sx);if(abs(x-zero)<.1||(x<zero&&abs(x-zero)<.386))continue
      line2([x,axis],[x,axis-.07],G,3)
-     txt(fmt(i*sx),x,axis-.246,39,G,'center',560)
+     txt(fmt(i*sx),x,id==='derivativeSlope'&&originalFunction&&q.a>=0?axis+.256:axis-.246,39,G,'center',560)
     }
     stride=Math.ceil((y1-y0)/sy/8)
     for(let i=Math.ceil(y0/sy);i<=Math.floor(y1/sy);i+=stride){
-     let y=fy(i*sy);if(abs(y-axis)<.1)continue
+     let y=fy(i*sy);if(abs(y-axis)<.1||(y<axis&&abs(y-axis)<.369))continue
      line2([zero,y],[zero-.061,y],G,3)
      txt(fmt(i*sy),zero-.12,y,40,G,'right',560)
     }
-    if(x0<=0&&x1>=0&&y0<=0&&y1>=0)txt('0',zero-.142,axis-.169,36,G,'right')
+    if(x0<=0&&x1>=0&&y0<=0&&y1>=0)txt('0',zero-.142,axis+(id==='derivativeSlope'&&originalFunction?.175:-.169),36,G,'right')
     txt(xlabel,b+.303,axis-.016,49,ink)
     txt(ylabel,zero+.214,h+.138,45,ink)
     function plot(fn,col=B,start=x0,end=x1,z=z1,width=.055){
@@ -239,10 +249,14 @@ async function mathScene(ctx){
     }
     function dot(x,y,col=A,z=z3,r=.107){
      if(!Number.isFinite(x)||!Number.isFinite(y)||x<x0||x>x1||y<y0||y>y1)return
+     if(rig.paper&&show&&col===A&&r>.089){
+      kit.part('indexCarriage',[fx(x),5.858,.036],1.091)
+      kit.part('indexCarriage',[-4.151,fy(y),.041],.926,0xffffff,Math.PI/2)
+     }
      if(show){line2(xy(x,y),[fx(x),axis],col,3,true);line2(xy(x,y),[zero,fy(y)],col,3,true)}
-     return pin(xy(x,y),col,r,z)
+     return rig.paper&&id!=='frequency'?machine.stylus(xy(x,y),col,r,z):pin(xy(x,y),col,r,z)
     }
-    return {xy,fx,fy,plot,dot,L:[a,b,l,h],fromX:x=>x/rx+(x0+x1)/2,fromY:y=>(y-3.174)/ry+(y0+y1)/2}
+    return {xy,fx,fy,plot,dot,L:[a,b,l,h],fromX:x=>(x-offset)/rx+(x0+x1)/2,fromY:y=>(y-3.174)/ry+(y0+y1)/2}
    }
    const setCoord=(patch)=>{let values={};for(let [key,value] of Object.entries(patch)){
     let param=m.params.find(p=>p.key===key)
@@ -253,7 +267,7 @@ async function mathScene(ctx){
     return false
    }
    const grab=([cx,cy],project,r=.234)=>handles.push({
-    score:(x,y)=>hypot(x-cx,y-cy)/r,
+    grip:true,score:(x,y)=>hypot(x-cx,y-cy)/r,
     move:(x,y,dx,dy)=>setCoord(project(cx+dx,cy+dy,dx,dy)),
     click:()=>false
    })
@@ -265,22 +279,49 @@ async function mathScene(ctx){
 
    function mapped(chart,project){tap=(x,y)=>setCoord(project(chart.fromX(x),chart.fromY(y)))}
    const {a,b,h,k,u,v,d,w,x,y,r,op,n,N}=q
+   const machine=plotter({id,m,q,T,kit,add,sheet,display,setCoord,areaHandle,txt,note,fmt,stroke,poly,line2,arrow,ring,show,pin,rig,z1,z2,z3})
+   if(rig.paper)machine.controls()
    switch(id){
-    case 'quadratic':case 'vertexRoot':case 'derivativeSlope':case 'absSym':{
-     const standard=id==='quadratic',der=id==='derivativeSlope',absFn=id==='absSym'
-     const coeff=standard?a:der?3:1,H=standard?h:der?0:1,K=der?-k:k
-     let bounds=standard?[-6,6,-4,4,1,1]:der?[-3,3,-12,32,1,5]:absFn?[-6,9,0,20,1,5]:[-3,5,-6,22,1,5]
+    case 'derivativeSlope':{
+     const root=Math.sqrt(max(k,0)/3),val=X=>X*X*X-k*X,slope=X=>3*X*X-k
+     // Preserve the negative-derivative interval when changing views.
+     const limit=max(4,Math.ceil(max(abs(27-3*k),2*root**3)/4)*4)
+     const ax=originalFunction?chart(-3,3,-limit,limit,1,limit/4,false,'x','f'):chart(-3,3,-12,32,1,5,false,'x','f′')
+     const Y=originalFunction?val:slope
+     if(show&&k>0){
+      for(const x of [-root,root]){
+        line2(ax.xy(x,originalFunction?-limit:-12),ax.xy(x,originalFunction?limit:32),P,3,true)
+        if(abs(x-a)>.093)ax.dot(x,Y(x),F,z1,.082)
+      }
+      ax.plot(Y,F,-3,-root);ax.plot(Y,A,-root,root);ax.plot(Y,F,root,3)
+     }else ax.plot(Y)
+     if(originalFunction)ax.plot(X=>val(a)+slope(a)*(X-a),P,max(-3,a-1.291),min(3,a+1.291),z2,.034)
+     ax.dot(a,Y(a),B).userData.adjust='a'
+     axisGrab(ax,[a,Y(a)],X=>({a:X}));mapped(ax,X=>({a:X}))
+     banner((originalFunction?'f(x) = x³'+(k?' '+(k>0?'− ':'+ ')+mul(abs(k))+'x':''):'f′(x) = 3x²'+term(-k)),'f′('+fmt(a)+') = '+fmt(slope(a),4))
+     break
+    }
+    case 'quadratic':case 'vertexRoot':case 'absSym':{
+     const standard=id==='quadratic',absFn=id==='absSym'
+     const coeff=standard?a:1,H=standard?h:1,K=k
+     let bounds=standard?[-6,6,-4,4,1,1]:absFn?[-6,9,0,20,1,5]:[-3,5,-6,22,1,5]
      const drawGraph=chart(...bounds,standard);
      const {fx,fy,xy,plot,dot}=drawGraph
      const fn=X=>absFn?abs(X+2)+abs(X-k):coeff*(X-H)**2+K;
      if(standard)banner('y = '+mul(a)+(h?'(x'+term(-h)+')':'x')+'²'+term(k),'顶点 '+pair(h,k))
-     else if(der)banner('f′(x) = 3x²'+term(-k),'f′('+fmt(a)+') = '+fmt(fn(a)))
+     
      else if(absFn)banner('y = |x + 2| + |x'+term(-k)+'|','最小值 '+fmt(k+2))
      else banner('y = (x − 1)²'+term(k),'动点 '+pair(a,fn(a)))
      if(!absFn&&show)line2(xy(H,bounds[2]),xy(H,bounds[3]),'#8d61b5',4,true)
      if(absFn){
       stroke([xy(-6,fn(-6)),xy(-2,k+2),xy(k,k+2),xy(9,fn(9))],B,.048,z1)
       stroke([xy(-2,k+2),xy(k,k+2)],F,.062,z2)
+      if(show){
+       machine.arm(xy(-2,.755),xy(a,.755),B,z2,.689)
+       machine.arm(xy(a,1.641),xy(k,1.641),A,z2,.686)
+       machine.legend('|x + 2| = '+fmt(abs(a+2)),-2.416,5.333,z3+.042,1.41,.209,D)
+       machine.legend('|x − '+fmt(k)+'| = '+fmt(abs(k-a)),2.581,5.333,z3+.042,1.499,.209,'#a54600')
+      }
      }else plot(fn)
      if(!absFn&&-K/coeff>=0&&show){
       let a=Math.sqrt(-K/coeff)
@@ -326,7 +367,7 @@ async function mathScene(ctx){
       const stop=abs(2*k+b)<=4?2:-2
       pin(axes.xy(stop,stop*k+b),P,.107,z3).userData.adjust='k'
       axisGrab(axes,[stop,stop*k+b],(_,y)=>({k:(y-b)/stop}))
-      if(m1&&show)axes.dot(-c1/m1,0,F)
+      if(m1&&show&&c1!==0)axes.dot(-c1/m1,0,F)
       banner('y = '+mul(k)+'x'+term(b),'纵截距  '+fmt(b))
      }
      mapped(axes,(_,Y)=>({b:Y}));break
@@ -405,6 +446,11 @@ async function mathScene(ctx){
      const sim=id==='similarity',base=sim?w:10,s=sim?.537:.61,apex=sim?-1.03*s:(x-5)*s
      const L=[-base*s/2,3.11-s*h/2],R=[base*s/2,L[1]],T=[apex,L[1]+s*h]
      poly([L,R,T],'#72b4f2',.045,.086,.571)
+     kit.part('triangleRail',[0,L[1]-.011,.057],[(R[0]-L[0])/6.1,1,1])
+     if(show)kit.part('measureBar',[apex,L[1],.086],[1,T[1]-L[1],1])
+     kit.part('traveler',[apex,L[1],z1+.142],.993)
+     if(!sim)grab([apex,L[1]],x=>({x:x/s+5}))
+     for(const j of [L,R,T])kit.part('axisClamp',[...j,z2+.012],.773)
      if(!sim&&show){
       const arcAt=(v,a,b,r,col)=>{
        const l=Math.atan2(a[1]-v[1],a[0]-v[0]),h=Math.atan2(b[1]-v[1],b[0]-v[0])
@@ -421,12 +467,14 @@ async function mathScene(ctx){
       const dir=apex<0?1:-1
       stroke([[apex+.153*dir,L[1]],[apex+.153*dir,L[1]+.154],[apex,L[1]+.154]],'#264668',.019,z2)
      }
-     stroke([L,R,T,L],B,.042,z1+.046)
-     if(show)stroke([[apex,L[1]],T],D,.023,z2)
+     kit.link(L,R,z1+.026,1.062);kit.link(R,T,z1+.053);kit.link(T,L,z1+.085)
+     if(show)line2([apex,L[1]],T,D,3,true)
      if(sim){
       const E=[apex+k*(L[0]-apex),T[1]-s*k*h],F=[apex+k*(R[0]-apex),E[1]]
       poly([E,F,T],'#ffa448',z1+.065,.074)
-      stroke([E,F],A,.055,z2+.065)
+      stroke([E,F],A,.057,z2+.065)
+      kit.part('wheelClutch',[(E[0]+F[0])/2,E[1],z2+.136],.958)
+      areaHandle((x,y)=>x>=E[0]&&x<=F[0]?abs(y-E[1])/.153:2,(_,__,dx,dy)=>({k:k-dy/(s*h)}))
       txt('D',E[0]-.235,E[1]+.067);txt('E',F[0]+.238,F[1]+.068)
       banner('DE ∥ BC    ·    k = '+fmt(k),'面积比  '+fmt(k*k,4))
       for(let pt of [E,F])grip(pt,A,(_,y)=>({k:(T[1]-y)/(h*s)}))
@@ -438,7 +486,7 @@ async function mathScene(ctx){
       banner('∠A + ∠B + ∠C = 180°','∠C = '+fmt(180-al-be,1)+'°')
       grab(T,(x,y)=>({x:x/s+5,h:(y-L[1])/s}));tap=(X,Y)=>setCoord({x:X/s+5,h:(Y-L[1])/s})
      }
-     for(const [pt,t,shift] of [[L,sim?'B':'A',-.279],[R,sim?'C':'B',-.279],[T,sim?'A':'C',.284]]){txt(t,pt[0],pt[1]+shift,45);pin(pt,A,.091,z3)}
+     for(const [pt,t,shift] of [[L,sim?'B':'A',-.416],[R,sim?'C':'B',-.416],[T,sim?'A':'C',.304]]){txt(t,pt[0],pt[1]+shift,45);pin(pt,A,.082,z3+.097)}
      break
     }
     case 'inscribed':case 'unitCircle':case 'ellipse':case 'sectorChord':{
@@ -452,9 +500,12 @@ async function mathScene(ctx){
       if(ins&&show)ring(0,Y,R,F,z1+.015,R,(-90-a/2)*rad,(-90+a/2)*rad)
      }
      pin(O,D,.073,z1)
+     if(!ell)kit.part('plotTrunnion',[...O,z2+.131],.677)
      if(ell){
+      kit.part('axisRunner',[0,Y,.031],[2*R,1,1])
       ring(0,Y,R+.121,'#8196ad',.045,S+.121)
-      ring(0,Y,R+.208,'#d0deea',.021,S+.208)
+      ring(0,Y,R+.208,'#b6d3e5',.021,S+.208)
+      for(const t of [0,90,180,270]){const p=pt(t);kit.part('stud',[p[0]+.14*cos(t*rad),p[1]+.14*sin(t*rad),.016],.89)}
       if(show){
        line2([-R-.277,Y],[R+.277,Y],G,3,true)
        line2([0,Y-S-.28],[0,Y+S+.28],G,3,true)
@@ -474,7 +525,7 @@ async function mathScene(ctx){
        ring(P1[0],P1[1],.292,A,z2+.026,.292,l,r)
        ring(0,Y,.361,F,z1+.014,.361,(-90-a/2)*rad,(-90+a/2)*rad)
       }
-      if(show)stroke([A1,O,B1],F,.032,z1)
+      if(show)for(const k of [A1,B1])machine.radius(O,k,F,z1,.696)
       for(let [point,word] of [[P1,'P'],[A1,'A'],[B1,'B']]){
        pin(point,A,.1,z3);txt(word,point[0]*1.14,Y+(point[1]-Y)*1.13,47)
       }
@@ -487,7 +538,7 @@ async function mathScene(ctx){
       const [X,H]=pt(u)
       line2([-2.46,Y],[2.46,Y],G,4.4);line2([0,Y-2.31],[0,Y+2.3],G,4.4)
       txt('x',2.57,Y);txt('y',.23,Y+2.128)
-      stroke([O,[X,H]],A,.046,z2)
+      machine.radius(O,[X,H],A,z2,1.031)
       if(show){
        stroke([[0,Y],[X,Y]],B,.045,z2)
        stroke([[X,Y],[X,H]],F,.041,z2)
@@ -497,7 +548,8 @@ async function mathScene(ctx){
       grab([X,H],(x,y)=>({u:(Math.atan2(y-Y,x)/rad+360)%360}));tap=(X,H)=>setCoord({u:(Math.atan2(H-Y,X)/rad+360)%360})
      }else if(ell){
       const c1=Math.sqrt(a*a-b*b)*R/a,P1=pt(u)
-      if(show)stroke([[-c1,Y],P1,[c1,Y]],A,.035,z2)
+      if(show)stroke([[-c1,Y],P1,[c1,Y]],A,.041,z2)
+      for(const side of [-1,1])kit.part('eccentric',[side*c1,Y,.075],.835)
       for(let j of [-1,1]){pin([c1*j,Y],F,.107,z2);txt(j<0?'F₁':'F₂',c1*j,Y+(sin(u*rad)<-.05?.281:-.281),43)}
       pin(P1,A,.1,z3)
       banner('x² / '+fmt(a*a)+' + y² / '+fmt(b*b)+' = 1','PF₁ + PF₂ = '+fmt(2*a))
@@ -505,12 +557,12 @@ async function mathScene(ctx){
       tap=(X,H)=>setCoord({u:(Math.atan2((H-Y)/S,X/R)/rad+360)%360})
      }else{
       const L=pt(90-a/2),H=pt(90+a/2)
-      stroke([L,O,H],F,.035,z1)
+      for(const k of [L,H])machine.radius(O,k,F,z1,.729)
       if(a){
        const edge=Array.from({length:35},(_,i)=>pt(90-a/2+a*i/34))
        if(a>=5)poly([O,...edge],'#72d4cb',.029,.023,.43)
        stroke(edge,A,.049,z1+.064,true)
-       stroke([L,H],A,.052,z2)
+       machine.radius(L,H,A,z2,.882)
       }
       for(let p of [L,H])pin(p,A,.083,z2)
       if(show)line2(O,[0,L[1]],G,3,true)
@@ -525,8 +577,7 @@ async function mathScene(ctx){
      const ax=chart(...(vec?[-8,8,-6,6,2,2]:[-5,5,-5,5,1,1]),true,vec?'x':'Re',vec?'y':'Im'),O=ax.xy(0,0)
      if(vec){
       const S=ax.xy(a+u,q.c+v),U=ax.xy(a,q.c),V=ax.xy(u,v)
-      if(show){line2(U,S,G,4,true);line2(V,S,G,4,true)}
-      arrow(O,U,B,z1);arrow(O,V,A,z1);arrow(O,S,F,z2)
+      machine.vector(O,U,V,S)
       const origC=q.c
       const left=(X,Y)=>({a:ax.fromX(X),c:ax.fromY(Y)})
       const right=(X,Y)=>({u:ax.fromX(X),v:ax.fromY(Y)})
@@ -540,10 +591,10 @@ async function mathScene(ctx){
       mapped(ax,(X,Y)=>({u:X,v:Y}))
      }else{
       const [U,V]=[[x,-y],[-y,x],[-x,-y],[y,-x]][op]
-      arrow(O,ax.xy(x,y),B,z1);arrow(O,ax.xy(U,V),A,z2)
+      machine.rotor(O,ax.xy(x,y),ax.xy(U,V),U,V)
       axisGrab(ax,[x,y],(x,y)=>({x,y}))
       axisGrab(ax,[U,V],(u,v)=>[{x:u,y:-v},{x:v,y:-u},{x:-u,y:-v},{x:-v,y:u}][op])
-      if(show)line2(ax.xy(x,y),ax.xy(U,V),F,4,true)
+      
       banner(['共轭','逆时针旋转 90°','旋转 180°','顺时针旋转 90°'][op],pair(x,y)+' → '+pair(U,V))
       mapped(ax,(X,Y)=>({x:X,y:Y}))
      }
@@ -573,19 +624,20 @@ async function mathScene(ctx){
      const edge=block(0,T,4.746,.054,'#eda143',.022,.458,.01);edge.rotation.z=slope
      kit.post(0,T,.249,.246,'#173d60',.356,36)
      kit.fillet(0,T,.216,.026,'#eda143',.606)
-     kit.post(0,T,.146,.047,'#adc8de',.589,28)
-     kit.post(0,T,.073,.061,D,.616,16)
+     kit.part('flange',[0,T,.59],1.14)
+     arrow([0,T],[-.964*sin(slope),T+.964*cos(slope)],'#f86334',.021)
+     kit.post(0,T,.146,.047,'#adc8de',.669,28)
+     kit.post(0,T,.073,.061,D,.711,16)
      for(let [j,[u,v],t,c] of [[-1,X,fmt(left),B],[1,Y,fmt(right),A]]){
       kit.post(u,v,.179,.442,'#587f9e',.027)
       kit.post(u,v,.097,.063,c,.467)
-      block(u,v+.161,1.901,.113,'#9ebdd4',.733,-.131)
-      block(u,v+.229,1.843,.053,D,.68,-.112)
+      kit.part('dish',[u,v+.079,.002],1)
       const count=j<0?a:1
       for(let i=0;i<count;i++){
        let x=u+(i-(count-1)/2)*1.49/count
-       block(x,v+.469,1.274/count,.42,c,.408,.013,.047)
-       block(x,v+.696,1.138/count,.057,'#eda143',.297,.056,.015)
-       block(x,v+.773,.628/count,.115,c,.192,.111,.027)
+       const magnification=Math.min(1.143,1.589/count)
+       kit.part('weight',[x,v+.266,.248],[magnification,1.123,magnification],c)
+       kit.part('band',[x,v+.266,.248],[magnification,1.123,magnification])
       }
       note(t,u,v+1.161,c)
      }
@@ -608,7 +660,10 @@ async function mathScene(ctx){
       line2([X(i),Y],[X(i),Y-.116],G,4.4);if(i%2===0)txt(fmt(i),X(i),Y-.3,43)
      }
      if(plus){
-      arrow([0,Y+.47],[X(a),Y+.47],B,z2);arrow([X(a),Y+.942],[X(a+b),Y+.942],A,z2)
+      machine.arm([0,Y+.47],[X(a),Y+.47],B,z2,.866)
+      machine.arm([X(a),Y+.942],[X(a+b),Y+.942],A,z2,.866)
+      kit.part('axisClamp',[0,Y+.47,z2],.63)
+      kit.part('axisClamp',[X(a),Y+.942,z2],.63)
       for(let i of [0,a,a+b])line2([X(i),Y],[X(i),Y+.987],G,3,true)
       pin([X(a+b),Y],F,.113,z2)
       if(show){
@@ -625,10 +680,12 @@ async function mathScene(ctx){
      }else{
       const sign=a<0?(q.s+2)%4:q.s,op=['<','≤','>','≥'],L=q.c/a
       const valid=[x<L,x<=L,x>L,x>=L][sign]
-      arrow([X(L),Y+.5],[sign<2?-3.765:3.765,Y+.5],B,z2)
-      if(sign%2)pin([X(L),Y+.5],B,.102,z2)
-      else ring(X(L),Y+.5,.096,B,z2)
-      line2([X(L),Y],[X(L),Y+.5],D,3,true);pin([X(x),Y],valid?F:A,.109,z2)
+      machine.arm([X(L),Y+.5],[sign<2?-3.765:3.765,Y+.5],B,z2,.823)
+      if(sign%2)pin([X(L),Y+.5],B,.102,z2+.033)
+      else{kit.post(X(L),Y+.5,.107,.044,'#f2fbff',z2+.046);ring(X(L),Y+.5,.115,B,z2+.096)}
+      line2([X(L),Y],[X(L),Y+.5],D,3,true)
+      kit.part('screwLever',[X(x),Y,z2-.11],.822)
+      pin([X(x),Y],valid?F:A,.076,z2+.134)
       note('x = '+fmt(x)+'  '+(valid?'满足':'不满足'),X(x),Y-.977)
       banner(mul(a)+'x '+op[q.s]+' '+fmt(q.c),'x '+op[sign]+' '+(Number.isInteger(L)?fmt(L):fmt(q.c*Math.sign(a))+'/'+Math.abs(a)))
       grab([X(L),Y+.5],x=>({c:x*M*a/3.52}))
@@ -639,8 +696,8 @@ async function mathScene(ctx){
     case 'twoDice':{
      let count=0
      for(let i=1;i<=6;i++){
-      kit.plateMark(i,-2.041+(i-1)*.806,5.493,.022,.441,'#fcfeff',B)
-      kit.plateMark(i,-2.823,4.822-(i-1)*.681,.023,.465,'#fcfeff',A)
+      machine.die(i,-2.041+(i-1)*.806,5.463,B)
+      machine.die(i,-2.823,4.822-(i-1)*.681,A)
       for(let j=1;j<=6;j++){
        let s=i+j,pass=[s===q.sum,s>=q.sum,s<=q.sum][q.mode]
        if(pass)count++;
@@ -661,17 +718,26 @@ async function mathScene(ctx){
      break
     }
     case 'vennExplorer':{
-     const A0=171,B0=171+q.dx,scale=.0174,X=x=>(x-247)*scale,Y=y=>3.118-(y-190)*scale
-     ring(X(A0),Y(190),108*scale,B,z1);ring(X(B0),Y(190),r*scale,A,z2)
+     kit.part('vennShelf',[0,3.156,0]);const A0=171,B0=171+q.dx,scale=.0174,X=x=>(x-247)*scale,Y=y=>3.118-(y-190)*scale
+     for(const [px,pr,h,ink]of [[A0,108,z1,B],[B0,r,z2,A]]){
+      const pane=add(new T.CylinderGeometry(pr*scale,pr*scale,.042,107),ink,h-.048,.143)
+      pane.rotation.x=PI/2;pane.position.x=X(px);pane.position.y=Y(190)
+      kit.fillet(X(px),Y(190),pr*scale,.049,ink,h,107)
+     }
      let cnt=0
      for(let i=0;i<15;i++){
       const x=75+86*(i%5),y=130+60*Math.floor(i/5),a=hypot(x-A0,y-190)<=108,b=hypot(x-B0,y-190)<=r
       const on=[a&&b,a||b,a&&!b,!b][op];cnt+=+on
-      pin([X(x)-.174,Y(y)],on?F:C,on?.114:.067,z2);txt(i+1,X(x)+.136,Y(y),44,on?ink:G)
+      const badge=kit.part('logicBead',[X(x),Y(y),z3+.022],1.197,on?F:'#cce1f0')
+      machine.legend(String(i+1),X(x),Y(y),z3+.196,.292,.218,on?'#f9ffff':'#154164')
+      badge.userData.lessonNote=['元素 '+(i+1),(a?'属于 A':'不属于 A')+'，'+(b?'属于 B':'不属于 B')+'。'+(on?'符合当前条件。':'不符合当前条件。')]
      }
      banner(['交集  A ∩ B','并集  A ∪ B','差集  A ∖ B','补集  ∁ᵤ B'][op],'选中 '+cnt+' 个元素')
      const mid=[X(B0),Y(190)],distance=q.dx
-     grip(mid,A,(x,y,dx)=>({dx:distance+dx/scale}))
+     kit.part('traveler',[mid[0],5.342,.168],.934)
+     grab([mid[0],5.342],(_,__,dx)=>({dx:distance+dx/scale}))
+     areaHandle((x,y)=>hypot(x-mid[0],y-mid[1])/(r*scale)+.109,(_,__,dx)=>({dx:distance+dx/scale}))
+     if(show){txt('B',mid[0],5.074,45,'#bd4d01');txt('A',X(A0),1.117,45,B)}
      grip([mid[0],mid[1]-r*scale],F,(x,y)=>({r:hypot(x-mid[0],y-mid[1])/scale}))
      areaHandle((x,y)=>abs(hypot(x-mid[0],y-mid[1])-r*scale)/.137,(_,__,dx)=>({dx:distance+dx/scale}))
      tap=(x,y)=>setCoord({dx:x/scale+247-171});break
@@ -680,6 +746,9 @@ async function mathScene(ctx){
      // Retain the entire trial path on the GPU. Playback only advances drawRange.
      let state=q.seed*12347+34159,count=0,series=[],counts=[]
      const ax=chart(0,N,0,1,N/5,.2,false,'n','f')
+     const token=machine.coin()
+     const tick=machine.tally()
+     areaHandle((x,y)=>max(abs(x-2.907)/1.035,abs(y-3.389)/2.125),(_,__,dx,dy)=>({prob:q.prob+dy*.324}),()=>setCoord({seed:q.seed%50+1}))
      mapped(ax,(_,Y)=>({prob:Y}))
      if(show)grip(ax.xy(N*.78,q.prob),A,(_,y)=>({prob:ax.fromY(y)}))
      for(let i=1;i<=N;i++){
@@ -706,7 +775,9 @@ async function mathScene(ctx){
      let last=-1
      readout=t=>{
       const j=min(N,max(1,Math.round(N*t/8)))
+      token.rotation.x=2*PI*t*1.25
       if(j===last)return;last=j
+      tick(counts[j-1],j)
       geo.setDrawRange(0,(j-1)*36);point.position.set(...series[j-1],z3)
       banner('正面概率 '+fmt(q.prob),'频率 '+counts[j-1]+' / '+j+' ≈ '+fmt(counts[j-1]/j,4))
      }
@@ -733,7 +804,7 @@ async function mathScene(ctx){
       accent=a-1
       banner(percent?'至少一次成功   ·   n = '+a:'等比数列   ·   公比 '+fmt(k),percent?'概率 '+fmt(values[accent],3)+'%':'S'+String(a).replace(/[0-9]/g,d=>'₀₁₂₃₄₅₆₇₈₉'[+d])+' = '+fmt(values[accent],4))
      }
-     const stride=6.692/values.length,base=min(0,...values),cap=id==='statistics'?20:max(1,...values),Y=y=>1.41+(base<0?.544:0)+(y-base)*(base<0?2.928:3.47)/(cap-base)
+     const stride=6.692/values.length,base=min(0,...values),cap=id==='statistics'?20:id==='sampleAtLeast'?100:max(1,...values),Y=y=>1.41+(base<0?.544:0)+(y-base)*(base<0?2.928:3.47)/(cap-base)
      const index=x=>min(values.length-1,max(0,Math.floor((x+3.346)/stride)))
      const select=(x,y)=>{
       const j=index(x)
@@ -743,13 +814,27 @@ async function mathScene(ctx){
       return {a:j+1}
      }
      tap=(x,y)=>setCoord(select(x,y))
-     if(base<0)stroke([[-3.537,Y(0)],[3.537,Y(0)]],G,.017,.827)
+     for(const sign of [-1,1]){
+       const xx=3.619*sign
+       const span=Y(cap)-1.41
+       kit.part('datumPost',[xx,1.338,-.037],[.739,span/3.47,1])
+       if(show&&avg!==null)kit.part('meanRider',[xx,Y(avg),.768],.737)
+     }
+     if(base<0){
+      stroke([[-3.629,Y(0)],[3.629,Y(0)]],G,.017,.827)
+      stroke([[-3.614,Y(0)],[3.614,Y(0)]],'#8ab0cc',.033,-.037)
+     }
      else line2([-3.537,Y(0)],[3.537,Y(0)],G,4.4)
      for(let [j,value] of values.entries()){
       let x=-3.346+(j+.5)*stride,y=Y(value),z=Y(0)
       const width=min(.908,stride*.682),col=j===accent?A:id==='sequence'&&j>accent?C:value<0?P:id==='statistics'?[B,F,A,P][j]:B
       const height=abs(y-z),thickness=min(width,.533)+(j===accent?.166:.076)+delta
-      let o=block(x,(y+z)/2,width,height,col,thickness,.039,.039)
+      let o=block(x,(y+z)/2,width,max(.029,height),col,thickness,.039,.026)
+      if(base!==0)stroke([[x,1.386],[x,Y(0)]],'#94b4c9',.013,-.037);else kit.part('countCollar',[x,z-.063,.039+thickness*.5],[width*1.116,.688,thickness*1.089])
+      if(height>.222){
+        const top=kit.part('countEdge',[x,y+(value<0?.086:-.086),.039+thickness*.5],[width*1.099,.796,thickness*1.111])
+        if(value<0)top.rotation.x=PI
+      }
       if(height>.087){
        block(x,y+(value<0?.039:-.039),width+.017,.078,new T.Color(col).multiplyScalar(1.321).getHex(),thickness+.022,.035,.02)
        block(x-width*.355,(y+z)/2,.019,height*.849,new T.Color(col).multiplyScalar(1.443).getHex(),.009,thickness+.04,.004)
@@ -765,14 +850,19 @@ async function mathScene(ctx){
       axisFace.paint(({write})=>write(labels[j],64,45,63,D,780,'center',sans,103))
       axisFace.mesh.position.set(x,1.065,.708)
       display.add(axisFace.mesh)
-      if(show&&values.length<=9){
-       const top=sheet(T,238,96,Math.min(stride*.978,1.019),.364)
+      if(show&&(values.length<=9||j===accent||j===values.length-1)){
+       const top=sheet(T,238,96,Math.min(stride*(values.length>9?1.081:.978),1.019),.364)
        top.paint(({write})=>write(((abs(value)<.05&&value!==0)?(percent?'<0.1':fmt(value,4)):fmt(value,values.length<=4?2:1))+(percent?'%':''),119,49,59,G,730,'center',sans,221))
-       top.mesh.position.set(x,y+(value<0?-.272:id==='statistics'?.368:.257),thickness+.069)
+       top.mesh.position.set(x,value<0?y-.261:max(1.84,y+(id==='statistics'?.377:.263)),thickness+.069)
        top.mesh.userData.noFit=true;display.add(top.mesh)
       }
      }
-     if(show&&avg!==null)stroke([[-3.519,Y(avg)],[3.519,Y(avg)]],'#cc4f2a',.028,.833+delta)
+     if(show&&avg!==null){
+      stroke([[-3.607,Y(avg)],[3.607,Y(avg)]],'#db5e18',.031,.833+delta)
+      const sorted=[...values].sort((a,b)=>a-b)
+      const median=(sorted[1]+sorted[2])/2
+      banner('均值 '+fmt(avg)+'   ·   中位数 '+fmt(median),'方差 '+fmt(values.reduce((a,b)=>a+(b-avg)**2,0)/4,4))
+     }
      break
     }
    }
@@ -785,7 +875,12 @@ async function mathScene(ctx){
   else{expanded=!expanded;if(el)el.textContent=expanded?'合拢':'分层查看'}
   draw()
  }})
- const hint=({quadratic:'拖动橙点平移，紫点调开口',linear:'拖动橙点改截距，紫点改斜率',linearSystem:'上下拖动蓝线或橙线',vectorParallelogram:'拖动蓝色或橙色箭头',inscribed:'拖动圆周上的 A、B 或 P',equation:'拖动滑块试值，点天平调平',sequence:'点按或滑过柱形选择项数',twoDice:'点按方格，滑动改变点数和',statistics:'上下拖动柱顶改变数据',vennExplorer:'拖圆心移动，拖绿点改变半径',frequency:'上下拖动改变正面概率',pythagoras:'横拖蓝点，竖拖绿点',tangent:'拖动蓝点或橙点观察斜率'})[id]||'点按或拖动图形改变参数'
+ if(id==='derivativeSlope')actions.unshift({name:'查看导函数',run:el=>{
+  originalFunction=!originalFunction
+  if(el){el.textContent=originalFunction?'查看导函数':'查看原函数';el.setAttribute('aria-pressed',String(!originalFunction))}
+  draw()
+ }})
+ const hint=({derivativeSlope:'拖动蓝点看切线 · 橙色标出原函数递减段',quadratic:'拖动橙点平移，紫点调开口',linear:'拖动橙点改截距，紫点改斜率',linearSystem:'上下拖动蓝线或橙线',vectorParallelogram:'拖向量头或两侧滑块，绿色表示和向量',complexRotation:'拖箭头转动 · 点左旋钮切换变换',inscribed:'拖动圆周上的 A、B 或 P',equation:'拖动滑块试值，点天平调平',sequence:'点按或滑过柱形选择项数',twoDice:'点按方格，滑动改变点数和',statistics:'上下拖动柱顶改变数据',vennExplorer:'拖橙圈或上方滑块移动，拖底部绿点调半径',frequency:'点硬币换样本 · 竖拖调正面概率 · 播放看累计频率',pythagoras:'横拖蓝点，竖拖绿点',tangent:'拖动蓝点或橙点观察斜率'})[id]||'点按或拖动图形改变参数'
  rig.instruction(hint)
  return {
   get view(){alignMarks();return rig.view},beforeFit:alignMarks,center:rig.center,extent:rig.extent,fit:rig.type==='drafting'?1.002:rig.type==='beams'?1.029:.984,actions,hint,
@@ -803,7 +898,7 @@ import locations from './locations.json'
 import {speak,practiceSign} from './speakers.js'
 import {scenePin,turnFor} from '../src/pins.js'
 async function listenScene({T,id,m,p,area,load,root,label,params,focus,explain,cue,refresh,quietSigns=false}){
- const obj=await load(id+'.glb');root.add(obj);daylight(obj,.707)
+ const obj=await load(id+'.glb');root.add(obj);daylight(obj,.897)
  const set=locations[id]
  const shadow=cast(T,root)
  shadow(9.45,6.88,-.391,.11,-.12,.34)
@@ -849,7 +944,7 @@ async function listenScene({T,id,m,p,area,load,root,label,params,focus,explain,c
   const tag=label(active(i),center);scenePin(tag.element,m,i)
   tag.userData.pick=()=>jump(i);return tag
  })
- return {...gestures,view:set.view||[id==='teaOrder'||id==='library'?-.29:.36,.438,1],fit:set.fit||1.03,hint:'点角色听对话',update(next){
+ return {...gestures,view:set.view||[id==='teaOrder'||id==='library'?-.29:.36,.438,1],fit:.924*(set.fit||1.03),hint:'点角色听对话',update(next){
   const covering=quietSigns||main.classList.contains('earOpen')
   if(masked!==covering){
    for(const draw of panels)draw(covering)
@@ -861,19 +956,26 @@ async function listenScene({T,id,m,p,area,load,root,label,params,focus,explain,c
  }}
 }
 
+import {storyMotion} from './tableau.js'
+import {localSky} from './inklight.js'
 async function readingScene({T,id,m,p,load,root,label,area,params,base,cue,refresh}){
  const set=m.readingSet,content=await load(id+'.glb'),task=!!m.artTasks
- root.add(content);daylight(content,set.season==='snow'?.68:.728)
+ root.add(content);daylight(content,set.season==='snow'?.771:.849)
  const shade=cast(T,root)
  for(const args of set.shadows||[])shade(...args)
  // Local warm light makes lamps and reflected fires stand out without any image backdrop.
+ const weather=localSky(T,root,content,id,set)
  const practicals={
+  springRain:[[.795,1.248,.954,4.2,2.27]],
+  riceNight:[[1.563,.97,.432,2.8,2.39],[2.951,.9,.124,1.637,1.56]],
+  springVillage:[[1.201,1.231,-.158,1.67,1.84]],
+  moonCourt:[[-3.295,1.282,.135,2.79,2.184],[-1.27,1.274,.123,2.64,2.181]],
   night:[[-1.866,1.061,1.654,4.57,3.15],[1.95,1.57,.103,2.877,2.57]],
   paperBoat:[[-1.36,3.031,.182,5.7,3.97],[2.102,1.231,1.297,1.817,1.51]],
   classroom:[[-3.243,3.092,-.62,3.45,3.072],[2.033,2.407,-.569,2.361,2.622]],
   umbrella:[[-3.37,2.691,-.303,2.736,2.539]]
  }
- const glows=practicals[id]||[]
+ const glows=practicals[id]||[],lights=[]
  if(glows.length){
   const canvas=document.createElement('canvas');canvas.width=canvas.height=128
   const c=canvas.getContext('2d'),g=c.createRadialGradient(64,64,1,64,64,64)
@@ -884,7 +986,7 @@ async function readingScene({T,id,m,p,load,root,label,area,params,base,cue,refre
    const o=new T.PointLight(0xffb84d,brightness,extent,1.604)
    o.position.set(x,y,z+.212);root.add(o)
    const halo=new T.Sprite(new T.SpriteMaterial({map:texture,depthWrite:false,transparent:true,opacity:.625,blending:T.AdditiveBlending}))
-   halo.scale.setScalar(extent*.575);halo.userData.noFit=true;halo.position.copy(o.position);halo.position.z+=.084;root.add(halo)
+   halo.scale.setScalar(extent*.575);halo.userData.noFit=true;halo.position.copy(o.position);halo.position.z+=.084;root.add(halo);lights.push({o,halo,brightness})
   }
  }
  const owner=area.closest('.vWorld')
@@ -902,15 +1004,31 @@ async function readingScene({T,id,m,p,load,root,label,area,params,base,cue,refre
   }
   const i=+part[1]
   if(/boat/.test(key)&&set.sail)ship=o
-  o.userData.pick=()=>choose(i)
+  const flip=Object.entries(set.toggle||{}).find(([tag])=>key.includes(tag))?.[1]
+  o.userData.pick=()=>{
+   if(id==='typeCase'&&motion.liftPiece(o.name)){refresh();if(current()===1)return}
+   choose(flip?(current()===flip[1]?flip[0]:flip[1]):i)
+  }
   o.userData.tip=base.material?'切换语句':(set.pins[i]?.[0]||'')+' · 第 '+(i+1)+(task?' 题':' 句')
  })
  const cues=base.material?[]:set.pins.map(([name,x,y,z],i)=>{
-  const o=label(name,[x,y,z]);scenePin(o.element,m,i)
+  const o=label(name,[x,y,z],{ink:true});o.guide.style.setProperty("--marker","#af452c");scenePin(o.element,m,i)
   o.userData.pick=()=>choose(i)
+  if(ship&&ship.name.includes('_cue'+i+'boat'))ship.add(o)
+  if(id==='paperBoat'&&i===2)o.userData.downward=true
+  if(id==='peachStone'&&i>=2){
+    const make=(parent,x,y,z)=>{
+     const dot=new T.Object3D();parent.add(dot);dot.position.set(x,y,z);return dot
+    }
+    o.userData.aim=[-1,1].map(d=>i===2?
+     make(content.getObjectByName(id+'_cue2sash'+(d<0?0:4)),-.912,2.294,-d*.921):
+     make(content,1.031,1.988,-.726*d))
+    o.userData.nearest=true
+  }
   return o
  })
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+ const motion=storyMotion(T,content,id,set,cues,owner,area,calm)
  const snow=set.fall?.[0]==='snow',petals=set.fall?.[0]==='petal',seed=set.fall?.[0]==='seed',rain=set.fall?.[0]==='rain'
  let flakes,cloud,wind,angle=0,still=true,elapsed=0
  const from=new T.Vector3(),to=new T.Vector3()
@@ -923,12 +1041,14 @@ async function readingScene({T,id,m,p,load,root,label,area,params,base,cue,refre
   wind=new T.Object3D()
  }
  function tick(time,dt){
+  motion.tick(dt)
+  if(weather.dynamic&&area.dataset.still!=='true')weather.tick(dt)
   if(ship&&!still){
    elapsed+=dt;const t=Math.min(1,elapsed/1.12)
    ship.position.lerpVectors(from,to,t*t*(3-2*t));ship.position.y=Math.sin(t*Math.PI)*.042
    still=t===1
   }
-  if(flakes&&area.dataset.still!=='true'){
+  if(flakes?.visible&&area.dataset.still!=='true'){
    angle+=dt
    for(let j=0;j<cloud.length;j++){
     const [x,z,phase,v]=cloud[j],a=angle*(rain?5:seed?.48:snow?.86:1.31)
@@ -942,13 +1062,35 @@ async function readingScene({T,id,m,p,load,root,label,area,params,base,cue,refre
   }
  }
  if(calm&&flakes)tick(0,0)
- const run=()=>!calm&&((!!flakes&&area.dataset.still!=='true')||!still)
+ const run=()=>motion.running()||!calm&&(((!!flakes?.visible||weather.dynamic)&&area.dataset.still!=='true')||!still)
  const exposure=v=>{area.dataset.still=String(v);refresh()}
- return {view:set.view,fit:set.fit||1.024,hint:'',...(set.fall||set.sail?{tick,running:run}:{}),
+ return {view:set.view,fit:set.fit||1.024,hint:set.hint||'',extent:set.extent,activePins:motion.animated||!!ship,...(set.fall||set.sail||weather.dynamic||motion.animated?{tick,running:run,interval:.04}:{}),
   update(next){
    q=next;const index=current()
    if(index===last)return
+   motion.set(index)
+   if(id==='paperBoat'){
+    const evening=index===2
+    const bulbs=[evening?.183:1,index===3?1.684:0]
+    lights.forEach(({o,halo,brightness},i)=>{
+      o.intensity=brightness*bulbs[i]
+      halo.material.opacity=Math.min(.859,.64*bulbs[i])
+    })
+    owner.dataset.poetry=evening?'night':'dusk'
+    const guest=content.getObjectByName(id+'_cue2tenant')
+    if(guest?.isMesh){
+     if(!guest.userData.sepColor){guest.material=guest.material.clone();guest.userData.sepColor=true}
+     guest.material.color.set(evening?'#879fc0':'#ffffff')
+    }
+   }
+   if(id==='riceNight'&&flakes)flakes.visible=index===2
    cues.forEach((el,i)=>el.element.classList.toggle('selected',index===i))
+   if(id==='springRain'&&flakes){
+    const day=weather.daylight(index)
+    flakes.visible=!day;owner.dataset.poetry=day?'peach':'night'
+    const dark=content.getObjectByName(id+'_cue1clouds')
+    if(dark)dark.visible=!day
+   }
    if(ship){
     const [dx,dz]=set.sail[base.material?0:index]||[0,0]
     to.set(dx,0,dz);from.copy(ship.position)

@@ -28,3 +28,23 @@ radio|Who inspired you/What stopped you|interesting stories/wonderful songs|your
 newsroom|use for the poster/put on the cover|with the red bike/with the blue kite|no room for the photo/no time for the title|crop the top/cut the corner|send you a new photo/show you a new version|before class/after lunch
 recycle|sort these papers/sell these books|group them by color/sort them by size|put the study guides/find the travel books|next to the magazines/under the maps|make a list/write a note|set out the comics/collect the novels
 stage|enter from the right/exit on the left|hear the music/hear the telephone|walk to the door/run to the window|Wait for a moment/Pause for a minute|read the letter/leave the room|right behind the lamp/just beside the door
+harbor|Blue Island/Green Mountain|the old bridge/the new town|book/leave|red boat/blue bus|a return ticket/a new map|your passport/that photo
+bikeShop|back wheel/front light|lose the key/hear the bell|past a school/through a park|lights/pedals|before lunch/after work|half past twelve/half past two
+flowerShop|my sister/my friend|red roses/pink tulips|purple flowers/white flowers|expensive/unusual|two/four|a bag/a ribbon
+pottery|getting too dry/sliding off the wheel|on the table/in the water|spin slowly/stop turning|turn it over/start again|take it home/change the shape|this Saturday/next Sunday
+cableCar|shops/lifts|snow/rain|tour bus/mountain train|bring your bags/wait too long|one-way tickets/group tickets|four fifty/five fifteen
+rescue|in the ocean/at the beach|three weeks/two months|the river/the lake|leaving the pool/swimming every day|students/teachers|boat trip/turtle walk
+glasshouse|that tree/these flowers|the roots/the flowers|light/soil|near the door/under the shelf|change the pots/check the temperature|every Monday/every day
+climb|evening classes/private lessons|nine/eleven|morning class/late class|ten minutes early/thirty minutes early|gloves/a helmet|the bag/the next class
+fairWheel|the roller coaster/the ticket office|twelve minutes/thirty minutes|a photo/a map|your tickets/your phones|three of us/six of us|four seats/eight seats
+tailorShop|a bit wider/a little longer|take the jacket off/bring the shirt over|near my fingers/above my elbows|three inches/one inch|Thursday morning/Friday evening|tomorrow morning/this afternoon
+dragonCrew|the other boat/the first group|the boat beside you/the people on shore|the whistle/the bell|at full speed/without a break|two more rounds/another race|a faster pace/a steady distance
+filmSet|move so slowly/turn around|after lunch/before the show|an inch/two spaces|half as many pictures/three more pictures|the moon/the light|near the window/out of the way
+hillTram|the stadium/the new station|open all night/near the station|the music hall/the river park|the art museum/the town hall|from the park/from here|behind the school/past the river
+appleFarm|small pears/red apples|near the gate/behind the barn|yellow apples/white flowers|one bag/two baskets|by the hour/by the box|six dollars/ten dollars
+balloonTrip|this morning/after lunch|too cold/too light|tomorrow evening/next weekend|one more person/three more people|the airport/the field|the hotel gate/the train station
+dumpling|stand up/stay flat|water/flour|a whole spoonful/two spoonfuls|the ends/the sides|the empty bowls/the extra spoons|a big gap/an empty row
+birdHide|in the sky/by the bridge|the rock/the shore|in the air/behind its wing|drying its wings/getting ready to fly|a better seat/a different view|my camera/my notebook
+chessCafe|a board/a table|outside/today|with my friend/at school|table two/table four|the notebook/the black pieces|five minutes/a short break
+shadowPlay|smaller than the bird/taller than the house|toward the light/behind the tree|too small/hard to see|run behind the tree/hide under the bridge|the door opens/the bird appears|the first bell/the drum
+weatherClub|the wind vane/the thermometer|bring my notebook/close the gate|a video/a reading|twenty millimeters/two millimeters|your list/my notes|an early alarm/a new password

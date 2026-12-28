@@ -76,7 +76,7 @@ def spoken(h):
     blocks=[]; overview={}; ids=[]; audio=[]; packs=[]
     drills={}
     missions={k:task for k,*task in [v.split('|') for v in (HERE/'pairs.txt').read_text().splitlines() if v]}
-    assert len(missions)==30 and all(len(row)==3 for row in missions.values())
+    assert len(missions)==len(scenes()) and all(len(row)==3 for row in missions.values())
     h=h.replace('</head>','<style id="spokenPrint">'+(HERE/'speaking-sheet.css').read_text()+'</style></head>',1)
     head='function worksheet(){'
     assert h.count(head)==1
@@ -162,11 +162,48 @@ def spoken(h):
     print('English dialogue tracks',len(audio),'/',len(ids))
     return h
 
+def riverbank():
+    entries=[]
+    for src in re.split(r'\n\s*\n',(HERE/'riverbank.txt').read_text().strip()):
+        header,*lines,question,formula,conclusion,quiz,tags=src.splitlines()
+        key,title,theme,by,group,level=header.split('~')
+        q,a,b,c,i,why=quiz.split('~')
+        poem=group=='诗词'
+        assert len(lines)==4 and all(t.count('|')==2 and t.count('~')==2 for t in lines),key
+        entries.append(dict(id=key,name=title+' · '+theme,src=title+('（节选）' if '节选' in tags else ''),author=by,
+                    group=group,level=level,kind='poem' if poem else 'reading',icon='Feather' if poem else 'ScrollText',lines=lines,
+                    question=question,formula=formula,conclusion=conclusion,quiz=[q,[a,b,c],int(i),why],tags=tags,
+                    steps=['先看场景，找一找题目里的景物或人物。','点选标记，读一读相应的原句，再把画面与批注对照。','遮住关键词，按场景顺序试着复述或背诵，再说说这篇作品给你的印象。']))
+    return {v['id']:v for v in entries}
+
+def closeups():
+    out={}
+    for src in re.split(r'\n\s*\n',(HERE/'closeups.txt').read_text().strip()):
+        header,*lines,question,formula,conclusion,quiz,tags=src.splitlines()
+        key,title,theme,group,level,pins=header.split('~')
+        q,a,b,c,i,why=quiz.split('~')
+        assert len(lines)==3 and all(t.count('|')==2 and t.count('~')==2 for t in lines)
+        out[key]=dict(id=key,name=title+' · '+theme,src=title,author='情境短文',pins=pins.split(),kind='reading',
+            level=level,group=group,icon='ScrollText',lines=lines,question=question,tags=tags,
+            formula=formula,conclusion=conclusion,quiz=[q,[a,b,c],int(i),why],
+            steps=[line.split('~')[2] for line in lines])
+    return out
 def texts():
     return json.loads((HERE/'readings.json').read_text())
 def reading_room(h):
     tags=[]
+    new=riverbank()
+    short=closeups()
+    # A vignette has one set of readings and hotspots, like the poems.
+    h,n=re.subn(r'<script data-model="rhetoric idiom correct punct chain detail argument limits">[\s\S]*?</script>', '', h)
+    assert n==1
+    new.update(short)
     for key,meta in texts().items():
+        if key in short:
+            meta.update(title=short[key]['src'],by='情境短文')
+            for v,n in zip(meta['pins'],short[key]['pins']):v[0]=n
+        if key in new:
+            tags.append('<script data-model="'+key+'">learnBlock('+js(new[key])+');</script>')
         info=dict(**meta,voice=clips(key,len(meta['pins']),'mandarin'))
         tags.append('<script data-model="'+key+'">models.'+key+'.readingSet='+js(info)+'</script>')
     marker='<script>function studentView('

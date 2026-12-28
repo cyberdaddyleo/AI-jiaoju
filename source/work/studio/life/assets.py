@@ -4,6 +4,8 @@ import bpy, math, os, sys, random, json
 from math import sin,cos,tan,sqrt,pi,atan2,exp
 from mathutils import Vector as V, Euler
 BASE=os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0,os.path.join(BASE,'..','edition'))
+from occlude import bake_assembly
 random.seed(147)
 tau=2*pi
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -107,8 +109,10 @@ def shell(key,profiles,c,n=40,e=.55,par=None):
     f=quadrows(n,len(profiles)-1,False,True)
     return obj(key,mesh(key,v,f,c),parent=par)
 def save():
+    if scene.name not in {'earth','plant','animal'}:
+        bake_assembly(scene.objects,contrast=.777 if scene.name in ('airway','heart','bloom','tract','nerve','pore','scope','renal') else .631,samples=46)
     path=os.path.join(BASE,scene.name+'.glb')
-    bpy.ops.export_scene.gltf(filepath=path,export_format='GLB',use_active_scene=True,export_yup=True,export_animations=False,export_texcoords=True,export_cameras=False,export_lights=False,export_materials='EXPORT',export_image_format='AUTO')
+    bpy.ops.export_scene.gltf(filepath=path,export_format='GLB',use_active_scene=True,export_yup=True,export_animations=False,export_texcoords=True,export_cameras=False,export_lights=False,export_materials='EXPORT',export_image_format='AUTO',export_vertex_color='ACTIVE')
     print('GLB',scene.name,os.path.getsize(path),len(scene.objects),flush=True)
 def globe():
     start('earth')
@@ -199,10 +203,18 @@ def writefile():
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(BASE,'LifeAtlas.blend'),relative_remap=False,compress=True)
 if __name__=='__main__':
     # Current cell and heart assets have their own generators, sections.py and cardiac.py.
-    globe()
+    subset=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+    if subset:
+        for section in ['flora','terrain','other']:
+            code=os.path.join(BASE,section+'.py')
+            exec(compile(open(code).read(),code,'exec'))
+        for name in subset:
+            assert name in ('globe','flower','seed','stoma','dna','airway','nerve','valley','square','litho','weather','digestion','kidney','microscope')
+            globals()[name]()
+    else:globe()
     for section in ['flora','terrain','other']:
         code=os.path.join(BASE,section+'.py')
-        if os.path.exists(code):
+        if not subset and os.path.exists(code):
             exec(compile(open(code).read(),code,'exec'));globals()[section]()
-    writefile()
+    if not subset:writefile()
 

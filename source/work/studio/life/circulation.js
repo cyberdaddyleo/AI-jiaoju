@@ -12,7 +12,7 @@ function highlight(b,radius,colour,owner){
 }
 export async function cardiovascular(c){
  const {T,id,root,on,apply,next}=c,pulse=id==='heartVolume'
- const b=await casework(c,pulse?'':'thorax')
+ const b=await casework(c,pulse?'fieldMeter':'thorax')
  const {piece,pin,change,group,rod,add,vec,mesh,vector,tube}=b
  const g=add(await c.load('heart.glb'))
  const keys=['右心房','右心室','肺动脉','肺部毛细血管','肺静脉','左心房','左心室','主动脉','组织毛细血管','腔静脉']
@@ -136,7 +136,7 @@ export async function cardiovascular(c){
 
 export async function respiratory(c,instanceParts){
  const {T,root,on,apply,next,id}=c,rate=id==='ventilation'
- const b=await casework(c,'thorax')
+ const b=await casework(c,'thorax fieldMeter')
  const {piece,pin,change,group,rod,add,vec,mesh,box,vector,tube,ball,imageSurface,cursor}=b
  const model=add(await c.load('airway.glb'))
  const find=g=>model.getObjectByName(g)
@@ -251,7 +251,7 @@ export async function respiratory(c,instanceParts){
 
 export async function nutrition(c,instanceParts){
  const {T,id,root,on,apply,next}=c
- const b=await casework(c,'thorax')
+ const b=await casework(c,'thorax fieldMeter')
  const {piece,pin,change,group,rod,add,vec,mesh,box,vector,tube,ball,imageSurface,cursor}=b
  if(id==='digestion'){
     const gut=add(await c.load('tract.glb'))

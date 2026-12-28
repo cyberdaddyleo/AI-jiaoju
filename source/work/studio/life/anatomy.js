@@ -72,7 +72,7 @@ export async function vision(c){
 
 export async function impulses(c,instanceParts){
  const {T,id,root,on,apply,next}=c
- const reflex=id==='reflex',b=await casework(c,reflex?'pathway':'')
+ const reflex=id==='reflex',b=await casework(c,reflex?'pathway':'fieldMeter')
  const {piece,group,rod,segment,tube,vec,ball,add,pin,change,vector,imageSurface,cursor}=b
  const makeSignal=()=>{
    const lamp=ball(.112,0xff9e19,0,0,0,root,{emissive:0xdf5106,emissiveIntensity:.684})
